@@ -167,32 +167,35 @@ export function formatCode(text) {
   return formatted.join('\n');
 }
 
+// Helper: get 0-indexed line number from character index
+function getLineFromChar(text, charIndex) {
+  let line = 0;
+  const limit = Math.min(charIndex, text.length);
+  for (let i = 0; i < limit; i++) {
+    if (text[i] === '\n') {
+      line++;
+    }
+  }
+  return line;
+}
+
 // Move lines up or down (Alt + ArrowUp / Alt + ArrowDown)
 function moveLines(text, selStart, selEnd, direction) {
   const lines = text.split('\n');
 
-  let charCount = 0;
-  let startLine = 0;
-  let endLine = 0;
+  let startLine = getLineFromChar(text, selStart);
+  let endLine = getLineFromChar(text, selEnd);
 
-  for (let i = 0; i < lines.length; i++) {
-    const nextCount = charCount + lines[i].length + 1;
-    if (selStart >= charCount && selStart < nextCount) {
-      startLine = i;
-    }
-    if (selEnd >= charCount && selEnd < nextCount) {
-      endLine = i;
-    }
-    charCount = nextCount;
-  }
-  if (selEnd >= charCount) {
-    endLine = lines.length - 1;
+  // If selection ends at the very start of a line (column 0, immediately following \n),
+  // do not include that next line in the moved block!
+  if (selEnd > selStart && text[selEnd - 1] === '\n') {
+    endLine = Math.max(startLine, endLine - 1);
   }
 
   if (direction === 'up' && startLine === 0) {
     return { text, newStart: selStart, newEnd: selEnd };
   }
-  if (direction === 'down' && endLine === lines.length - 1) {
+  if (direction === 'down' && endLine >= lines.length - 1) {
     return { text, newStart: selStart, newEnd: selEnd };
   }
 
