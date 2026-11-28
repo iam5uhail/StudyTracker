@@ -121,7 +121,7 @@ function transpileJavaToJS(javaCode) {
 
       // Collect field names (supports multiple fields: int length, width; or int a = 1, b = 2;)
       const fields = [];
-      const fieldDeclRegex = /(?:public\s+|private\s+|protected\s+)?(static\s+)?(?:int|double|float|long|short|byte|boolean|String|char|[A-Z][a-zA-Z0-9_]*)(?:\s*\[\s*\])*\s+([^;(){]+);/g;
+      const fieldDeclRegex = /(?:public\s+|private\s+|protected\s+)?(static\s+)?\b(?:int|double|float|long|short|byte|boolean|String|char|[A-Z][a-zA-Z0-9_]*)(?:\s*\[\s*\])*\s+([a-zA-Z_$][a-zA-Z0-9_$]*(?:\s*=\s*[^,;]+)?(?:\s*,\s*[a-zA-Z_$][a-zA-Z0-9_$]*(?:\s*=\s*[^,;]+)?)*)\s*;/g;
       cBody = cBody.replace(fieldDeclRegex, (m, staticPart, declList) => {
         const parts = declList.split(',');
         const jsDeclarations = [];
