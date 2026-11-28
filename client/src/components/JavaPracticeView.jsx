@@ -37,6 +37,7 @@ import { useLearning } from '../context/LearningContext';
 const STORAGE_KEY_COMPLETED = 'study_tracker_java_completed_ids_v1';
 const STORAGE_KEY_SELECTED_ID = 'study_tracker_java_selected_id_v1';
 const STORAGE_KEY_CUSTOM_QUESTIONS = 'study_tracker_java_custom_questions_v1';
+const STORAGE_KEY_PRACTICE_LEVEL = 'study_tracker_java_practice_selected_level_v1';
 
 // Clean, simple and structured problem description renderer
 function FormattedProblemDescription({ content }) {
@@ -203,7 +204,20 @@ export default function JavaPracticeView() {
   }, [customQuestions]);
 
   // 2. Filters & View Mode
-  const [selectedLevelId, setSelectedLevelId] = useState('all'); // 'all', 'level-1', 'level-2', 'custom'
+  const [selectedLevelId, setSelectedLevelId] = useState(() => {
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY_PRACTICE_LEVEL);
+      if (saved) return saved;
+    } catch (e) {}
+    return 'all';
+  });
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(STORAGE_KEY_PRACTICE_LEVEL, selectedLevelId);
+    } catch (e) {}
+  }, [selectedLevelId]);
+
   const [selectedStatus, setSelectedStatus] = useState('all'); // 'all', 'unsolved', 'solved'
   const [searchQuery, setSearchQuery] = useState('');
   const [viewMode, setViewMode] = useState('grouped'); // 'grouped' | 'table'
@@ -631,25 +645,42 @@ export default function JavaPracticeView() {
         <div className="mt-6 pt-5 border-t border-theme-border flex flex-col md:flex-row md:items-center justify-between gap-3">
           <div className="flex items-center gap-1.5 sm:gap-2 overflow-x-auto pb-1 max-w-full scrollbar-thin">
             {[
-              { id: 'all', label: 'All Levels', count: allQuestions.length },
-              ...activeLevels.map(lvl => ({
-                id: lvl.id,
-                label: lvl.title,
-                count: allQuestions.filter(q => q.levelId === lvl.id).length
-              })),
-              ...(customQuestions.length > 0 ? [{ id: 'custom', label: 'Custom Drills', count: customQuestions.length }] : [])
+              { id: 'all', label: 'All Levels', count: allQuestions.length, isDone: false },
+              ...activeLevels.map(lvl => {
+                const lvlQuestions = allQuestions.filter(q => q.levelId === lvl.id);
+                const isDone = lvlQuestions.length > 0 && lvlQuestions.every(q => completedIds.includes(q.id));
+                return {
+                  id: lvl.id,
+                  label: lvl.title,
+                  count: lvlQuestions.length,
+                  isDone
+                };
+              }),
+              ...(customQuestions.length > 0 ? [{
+                id: 'custom',
+                label: 'Custom Drills',
+                count: customQuestions.length,
+                isDone: customQuestions.length > 0 && customQuestions.every(q => completedIds.includes(q.id))
+              }] : [])
             ].map(tab => (
               <button
                 key={tab.id}
                 onClick={() => setSelectedLevelId(tab.id)}
                 className={`flex-shrink-0 px-3 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center space-x-1.5 whitespace-nowrap ${
-                  selectedLevelId === tab.id
+                  tab.isDone
+                    ? selectedLevelId === tab.id
+                      ? 'bg-emerald-500/25 text-emerald-300 border border-emerald-500/50 shadow-sm'
+                      : 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/30 hover:bg-emerald-500/20'
+                    : selectedLevelId === tab.id
                     ? 'bg-amber-500/20 text-amber-400 border border-amber-500/40 shadow-sm'
                     : 'bg-theme-cardSub text-theme-muted hover:text-theme-text border border-theme-border'
                 }`}
               >
+                {tab.isDone && <Check className="w-3 h-3 text-emerald-400" />}
                 <span>{tab.label}</span>
-                <span className="text-[10px] font-mono px-1.5 py-0.2 rounded bg-black/30">
+                <span className={`text-[10px] font-mono px-1.5 py-0.2 rounded ${
+                  tab.isDone ? 'bg-emerald-950/50 text-emerald-300' : 'bg-black/30'
+                }`}>
                   {tab.count}
                 </span>
               </button>
@@ -749,27 +780,50 @@ export default function JavaPracticeView() {
           ) : (
             groupedByLevel.map(group => {
               const isOpen = Boolean(openLevels[group.id]);
+              const isGroupComplete = group.allCount > 0 && group.doneCount === group.allCount;
+              const hasProgress = group.doneCount > 0;
               const groupPct = group.allCount > 0 ? Math.round((group.doneCount / group.allCount) * 100) : 0;
 
               return (
                 <div
                   key={group.id}
-                  className="bg-theme-card border border-theme-border rounded-3xl overflow-hidden shadow-sm"
+                  className={`bg-theme-card border rounded-3xl overflow-hidden shadow-sm transition-colors ${
+                    isGroupComplete ? 'border-emerald-500/40 shadow-emerald-950/20' : 'border-theme-border'
+                  }`}
                 >
                   {/* Level Header Accordion Trigger */}
                   <div
                     onClick={() => toggleLevelAccordion(group.id)}
-                    className="p-4 sm:p-5 bg-theme-cardSub/60 hover:bg-theme-cardSub border-b border-theme-border cursor-pointer transition-colors flex items-center justify-between gap-3"
+                    className={`p-4 sm:p-5 border-b cursor-pointer transition-colors flex items-center justify-between gap-3 ${
+                      isGroupComplete
+                        ? 'bg-emerald-500/10 hover:bg-emerald-500/15 border-emerald-500/30'
+                        : 'bg-theme-cardSub/60 hover:bg-theme-cardSub border-theme-border'
+                    }`}
                   >
                     <div className="flex items-center space-x-3 min-w-0">
-                      <div className="w-9 h-9 rounded-xl bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-amber-500 flex-shrink-0">
-                        <Coffee className="w-4 h-4" />
+                      <div className={`w-9 h-9 rounded-xl border flex items-center justify-center flex-shrink-0 transition-colors ${
+                        isGroupComplete
+                          ? 'bg-emerald-500/20 border-emerald-500/40 text-emerald-400'
+                          : 'bg-amber-500/15 border-amber-500/30 text-amber-500'
+                      }`}>
+                        {isGroupComplete ? (
+                          <CheckCircle2 className="w-4.5 h-4.5 text-emerald-400" />
+                        ) : (
+                          <Coffee className="w-4 h-4" />
+                        )}
                       </div>
                       <div className="min-w-0">
-                        <div className="flex items-center space-x-2">
-                          <h3 className="text-sm sm:text-base font-bold text-theme-text truncate">
+                        <div className="flex flex-wrap items-center gap-2">
+                          <h3 className={`text-sm sm:text-base font-bold truncate ${
+                            isGroupComplete ? 'text-emerald-300 font-extrabold' : 'text-theme-text'
+                          }`}>
                             {group.title}
                           </h3>
+                          {isGroupComplete && (
+                            <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/25 text-emerald-300 border border-emerald-500/40 flex items-center gap-1 shadow-sm">
+                              <Check className="w-2.5 h-2.5" /> Complete
+                            </span>
+                          )}
                         </div>
                         <div className="text-xs text-theme-muted truncate mt-0.5">
                           {group.subtitle}
@@ -778,26 +832,42 @@ export default function JavaPracticeView() {
                     </div>
 
                     <div className="flex items-center space-x-3 flex-shrink-0">
-                      <div className="text-right hidden sm:block">
-                        <div className="text-xs font-mono font-bold text-theme-text">
+                      <div className="text-right">
+                        <div className={`text-xs font-mono font-bold ${
+                          isGroupComplete ? 'text-emerald-400' : 'text-theme-text'
+                        }`}>
                           {group.doneCount} / {group.allCount}
                         </div>
-                        <div className="text-[10px] text-theme-muted font-mono">
+                        <div className={`text-[10px] font-mono ${
+                          isGroupComplete
+                            ? 'text-emerald-400 font-bold'
+                            : hasProgress
+                            ? 'text-emerald-400 font-semibold'
+                            : 'text-theme-muted'
+                        }`}>
                           {groupPct}% solved
                         </div>
                       </div>
 
-                      <div className="w-20 sm:w-28 bg-theme-border h-2 rounded-full overflow-hidden hidden xs:block">
+                      <div className={`w-16 sm:w-28 h-2 sm:h-2.5 rounded-full overflow-hidden ${
+                        isGroupComplete ? 'bg-emerald-950/40 border border-emerald-500/30' : 'bg-theme-border'
+                      }`}>
                         <div
-                          className="bg-amber-500 h-full rounded-full transition-all duration-500"
+                          className={`h-full rounded-full transition-all duration-500 ${
+                            isGroupComplete
+                              ? 'bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.6)]'
+                              : hasProgress
+                              ? 'bg-gradient-to-r from-emerald-600 via-emerald-500 to-teal-400'
+                              : 'bg-amber-500'
+                          }`}
                           style={{ width: `${groupPct}%` }}
                         />
                       </div>
 
                       <ChevronDown
-                        className={`w-4 h-4 text-theme-muted transition-transform duration-300 ${
-                          isOpen ? '' : '-rotate-90'
-                        }`}
+                        className={`w-4 h-4 transition-transform duration-300 ${
+                          isGroupComplete ? 'text-emerald-400' : 'text-theme-muted'
+                        } ${isOpen ? '' : '-rotate-90'}`}
                       />
                     </div>
                   </div>

@@ -150,7 +150,22 @@ export default function JavaLecturesView({ openAccordionTaskId, onClearOpenAccor
   // View Mode: 'level-accordions' | 'day-timeline'
   const [viewMode, setViewMode] = useState('level-accordions');
   const [searchQuery, setSearchQuery] = useState('');
-  const [selectedModuleId, setSelectedModuleId] = useState('all');
+  
+  const STORAGE_KEY_LECTURES_MODULE = 'study_tracker_lectures_selected_module';
+  const [selectedModuleId, setSelectedModuleId] = useState(() => {
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY_LECTURES_MODULE);
+      if (saved) return saved;
+    } catch (e) {}
+    return 'all';
+  });
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(STORAGE_KEY_LECTURES_MODULE, selectedModuleId);
+    } catch (e) {}
+  }, [selectedModuleId]);
+
   const [selectedStatus, setSelectedStatus] = useState('all'); // 'all', 'pending', 'completed'
 
   // Expanded notes state: { [taskId]: boolean } - DEFAULT CLOSED
@@ -203,6 +218,19 @@ export default function JavaLecturesView({ openAccordionTaskId, onClearOpenAccor
   const totalTopics = allJavaLectureTasks.length || 140;
   const completedTopics = allJavaLectureTasks.filter(t => t.completed).length;
   const javaCompletionPct = totalTopics > 0 ? Math.round((completedTopics / totalTopics) * 100) : 0;
+
+  // Module completion stats for level pills and headers
+  const moduleStats = useMemo(() => {
+    const stats = {};
+    JAVA_LEVEL_MODULES.forEach(mod => {
+      const allModItems = allJavaLectureTasks.filter(t => t.topicNum >= mod.topicStart && t.topicNum <= mod.topicEnd);
+      const modTotal = allModItems.length;
+      const modCompleted = allModItems.filter(t => t.completed).length;
+      const isComplete = modTotal > 0 && modCompleted === modTotal;
+      stats[mod.id] = { total: modTotal, completed: modCompleted, isComplete };
+    });
+    return stats;
+  }, [allJavaLectureTasks]);
 
   // Filtered tasks
   const filteredTasks = useMemo(() => {
@@ -338,33 +366,49 @@ export default function JavaLecturesView({ openAccordionTaskId, onClearOpenAccor
         </div>
 
         {/* View Mode & Filter Tabs */}
-        <div className="mt-6 pt-5 border-t border-theme-border flex flex-wrap items-center justify-between gap-3">
-          {/* Level Module Quick Filter Pills */}
-          <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
+        <div className="mt-6 pt-5 border-t border-theme-border flex flex-col md:flex-row md:items-center justify-between gap-3">
+          {/* Level Module Quick Filter Pills - All 9 Levels with completion green tracking */}
+          <div className="flex items-center gap-1.5 sm:gap-2 overflow-x-auto pb-1 max-w-full scrollbar-thin">
             <button
               onClick={() => setSelectedModuleId('all')}
-              className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center space-x-1.5 ${
+              className={`flex-shrink-0 px-3 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center space-x-1.5 whitespace-nowrap ${
                 selectedModuleId === 'all'
-                  ? 'bg-amber-500/20 text-amber-400 border border-amber-500/40 shadow-sm'
+                  ? javaCompletionPct === 100
+                    ? 'bg-emerald-500/25 text-emerald-300 border border-emerald-500/50 shadow-sm ring-1 ring-emerald-500/40'
+                    : 'bg-amber-500/20 text-amber-400 border border-amber-500/40 shadow-sm'
+                  : javaCompletionPct === 100
+                  ? 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/30 hover:bg-emerald-500/20'
                   : 'bg-theme-cardSub text-theme-muted hover:text-theme-text border border-theme-border'
               }`}
             >
+              {javaCompletionPct === 100 && <Check className="w-3 h-3 text-emerald-400" />}
               <span>All Modules (140)</span>
             </button>
 
-            {JAVA_LEVEL_MODULES.slice(0, 4).map(mod => (
-              <button
-                key={mod.id}
-                onClick={() => setSelectedModuleId(mod.id)}
-                className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all hidden md:flex items-center space-x-1.5 ${
-                  selectedModuleId === mod.id
-                    ? 'bg-amber-500/20 text-amber-400 border border-amber-500/40 shadow-sm'
-                    : 'bg-theme-cardSub text-theme-muted hover:text-theme-text border border-theme-border'
-                }`}
-              >
-                <span>Level {mod.levelNum}</span>
-              </button>
-            ))}
+            {JAVA_LEVEL_MODULES.map(mod => {
+              const isDone = Boolean(moduleStats[mod.id]?.isComplete);
+              const isSelected = selectedModuleId === mod.id;
+
+              return (
+                <button
+                  key={mod.id}
+                  onClick={() => setSelectedModuleId(mod.id)}
+                  className={`flex-shrink-0 px-3 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center space-x-1.5 whitespace-nowrap ${
+                    isDone
+                      ? isSelected
+                        ? 'bg-emerald-500/25 text-emerald-300 border border-emerald-500/50 shadow-sm ring-1 ring-emerald-500/40'
+                        : 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/30 hover:bg-emerald-500/20'
+                      : isSelected
+                      ? 'bg-amber-500/20 text-amber-400 border border-amber-500/40 shadow-sm'
+                      : 'bg-theme-cardSub text-theme-muted hover:text-theme-text border border-theme-border'
+                  }`}
+                  title={`${mod.title} (${moduleStats[mod.id]?.completed || 0}/${moduleStats[mod.id]?.total || 0} completed)`}
+                >
+                  {isDone && <Check className="w-3 h-3 text-emerald-400" />}
+                  <span>Level {mod.levelNum}</span>
+                </button>
+              );
+            })}
           </div>
 
           {/* View Mode Toggle: Level Accordions vs Day-by-Day Timeline */}
@@ -475,29 +519,58 @@ export default function JavaLecturesView({ openAccordionTaskId, onClearOpenAccor
           ) : (
             groupedByModule.map(mod => {
               const isOpen = Boolean(openModules[mod.id]);
+              const isModComplete = mod.completed === mod.total && mod.total > 0;
+              const hasProgress = mod.completed > 0;
 
               return (
                 <div
                   key={mod.id}
-                  className="bg-theme-card border border-theme-border rounded-3xl overflow-hidden shadow-sm"
+                  className={`bg-theme-card border rounded-3xl overflow-hidden shadow-sm transition-colors ${
+                    isModComplete ? 'border-emerald-500/40 shadow-emerald-950/20' : 'border-theme-border'
+                  }`}
                 >
                   {/* Module Level Accordion Header Trigger */}
                   <div
                     onClick={() => toggleModuleAccordion(mod.id)}
-                    className="p-4 sm:p-5 bg-theme-cardSub/60 hover:bg-theme-cardSub border-b border-theme-border cursor-pointer transition-colors flex items-center justify-between gap-3"
+                    className={`p-4 sm:p-5 border-b cursor-pointer transition-colors flex items-center justify-between gap-3 ${
+                      isModComplete
+                        ? 'bg-emerald-500/10 hover:bg-emerald-500/15 border-emerald-500/30'
+                        : 'bg-theme-cardSub/60 hover:bg-theme-cardSub border-theme-border'
+                    }`}
                   >
                     <div className="flex items-center space-x-3 min-w-0">
-                      <div className="w-9 h-9 rounded-xl bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-amber-500 flex-shrink-0">
-                        <Code2 className="w-4 h-4" />
+                      <div
+                        className={`w-9 h-9 rounded-xl border flex items-center justify-center flex-shrink-0 transition-colors ${
+                          isModComplete
+                            ? 'bg-emerald-500/20 border-emerald-500/40 text-emerald-400'
+                            : 'bg-amber-500/15 border-amber-500/30 text-amber-500'
+                        }`}
+                      >
+                        {isModComplete ? (
+                          <CheckCircle2 className="w-4.5 h-4.5 text-emerald-400" />
+                        ) : (
+                          <Code2 className="w-4 h-4" />
+                        )}
                       </div>
                       <div className="min-w-0">
                         <div className="flex flex-wrap items-center gap-2">
-                          <h3 className="text-sm sm:text-base font-bold text-theme-text truncate">
+                          <h3 className={`text-sm sm:text-base font-bold truncate ${
+                            isModComplete ? 'text-emerald-300 font-extrabold' : 'text-theme-text'
+                          }`}>
                             {mod.title}
                           </h3>
-                          <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-amber-500/10 text-amber-400 border border-amber-500/20">
+                          <span className={`text-[10px] font-mono px-2 py-0.5 rounded-full border ${
+                            isModComplete
+                              ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/30 font-semibold'
+                              : 'bg-amber-500/10 text-amber-400 border-amber-500/20'
+                          }`}>
                             {mod.range}
                           </span>
+                          {isModComplete && (
+                            <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/25 text-emerald-300 border border-emerald-500/40 flex items-center gap-1 shadow-sm">
+                              <Check className="w-2.5 h-2.5" /> Complete
+                            </span>
+                          )}
                         </div>
                         <p className="text-xs text-theme-muted truncate mt-0.5">
                           {mod.description}
@@ -507,26 +580,42 @@ export default function JavaLecturesView({ openAccordionTaskId, onClearOpenAccor
 
                     <div className="flex items-center space-x-3 flex-shrink-0">
                       {/* Completion count & mini bar */}
-                      <div className="text-right hidden sm:block">
-                        <div className="text-xs font-mono font-bold text-theme-text">
+                      <div className="text-right">
+                        <div className={`text-xs font-mono font-bold ${
+                          isModComplete ? 'text-emerald-400' : 'text-theme-text'
+                        }`}>
                           {mod.completed} / {mod.total}
                         </div>
-                        <div className="text-[10px] text-theme-muted font-mono">
+                        <div className={`text-[10px] font-mono ${
+                          isModComplete
+                            ? 'text-emerald-400 font-bold'
+                            : hasProgress
+                            ? 'text-emerald-400 font-semibold'
+                            : 'text-theme-muted'
+                        }`}>
                           {mod.pct}% done
                         </div>
                       </div>
 
-                      <div className="w-20 sm:w-28 bg-theme-border h-2 rounded-full overflow-hidden hidden xs:block">
+                      <div className={`w-16 sm:w-28 h-2 sm:h-2.5 rounded-full overflow-hidden ${
+                        isModComplete ? 'bg-emerald-950/40 border border-emerald-500/30' : 'bg-theme-border'
+                      }`}>
                         <div
-                          className="bg-amber-500 h-full rounded-full transition-all duration-500"
+                          className={`h-full rounded-full transition-all duration-500 ${
+                            isModComplete
+                              ? 'bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.6)]'
+                              : hasProgress
+                              ? 'bg-gradient-to-r from-emerald-600 via-emerald-500 to-teal-400'
+                              : 'bg-amber-500'
+                          }`}
                           style={{ width: `${mod.pct}%` }}
                         />
                       </div>
 
                       <ChevronDown
-                        className={`w-4 h-4 text-theme-muted transition-transform duration-300 ${
-                          isOpen ? '' : '-rotate-90'
-                        }`}
+                        className={`w-4 h-4 transition-transform duration-300 ${
+                          isModComplete ? 'text-emerald-400' : 'text-theme-muted'
+                        } ${isOpen ? '' : '-rotate-90'}`}
                       />
                     </div>
                   </div>
