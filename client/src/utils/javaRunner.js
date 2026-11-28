@@ -72,93 +72,190 @@ function transpileJavaToJS(javaCode) {
     .replace(/\/\*[\s\S]*?\*\//g, '')
     .replace(/\/\/.*$/gm, '');
 
-  // 2. Extract code inside class or main method
-  const hasMain = /public\s+static\s+void\s+main\s*\([^)]*\)\s*\{/.test(code);
-  const classMatch = code.match(/class\s+\w+\s*\{([\s\S]*)\}/);
-
-  let body = code;
-  let hasTranspiledMain = false;
-
-  if (classMatch && hasMain) {
-    body = classMatch[1];
-    // Transform all methods into functions with Java Method Overloading Support
-    const methodRegex = /(?:public\s+|private\s+|protected\s+)?(?:static\s+)?(?:void|int|double|float|long|short|byte|boolean|String|char|[A-Z][a-zA-Z0-9_]*)(?:\s*\[\s*\])*\s+([a-zA-Z_$][a-zA-Z0-9_$]*)\s*\(([^)]*)\)\s*\{/g;
-    const methods = [];
-    let m;
-    while ((m = methodRegex.exec(body)) !== null) {
-      const fnName = m[1];
-      const rawParams = m[2];
-      const fullMatch = m[0];
-      const paramList = rawParams.trim() ? rawParams.split(',').map(p => {
-        const parts = p.trim().split(/\s+/);
-        const type = parts.slice(0, -1).join(' ');
-        const name = parts[parts.length - 1];
-        return { type, name };
-      }) : [];
-      methods.push({ fullMatch, fnName, paramList, rawParams });
-    }
-
-    const counts = {};
-    for (const item of methods) {
-      counts[item.fnName] = (counts[item.fnName] || 0) + 1;
-    }
-
-    const dispatchers = [];
-    const overloadTrackers = {};
-
-    for (const item of methods) {
-      const { fullMatch, fnName, paramList, rawParams } = item;
-      const cleanParams = rawParams.replace(/\b(?:void|int|double|float|long|short|byte|boolean|String|char|[A-Z][a-zA-Z0-9_]*)(?:\s*\[\s*\])*\s+/g, '');
-      if (counts[fnName] > 1 && fnName !== 'main') {
-        const idx = overloadTrackers[fnName] || 0;
-        overloadTrackers[fnName] = idx + 1;
-        const internalName = `__ovld_${fnName}_${idx}`;
-        body = body.replace(fullMatch, `function ${internalName}(${cleanParams}) {`);
-        let d = dispatchers.find(x => x.fnName === fnName);
-        if (!d) {
-          d = { fnName, overloads: [] };
-          dispatchers.push(d);
-        }
-        d.overloads.push({
-          internalName,
-          paramTypes: paramList.map(p => p.type),
-          arity: paramList.length
-        });
-      } else {
-        body = body.replace(fullMatch, `function ${fnName}(${cleanParams}) {`);
-      }
-    }
-
-    for (const d of dispatchers) {
-      const { fnName, overloads } = d;
-      let dispatcherCode = `\nfunction ${fnName}(...__args) {\n`;
-      for (const ov of overloads) {
-        if (ov.paramTypes.length === 1 && (ov.paramTypes[0] === 'String' || ov.paramTypes[0] === 'boolean')) {
-          const typeCheck = ov.paramTypes[0] === 'String' ? `typeof __args[0] === 'string'` : `typeof __args[0] === 'boolean'`;
-          dispatcherCode += `  if (__args.length === ${ov.arity} && ${typeCheck}) return ${ov.internalName}(...__args);\n`;
-        } else {
-          dispatcherCode += `  if (__args.length === ${ov.arity}) return ${ov.internalName}(...__args);\n`;
-        }
-      }
-      dispatcherCode += `  return ${overloads[0].internalName}(...__args);\n}\n`;
-      body += dispatcherCode;
-    }
-
-    hasTranspiledMain = true;
-  } else if (hasMain) {
-    const mainMatch = code.match(/public\s+static\s+void\s+main\s*\([^)]*\)\s*\{([\s\S]*)\}/);
-    body = mainMatch[1];
-  } else if (classMatch) {
-    body = classMatch[1];
-  }
-
-  // 3. Shelter string literals from modifications
+  // 2. Shelter string literals from modifications early
   const stringLiterals = [];
-  body = body.replace(/"(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*'/g, (m) => {
+  code = code.replace(/"(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*'/g, (m) => {
     const placeholder = `__STR_${stringLiterals.length}__`;
     stringLiterals.push(m);
     return placeholder;
   });
+
+  // 3. Extract all classes via balanced braces
+  const classHeaderRegex = /(?:public\s+|private\s+|protected\s+)?class\s+([A-Za-z_$][A-Za-z0-9_$]*)(?:\s+extends\s+[A-Za-z_$][A-Za-z0-9_$]*)?(?:\s+implements\s+[^{]+)?\s*\{/g;
+  let match;
+  const classes = [];
+
+  while ((match = classHeaderRegex.exec(code)) !== null) {
+    const className = match[1];
+    const startIndex = match.index;
+    const bodyStartIndex = classHeaderRegex.lastIndex;
+    let depth = 1;
+    let i = bodyStartIndex;
+    while (i < code.length && depth > 0) {
+      if (code[i] === '{') depth++;
+      else if (code[i] === '}') depth--;
+      i++;
+    }
+    const endIndex = i;
+    const classBody = code.slice(bodyStartIndex, endIndex - 1);
+    classes.push({
+      className,
+      startIndex,
+      endIndex,
+      classBody,
+      hasMain: /(?:public\s+|private\s+|protected\s+)?(?:static\s+)?void\s+main\s*\([^)]*\)\s*\{/.test(classBody)
+    });
+  }
+
+  let transpiledClassesCode = '';
+  let body = code;
+  let hasTranspiledMain = false;
+
+  if (classes.length > 0) {
+    const mainClass = classes.find(c => c.hasMain);
+    const otherClasses = classes.filter(c => c !== mainClass);
+
+    // Transpile all domain/helper classes to modern ES6 classes
+    for (const cls of otherClasses) {
+      let cBody = cls.classBody;
+
+      // Collect field names
+      const fields = [];
+      const fieldDeclRegex = /(?:public\s+|private\s+|protected\s+)?(static\s+)?(?:int|double|float|long|short|byte|boolean|String|char|[A-Z][a-zA-Z0-9_]*)(?:\s*\[\s*\])*\s+([a-zA-Z_$][a-zA-Z0-9_$]*)\s*(?:=\s*([^;]+))?;/g;
+      let fm;
+      while ((fm = fieldDeclRegex.exec(cBody)) !== null) {
+        fields.push({ fieldName: fm[2], isStatic: !!fm[1] });
+      }
+
+      // Convert field declarations to JS class fields
+      cBody = cBody.replace(fieldDeclRegex, (m, staticPart, fieldName, initExpr) => {
+        return `${staticPart || ''}${fieldName}${initExpr !== undefined ? ' = ' + initExpr : ''};`;
+      });
+
+      // Convert constructor
+      const ctorRegex = new RegExp(`(?:public\\s+|private\\s+|protected\\s+)?\\b${cls.className}\\s*\\(([^)]*)\\)\\s*\\{`, 'g');
+      cBody = cBody.replace(ctorRegex, (m, rawParams) => {
+        const cleanParams = rawParams.replace(/\b(?:void|int|double|float|long|short|byte|boolean|String|char|[A-Z][a-zA-Z0-9_]*)(?:\s*\[\s*\])*\s+/g, '');
+        return `constructor(${cleanParams}) {`;
+      });
+
+      // Convert methods
+      const methodRegex = /(?:public\s+|private\s+|protected\s+)?(static\s+)?(?:void|int|double|float|long|short|byte|boolean|String|char|[A-Z][a-zA-Z0-9_]*)(?:\s*\[\s*\])*\s+([a-zA-Z_$][a-zA-Z0-9_$]*)\s*\(([^)]*)\)\s*\{/g;
+      cBody = cBody.replace(methodRegex, (m, staticPart, fnName, rawParams) => {
+        const cleanParams = rawParams.replace(/\b(?:void|int|double|float|long|short|byte|boolean|String|char|[A-Z][a-zA-Z0-9_]*)(?:\s*\[\s*\])*\s+/g, '');
+        return `${staticPart || ''}${fnName}(${cleanParams}) {`;
+      });
+
+      // Qualify unqualified instance fields in methods
+      const fnBlockRegex = /(constructor|[a-zA-Z_$][a-zA-Z0-9_$]*)\s*\(([^)]*)\)\s*\{/g;
+      let fnMatch;
+      const fnSpans = [];
+      while ((fnMatch = fnBlockRegex.exec(cBody)) !== null) {
+        const fnName = fnMatch[1];
+        const params = fnMatch[2].split(',').map(p => p.trim()).filter(Boolean);
+        const fnBodyStart = fnBlockRegex.lastIndex;
+        let depth = 1;
+        let j = fnBodyStart;
+        while (j < cBody.length && depth > 0) {
+          if (cBody[j] === '{') depth++;
+          else if (cBody[j] === '}') depth--;
+          j++;
+        }
+        fnSpans.push({ fnName, params, fnBodyStart, fnEnd: j, fnBody: cBody.slice(fnBodyStart, j - 1) });
+      }
+
+      for (let k = fnSpans.length - 1; k >= 0; k--) {
+        const span = fnSpans[k];
+        let fnInner = span.fnBody;
+        for (const { fieldName, isStatic } of fields) {
+          if (!span.params.includes(fieldName)) {
+            const prefix = isStatic ? `${cls.className}.` : 'this.';
+            const re = new RegExp(`(?<![a-zA-Z0-9_$.])\\b${fieldName}\\b(?![a-zA-Z0-9_$])`, 'g');
+            fnInner = fnInner.replace(re, `${prefix}${fieldName}`);
+          }
+        }
+        cBody = cBody.slice(0, span.fnBodyStart) + fnInner + cBody.slice(span.fnEnd - 1);
+      }
+
+      transpiledClassesCode += `class ${cls.className} {${cBody}}\n\n`;
+    }
+
+    if (mainClass) {
+      body = mainClass.classBody;
+      const methodRegex = /(?:public\s+|private\s+|protected\s+)?(?:static\s+)?(?:void|int|double|float|long|short|byte|boolean|String|char|[A-Z][a-zA-Z0-9_]*)(?:\s*\[\s*\])*\s+([a-zA-Z_$][a-zA-Z0-9_$]*)\s*\(([^)]*)\)\s*\{/g;
+      const methods = [];
+      let m;
+      while ((m = methodRegex.exec(body)) !== null) {
+        const fnName = m[1];
+        const rawParams = m[2];
+        const fullMatch = m[0];
+        const paramList = rawParams.trim() ? rawParams.split(',').map(p => {
+          const parts = p.trim().split(/\s+/);
+          const type = parts.slice(0, -1).join(' ');
+          const name = parts[parts.length - 1];
+          return { type, name };
+        }) : [];
+        methods.push({ fullMatch, fnName, paramList, rawParams });
+      }
+
+      const counts = {};
+      for (const item of methods) {
+        counts[item.fnName] = (counts[item.fnName] || 0) + 1;
+      }
+
+      const dispatchers = [];
+      const overloadTrackers = {};
+
+      for (const item of methods) {
+        const { fullMatch, fnName, paramList, rawParams } = item;
+        const cleanParams = rawParams.replace(/\b(?:void|int|double|float|long|short|byte|boolean|String|char|[A-Z][a-zA-Z0-9_]*)(?:\s*\[\s*\])*\s+/g, '');
+        if (counts[fnName] > 1 && fnName !== 'main') {
+          const idx = overloadTrackers[fnName] || 0;
+          overloadTrackers[fnName] = idx + 1;
+          const internalName = `__ovld_${fnName}_${idx}`;
+          body = body.replace(fullMatch, `function ${internalName}(${cleanParams}) {`);
+          let d = dispatchers.find(x => x.fnName === fnName);
+          if (!d) {
+            d = { fnName, overloads: [] };
+            dispatchers.push(d);
+          }
+          d.overloads.push({
+            internalName,
+            paramTypes: paramList.map(p => p.type),
+            arity: paramList.length
+          });
+        } else {
+          body = body.replace(fullMatch, `function ${fnName}(${cleanParams}) {`);
+        }
+      }
+
+      for (const d of dispatchers) {
+        const { fnName, overloads } = d;
+        let dispatcherCode = `\nfunction ${fnName}(...__args) {\n`;
+        for (const ov of overloads) {
+          if (ov.paramTypes.length === 1 && (ov.paramTypes[0] === 'String' || ov.paramTypes[0] === 'boolean')) {
+            const typeCheck = ov.paramTypes[0] === 'String' ? `typeof __args[0] === 'string'` : `typeof __args[0] === 'boolean'`;
+            dispatcherCode += `  if (__args.length === ${ov.arity} && ${typeCheck}) return ${ov.internalName}(...__args);\n`;
+          } else {
+            dispatcherCode += `  if (__args.length === ${ov.arity}) return ${ov.internalName}(...__args);\n`;
+          }
+        }
+        dispatcherCode += `  return ${overloads[0].internalName}(...__args);\n}\n`;
+        body += dispatcherCode;
+      }
+
+      hasTranspiledMain = true;
+    }
+  } else {
+    const hasMain = /(?:public\s+|private\s+|protected\s+)?(?:static\s+)?void\s+main\s*\([^)]*\)\s*\{/.test(code);
+    if (hasMain) {
+      const mainMatch = code.match(/(?:public\s+|private\s+|protected\s+)?(?:static\s+)?void\s+main\s*\([^)]*\)\s*\{([\s\S]*)\}/);
+      if (mainMatch) {
+        body = mainMatch[1];
+        hasTranspiledMain = true;
+      }
+    }
+  }
 
   // 4. Collect declared double/float variables
   const floatVars = new Set();
@@ -294,30 +391,36 @@ function transpileJavaToJS(javaCode) {
     'let $1;'
   );
 
-  // Transform remaining Java primitive types and object types to let
-  body = body.replace(
-    /\b(?:int|double|float|long|short|byte|boolean|String|char)(?:\s*\[\s*\])*\s+(?=[a-zA-Z_$])/g,
-    'let '
-  );
-
-  // Scanner instantiation:
+  // Scanner instantiation before generic let conversion:
   body = body.replace(
     /\b(?:Scanner\s+)?([a-zA-Z_$][a-zA-Z0-9_$]*)\s*=\s*new\s+Scanner\s*\([^)]*\);?/g,
     'let $1 = new Scanner(stdinInput);'
   );
 
+  // Transform remaining Java primitive types and object types to let
+  body = body.replace(
+    /(?<!\blet\s+)\b(?:int|double|float|long|short|byte|boolean|String|char|[A-Z][a-zA-Z0-9_]*)(?:\s*\[\s*\])*\s+(?=[a-zA-Z_$])/g,
+    'let '
+  );
+
+  // Strip remaining access modifiers (public, private, protected)
+  body = body.replace(/\b(?:public|private|protected)\s+/g, '');
+  transpiledClassesCode = transpiledClassesCode.replace(/\b(?:public|private|protected)\s+/g, '');
+
   // String equals:
   body = body.replace(/([a-zA-Z0-9_$.()]+)\.equals\(([^)]+)\)/g, '($1 === $2)');
   body = body.replace(/([a-zA-Z0-9_$.()]+)\.equalsIgnoreCase\(([^)]+)\)/g, '(String($1).toLowerCase() === String($2).toLowerCase())');
 
+  let fullCode = transpiledClassesCode + body;
+
   // 10. Restore string literals
-  body = body.replace(/__STR_(\d+)__/g, (_, idx) => stringLiterals[Number(idx)]);
+  fullCode = fullCode.replace(/__STR_(\d+)__/g, (_, idx) => stringLiterals[Number(idx)]);
 
   if (hasTranspiledMain) {
-    body += '\nif (typeof main === "function") { main([]); }\n';
+    fullCode += '\nif (typeof main === "function") { main([]); }\n';
   }
 
-  return body;
+  return fullCode;
 }
 
 /**
