@@ -16,49 +16,6 @@ const TOKEN_REGEX = new RegExp(
   'gm'
 );
 
-// Built-in intelligent auto-suggestions tailored specifically for Java coding
-const BASE_SUGGESTIONS = [
-  { label: 'System.out.println', kind: 'method', insert: 'System.out.println();' },
-  { label: 'System.out.print', kind: 'method', insert: 'System.out.print();' },
-  { label: 'Scanner sc = new Scanner(System.in);', kind: 'snippet', insert: 'Scanner sc = new Scanner(System.in);' },
-  { label: 'public static void main', kind: 'snippet', insert: 'public static void main(String[] args) {\n    \n}' },
-  { label: 'public class', kind: 'snippet', insert: 'public class Solution {\n    \n}' },
-  { label: 'for (int i = 0; i < n; i++)', kind: 'snippet', insert: 'for (int i = 0; i < ; i++) {\n    \n}' },
-  { label: 'for (int x : arr)', kind: 'snippet', insert: 'for (int x : ) {\n    \n}' },
-  { label: 'if', kind: 'snippet', insert: 'if () {\n    \n}' },
-  { label: 'if...else', kind: 'snippet', insert: 'if () {\n    \n} else {\n    \n}' },
-  { label: 'while', kind: 'snippet', insert: 'while () {\n    \n}' },
-  { label: 'switch', kind: 'snippet', insert: 'switch () {\n    case :\n        break;\n    default:\n        break;\n}' },
-  { label: 'try...catch', kind: 'snippet', insert: 'try {\n    \n} catch (Exception e) {\n    \n}' },
-  { label: 'ArrayList<Integer>', kind: 'snippet', insert: 'ArrayList<Integer> list = new ArrayList<>();' },
-  { label: 'Scanner', kind: 'type', insert: 'Scanner ' },
-  { label: 'String', kind: 'type', insert: 'String ' },
-  { label: 'StringBuilder', kind: 'type', insert: 'StringBuilder ' },
-  { label: 'int', kind: 'type', insert: 'int ' },
-  { label: 'double', kind: 'type', insert: 'double ' },
-  { label: 'boolean', kind: 'type', insert: 'boolean ' },
-  { label: 'char', kind: 'type', insert: 'char ' },
-  { label: 'long', kind: 'type', insert: 'long ' },
-  { label: 'float', kind: 'type', insert: 'float ' },
-  { label: 'void', kind: 'type', insert: 'void ' },
-  { label: 'public', kind: 'keyword', insert: 'public ' },
-  { label: 'private', kind: 'keyword', insert: 'private ' },
-  { label: 'protected', kind: 'keyword', insert: 'protected ' },
-  { label: 'static', kind: 'keyword', insert: 'static ' },
-  { label: 'class', kind: 'keyword', insert: 'class ' },
-  { label: 'return', kind: 'keyword', insert: 'return ' },
-  { label: 'break', kind: 'keyword', insert: 'break;' },
-  { label: 'continue', kind: 'keyword', insert: 'continue;' },
-  { label: 'new', kind: 'keyword', insert: 'new ' },
-  { label: 'Math.max', kind: 'method', insert: 'Math.max()' },
-  { label: 'Math.min', kind: 'method', insert: 'Math.min()' },
-  { label: 'Math.abs', kind: 'method', insert: 'Math.abs()' },
-  { label: 'Math.sqrt', kind: 'method', insert: 'Math.sqrt()' },
-  { label: 'Math.pow', kind: 'method', insert: 'Math.pow()' },
-  { label: 'Arrays.sort', kind: 'method', insert: 'Arrays.sort()' },
-  { label: 'Arrays.toString', kind: 'method', insert: 'Arrays.toString()' }
-];
-
 // Bracket pair definitions
 const BRACKET_PAIRS = {
   '(': ')',
@@ -300,20 +257,11 @@ export default function CodeEditor({
   const textareaRef = useRef(null);
   const preRef = useRef(null);
   const gutterRef = useRef(null);
-  const selectedSuggestionRef = useRef(null);
-  const suggestionsListRef = useRef(null);
   const pendingSelectionRef = useRef(null);
-  const lastPrefixRef = useRef('');
-  const selectedSuggestionIdxRef = useRef(0);
 
-  // Caret position & cursor coordinates for bracket matching & auto-complete
+  // Caret position & cursor coordinates for bracket matching
   const [cursorPos, setCursorPos] = useState(0);
   const [cursorCoords, setCursorCoords] = useState({ line: 1, col: 1 });
-
-  // Auto-suggestions dropdown state
-  const [suggestions, setSuggestions] = useState([]);
-  const [selectedSuggestionIdx, setSelectedSuggestionIdx] = useState(0);
-  const [suggestionMenuPos, setSuggestionMenuPos] = useState(null); // { top, left, prefix }
   const [formatNotice, setFormatNotice] = useState(false);
 
   // Line count for gutter
@@ -344,105 +292,8 @@ export default function CodeEditor({
     }
   }, [value]);
 
-  // Scroll active suggestion into view within the dropdown container WITHOUT scrolling the parent window
-  useEffect(() => {
-    if (suggestionsListRef.current && selectedSuggestionRef.current) {
-      const container = suggestionsListRef.current;
-      const item = selectedSuggestionRef.current;
-      const itemTop = item.offsetTop;
-      const itemBottom = itemTop + item.offsetHeight;
-      const containerTop = container.scrollTop;
-      const containerBottom = containerTop + container.clientHeight;
-
-      if (itemTop < containerTop) {
-        container.scrollTop = itemTop;
-      } else if (itemBottom > containerBottom) {
-        container.scrollTop = itemBottom - container.clientHeight;
-      }
-    }
-  }, [selectedSuggestionIdx]);
-
-  // Helper: Strictly validate whether auto-suggestions are allowed at the current cursor location
-  const checkAutocompleteContext = (textBefore) => {
-    if (!textBefore || textBefore.length === 0) return { show: false };
-
-    const lastChar = textBefore.slice(-1);
-
-    // 1. Never show if immediately preceded by statement terminator, structural brackets or operators
-    if (/[\s;}{()\[\]:,=+\-*\/%><!&|^]/.test(lastChar)) {
-      return { show: false };
-    }
-
-    const lines = textBefore.split('\n');
-    const currentLine = lines[lines.length - 1];
-    const col = currentLine.length;
-
-    // 2. Never show inside single-line comments (//)
-    const commentIdx = currentLine.indexOf('//');
-    if (commentIdx !== -1 && commentIdx < col) {
-      return { show: false };
-    }
-
-    // 3. Never show inside block comments (/* ... */)
-    const lastBlockOpen = textBefore.lastIndexOf('/*');
-    const lastBlockClose = textBefore.lastIndexOf('*/');
-    if (lastBlockOpen !== -1 && lastBlockOpen > lastBlockClose) {
-      return { show: false };
-    }
-
-    // 4. Never show inside string literals ("..." or '...')
-    let inDouble = false;
-    let inSingle = false;
-    for (let i = 0; i < currentLine.length; i++) {
-      const ch = currentLine[i];
-      const prev = i > 0 ? currentLine[i - 1] : '';
-      if (ch === '"' && prev !== '\\' && !inSingle) inDouble = !inDouble;
-      if (ch === "'" && prev !== '\\' && !inDouble) inSingle = !inSingle;
-    }
-    if (inDouble || inSingle) {
-      return { show: false };
-    }
-
-    // 5. Never show if the trimmed line ends with statement terminator or closing brace
-    const trimmed = currentLine.trimEnd();
-    if (trimmed.endsWith(';') || trimmed.endsWith('}')) {
-      return { show: false };
-    }
-
-    // 6. Dot accessor: e.g. "sc." or "sc.next" or "System." or "Math."
-    const dotMatch = textBefore.match(/([a-zA-Z_$][a-zA-Z0-9_$.]*)\.([a-zA-Z0-9_$]*)$/);
-    if (dotMatch) {
-      return {
-        show: true,
-        isDot: true,
-        targetObj: dotMatch[1],
-        prefix: dotMatch[2] || ''
-      };
-    }
-
-    // 7. Regular identifier prefix (must be actively typing an identifier)
-    // Only show if preceded by start of line, whitespace, or open parenthesis/bracket
-    const prefixMatch = textBefore.match(/(?:^|[\s(])([a-zA-Z_$][a-zA-Z0-9_$]*)$/);
-    if (prefixMatch && prefixMatch[1] && prefixMatch[1].length >= 2) {
-      const pfx = prefixMatch[1];
-      // Don't show if typing variable name right after a type (e.g. "int ra", "double len", "String na")
-      const beforePrefix = currentLine.slice(0, currentLine.length - pfx.length).trimEnd();
-      if (/\b(int|double|float|long|short|byte|boolean|char|String|Scanner|void|var)\b$/.test(beforePrefix)) {
-        return { show: false };
-      }
-
-      return {
-        show: true,
-        isDot: false,
-        prefix: pfx
-      };
-    }
-
-    return { show: false };
-  };
-
   // Update cursor position and line/col indicator
-  const updateCursorInfo = useCallback((forceResetIndex = false) => {
+  const updateCursorInfo = useCallback(() => {
     const textarea = textareaRef.current;
     if (!textarea) return;
     const pos = textarea.selectionStart;
@@ -454,155 +305,6 @@ export default function CodeEditor({
     const line = lines.length;
     const col = lines[lines.length - 1].length + 1;
     setCursorCoords({ line, col });
-
-    // Validate autocomplete placement
-    const check = checkAutocompleteContext(textBefore);
-    if (!check.show) {
-      setSuggestions([]);
-      setSuggestionMenuPos(null);
-      lastPrefixRef.current = '';
-      selectedSuggestionIdxRef.current = 0;
-      setSelectedSuggestionIdx(0);
-      return;
-    }
-
-    const prefix = check.prefix || '';
-    let filtered = [];
-
-    if (check.isDot && check.targetObj) {
-      const fullObj = check.targetObj.toLowerCase();
-      let dotList = [];
-      if (fullObj === 'sc' || fullObj.endsWith('.sc') || fullObj.includes('scanner')) {
-        dotList = [
-          { label: 'nextInt()', kind: 'method', insert: 'nextInt()' },
-          { label: 'nextDouble()', kind: 'method', insert: 'nextDouble()' },
-          { label: 'nextLine()', kind: 'method', insert: 'nextLine()' },
-          { label: 'next()', kind: 'method', insert: 'next()' },
-          { label: 'nextLong()', kind: 'method', insert: 'nextLong()' },
-          { label: 'hasNextInt()', kind: 'method', insert: 'hasNextInt()' },
-          { label: 'hasNext()', kind: 'method', insert: 'hasNext()' },
-          { label: 'close()', kind: 'method', insert: 'close();' }
-        ];
-      } else if (fullObj === 'system.out' || fullObj === 'out' || fullObj.endsWith('.out')) {
-        dotList = [
-          { label: 'println()', kind: 'method', insert: 'println();' },
-          { label: 'print()', kind: 'method', insert: 'print();' },
-          { label: 'printf()', kind: 'method', insert: 'printf();' }
-        ];
-      } else if (fullObj === 'system' || fullObj === 'sys') {
-        dotList = [
-          { label: 'out.println()', kind: 'method', insert: 'out.println();' },
-          { label: 'out.print()', kind: 'method', insert: 'out.print();' },
-          { label: 'out.printf()', kind: 'method', insert: 'out.printf();' },
-          { label: 'currentTimeMillis()', kind: 'method', insert: 'currentTimeMillis()' },
-          { label: 'exit(0)', kind: 'method', insert: 'exit(0);' }
-        ];
-      } else if (fullObj === 'math') {
-        dotList = [
-          { label: 'max()', kind: 'method', insert: 'max()' },
-          { label: 'min()', kind: 'method', insert: 'min()' },
-          { label: 'abs()', kind: 'method', insert: 'abs()' },
-          { label: 'sqrt()', kind: 'method', insert: 'sqrt()' },
-          { label: 'pow()', kind: 'method', insert: 'pow()' },
-          { label: 'floor()', kind: 'method', insert: 'floor()' },
-          { label: 'ceil()', kind: 'method', insert: 'ceil()' },
-          { label: 'round()', kind: 'method', insert: 'round()' }
-        ];
-      } else if (fullObj === 'arrays') {
-        dotList = [
-          { label: 'sort()', kind: 'method', insert: 'sort()' },
-          { label: 'toString()', kind: 'method', insert: 'toString()' },
-          { label: 'binarySearch()', kind: 'method', insert: 'binarySearch()' },
-          { label: 'fill()', kind: 'method', insert: 'fill()' }
-        ];
-      } else if (fullObj === 'character') {
-        dotList = [
-          { label: 'isLetter()', kind: 'method', insert: 'isLetter()' },
-          { label: 'isDigit()', kind: 'method', insert: 'isDigit()' },
-          { label: 'toLowerCase()', kind: 'method', insert: 'toLowerCase()' },
-          { label: 'toUpperCase()', kind: 'method', insert: 'toUpperCase()' }
-        ];
-      } else {
-        dotList = [
-          { label: 'length()', kind: 'method', insert: 'length()' },
-          { label: 'charAt()', kind: 'method', insert: 'charAt()' },
-          { label: 'substring()', kind: 'method', insert: 'substring()' },
-          { label: 'equals()', kind: 'method', insert: 'equals()' },
-          { label: 'equalsIgnoreCase()', kind: 'method', insert: 'equalsIgnoreCase()' },
-          { label: 'contains()', kind: 'method', insert: 'contains()' },
-          { label: 'indexOf()', kind: 'method', insert: 'indexOf()' },
-          { label: 'toLowerCase()', kind: 'method', insert: 'toLowerCase()' },
-          { label: 'toUpperCase()', kind: 'method', insert: 'toUpperCase()' },
-          { label: 'trim()', kind: 'method', insert: 'trim()' },
-          { label: 'toCharArray()', kind: 'method', insert: 'toCharArray()' }
-        ];
-      }
-
-      filtered = (prefix
-        ? dotList.filter(item => item.label.toLowerCase().startsWith(prefix.toLowerCase()))
-        : dotList).slice(0, 4);
-    } else if (prefix && prefix.length >= 2) {
-      const pfx = prefix.toLowerCase();
-      filtered = BASE_SUGGESTIONS.filter(item =>
-        item.label.toLowerCase().startsWith(pfx) && 
-        item.label.toLowerCase() !== pfx
-      ).slice(0, 4);
-    }
-
-    if (filtered.length > 0) {
-      setSuggestions(filtered);
-
-      // ONLY reset index to 0 if the prefix changed or explicitly requested!
-      if (prefix !== lastPrefixRef.current || forceResetIndex) {
-        lastPrefixRef.current = prefix;
-        selectedSuggestionIdxRef.current = 0;
-        setSelectedSuggestionIdx(0);
-      }
-
-      // Natural, clean positioning without fixed height or tiny scrollbars
-      const containerHeight = textarea.clientHeight || 360;
-      const containerWidth = textarea.clientWidth || 500;
-      const scrollTop = textarea.scrollTop || 0;
-      const scrollLeft = textarea.scrollLeft || 0;
-
-      const lineHeight = 22;
-      const charWidth = 7.8;
-
-      // Coordinates relative to visible viewport
-      const visualY = (line - 1) * lineHeight + 12 - scrollTop;
-      const visualX = (col - 1) * charWidth + 16 - scrollLeft;
-
-      const estimatedHeight = 28 + filtered.length * 32 + 12;
-      const popupWidth = 240;
-
-      const spaceBelow = containerHeight - (visualY + lineHeight);
-      const spaceAbove = visualY;
-
-      let top;
-      let isAbove = false;
-
-      // If near bottom of editor, flip snugly ABOVE the cursor line!
-      if (spaceBelow < estimatedHeight + 10 && spaceAbove > estimatedHeight + 10) {
-        top = Math.max(visualY - estimatedHeight - 4, 6);
-        isAbove = true;
-      } else {
-        top = visualY + lineHeight + 4;
-        if (top + estimatedHeight > containerHeight - 6) {
-          top = Math.max(containerHeight - estimatedHeight - 6, 6);
-        }
-      }
-
-      // Clamp horizontally so it never overflows right or left edge
-      const left = Math.min(Math.max(visualX, 8), Math.max(containerWidth - popupWidth - 10, 8));
-
-      setSuggestionMenuPos({ top, left, prefix, isAbove });
-    } else {
-      setSuggestions([]);
-      setSuggestionMenuPos(null);
-      lastPrefixRef.current = '';
-      selectedSuggestionIdxRef.current = 0;
-      setSelectedSuggestionIdx(0);
-    }
   }, [value]);
 
   // Handle format document
@@ -623,153 +325,29 @@ export default function CodeEditor({
     if (gutterRef.current) {
       gutterRef.current.scrollTop = scrollTop;
     }
-    // Close suggestions on scroll to prevent detached floating popup
-    if (suggestions.length > 0) {
-      setSuggestions([]);
-      setSuggestionMenuPos(null);
-    }
   };
 
-  // Insert a selected auto-suggestion with robust cursor-inside-brackets placement
-  const applySuggestion = (item) => {
-    const textarea = textareaRef.current;
-    if (!textarea || !suggestionMenuPos) return;
-
-    const start = textarea.selectionStart;
-    const prefix = suggestionMenuPos.prefix;
-    const prefixStart = start - prefix.length;
-
-    const newVal = value.substring(0, prefixStart) + item.insert + value.substring(start);
-
-    // Calculate exact target cursor position inside parentheses or quotes
-    let targetCursor = prefixStart + item.insert.length;
-    if (item.insert.endsWith('()')) {
-      targetCursor = prefixStart + item.insert.length - 1; // exactly inside ()
-    } else if (item.insert.endsWith('();')) {
-      targetCursor = prefixStart + item.insert.length - 2; // exactly inside ()
-    } else if (item.insert.endsWith('("")')) {
-      targetCursor = prefixStart + item.insert.length - 2; // inside ""
-    } else if (item.insert.includes('() {\n  \n}')) {
-      const openParenIdx = item.insert.indexOf('(');
-      if (openParenIdx !== -1) {
-        targetCursor = prefixStart + openParenIdx + 1;
-      }
-    }
-
-    // Crucial: Set pendingSelectionRef so useLayoutEffect sets it the moment React commits DOM!
-    pendingSelectionRef.current = targetCursor;
-
-    // Immediately update DOM elements directly
-    textarea.value = newVal;
-    textarea.selectionStart = targetCursor;
-    textarea.selectionEnd = targetCursor;
-    setCursorPos(targetCursor);
-
-    // Close suggestions
-    setSuggestions([]);
-    setSuggestionMenuPos(null);
-    lastPrefixRef.current = '';
-    selectedSuggestionIdxRef.current = 0;
-    setSelectedSuggestionIdx(0);
-
-    // Notify parent
-    onChange(newVal);
-
-    requestAnimationFrame(() => {
-      if (textareaRef.current) {
-        textareaRef.current.selectionStart = targetCursor;
-        textareaRef.current.selectionEnd = targetCursor;
-        textareaRef.current.focus();
-      }
-    });
-  };
-
-  // KeyUp handler: close suggestions on navigation or escape, recalculate on typing
+  // KeyUp handler: update cursor location
   const handleKeyUp = (e) => {
-    if (e.key === 'Escape' || e.key === 'Esc') {
-      setSuggestions([]);
-      setSuggestionMenuPos(null);
-      return;
+    const textarea = textareaRef.current;
+    if (textarea) {
+      setCursorPos(textarea.selectionStart);
     }
-
-    // When cursor is navigated with arrow keys or home/end/page keys, close suggestions
-    if ([
-      'ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown',
-      'Left', 'Right', 'Up', 'Down',
-      'Home', 'End', 'PageUp', 'PageDown'
-    ].includes(e.key)) {
-      const textarea = textareaRef.current;
-      if (textarea) {
-        setCursorPos(textarea.selectionStart);
-      }
-      setSuggestions([]);
-      setSuggestionMenuPos(null);
-      return;
-    }
-
-    if (['Shift', 'Alt', 'Control', 'Meta', 'Tab', 'Enter'].includes(e.key)) {
-      const textarea = textareaRef.current;
-      if (textarea) {
-        setCursorPos(textarea.selectionStart);
-      }
-      return;
-    }
-
-    updateCursorInfo(false);
+    updateCursorInfo();
   };
 
   // Keyboard enhancements:
-  // 1. Suggestion navigation (ArrowDown, ArrowUp, Tab, Enter, Escape)
-  // 2. Alt + Up / Alt + Down (Move sentence/line up and down)
-  // 3. Tab / Shift+Tab (Indent / Unindent line or selection)
-  // 4. Auto-closing pairs & Backspace pair deletion
-  // 5. Smart Enter key (Auto-indent + block expansion)
-  // 6. Shift + Alt + F (Format Code shortcut)
+  // 1. Alt + Up / Alt + Down (Move sentence/line up and down)
+  // 2. Tab / Shift+Tab (Indent / Unindent line or selection)
+  // 3. Auto-closing pairs & Backspace pair deletion
+  // 4. Smart Enter key (Auto-indent + block expansion)
+  // 5. Shift + Alt + F (Format Code shortcut)
   const handleKeyDown = (e) => {
     const textarea = textareaRef.current;
     if (!textarea) return;
 
     const start = textarea.selectionStart;
     const end = textarea.selectionEnd;
-
-    // 1. Handle suggestion menu keyboard navigation first
-    if (suggestions.length > 0 && suggestionMenuPos) {
-      if (e.key === 'ArrowDown' || e.key === 'Down') {
-        e.preventDefault();
-        e.stopPropagation();
-        const nextIdx = (selectedSuggestionIdxRef.current + 1) % suggestions.length;
-        selectedSuggestionIdxRef.current = nextIdx;
-        setSelectedSuggestionIdx(nextIdx);
-        return;
-      }
-      if (e.key === 'ArrowUp' || e.key === 'Up') {
-        e.preventDefault();
-        e.stopPropagation();
-        const prevIdx = (selectedSuggestionIdxRef.current - 1 + suggestions.length) % suggestions.length;
-        selectedSuggestionIdxRef.current = prevIdx;
-        setSelectedSuggestionIdx(prevIdx);
-        return;
-      }
-      if (e.key === 'Tab' || e.key === 'Enter') {
-        e.preventDefault();
-        e.stopPropagation();
-        const chosen = suggestions[selectedSuggestionIdxRef.current] || suggestions[selectedSuggestionIdx] || suggestions[0];
-        if (chosen) {
-          applySuggestion(chosen);
-        }
-        return;
-      }
-      if (e.key === 'Escape' || e.key === 'Esc') {
-        e.preventDefault();
-        e.stopPropagation();
-        setSuggestions([]);
-        setSuggestionMenuPos(null);
-        lastPrefixRef.current = '';
-        selectedSuggestionIdxRef.current = 0;
-        setSelectedSuggestionIdx(0);
-        return;
-      }
-    }
 
     // 2. Ctrl + / or Cmd + / -> Toggle Line Comment (//)
     if ((e.ctrlKey || e.metaKey) && e.key === '/') {
@@ -1023,15 +601,9 @@ export default function CodeEditor({
             value={value}
             onChange={(e) => {
               onChange(e.target.value);
-              requestAnimationFrame(() => updateCursorInfo(false));
+              requestAnimationFrame(updateCursorInfo);
             }}
-            onClick={() => updateCursorInfo(false)}
-            onBlur={() => {
-              setTimeout(() => {
-                setSuggestions([]);
-                setSuggestionMenuPos(null);
-              }, 150);
-            }}
+            onClick={updateCursorInfo}
             onKeyUp={handleKeyUp}
             onKeyDown={handleKeyDown}
             onScroll={handleScroll}
@@ -1050,67 +622,6 @@ export default function CodeEditor({
               fontVariantLigatures: 'none'
             }}
           />
-
-          {/* 3. Floating Auto-Suggestions / IntelliSense Dropdown */}
-          {suggestions.length > 0 && suggestionMenuPos && (
-            <div
-              ref={suggestionsListRef}
-              className="absolute z-50 bg-[#161b22] border border-[#30363d] rounded-xl shadow-[0_16px_40px_rgba(0,0,0,0.9)] min-w-[210px] max-w-[280px] backdrop-blur-md overflow-hidden select-none"
-              style={{
-                top: `${suggestionMenuPos.top}px`,
-                left: `${suggestionMenuPos.left}px`
-              }}
-            >
-              <div className="px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider text-zinc-400 border-b border-[#21262d] flex justify-between items-center bg-[#0d1117]/90">
-                <span className="flex items-center gap-1.5">
-                  <span className="w-1.5 h-1.5 rounded-full bg-amber-400 inline-block"></span>
-                  Suggestions
-                </span>
-                <span className="font-normal lowercase text-[9px] text-zinc-500 font-mono">Tab/Enter pick</span>
-              </div>
-              <div className="py-1">
-                {suggestions.map((item, idx) => (
-                  <div
-                    key={idx}
-                    ref={idx === selectedSuggestionIdx ? selectedSuggestionRef : null}
-                    onMouseDown={(e) => {
-                      e.preventDefault();
-                      e.stopPropagation();
-                      applySuggestion(item);
-                    }}
-                    onMouseEnter={() => {
-                      selectedSuggestionIdxRef.current = idx;
-                      setSelectedSuggestionIdx(idx);
-                    }}
-                    className={`px-3 py-1.5 flex items-center justify-between text-xs cursor-pointer transition-colors ${
-                      idx === selectedSuggestionIdx
-                        ? 'bg-amber-500/20 text-amber-200 font-medium border-l-2 border-amber-400 pl-2.5'
-                        : 'text-zinc-300 hover:bg-[#21262d]/60'
-                    }`}
-                  >
-                    <div className="flex items-center space-x-2 truncate">
-                      <span
-                        className={`text-[9px] font-bold px-1.5 py-0.5 rounded uppercase font-mono ${
-                          item.kind === 'keyword'
-                            ? 'bg-purple-500/20 text-purple-300 border border-purple-500/30'
-                            : item.kind === 'snippet'
-                            ? 'bg-amber-500/20 text-amber-300 border border-amber-500/30'
-                            : item.kind === 'method'
-                            ? 'bg-sky-500/20 text-sky-300 border border-sky-500/30'
-                            : item.kind === 'type'
-                            ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/30'
-                            : 'bg-zinc-700/50 text-zinc-400'
-                        }`}
-                      >
-                        {item.kind.slice(0, 3)}
-                      </span>
-                      <span className="truncate text-zinc-100 font-mono text-[11px]">{item.label}</span>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-          )}
         </div>
       </div>
 
