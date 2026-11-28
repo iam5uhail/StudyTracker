@@ -669,8 +669,8 @@ export default function JavaPracticeView() {
                 className={`flex-shrink-0 px-3 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center space-x-1.5 whitespace-nowrap ${
                   tab.isDone
                     ? selectedLevelId === tab.id
-                      ? 'bg-emerald-500/25 text-emerald-300 border border-emerald-500/50 shadow-sm'
-                      : 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/30 hover:bg-emerald-500/20'
+                      ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/50 shadow-sm ring-1 ring-emerald-500/30'
+                      : 'bg-theme-cardSub text-zinc-300 hover:text-emerald-300 border border-emerald-500/30 hover:border-emerald-500/50'
                     : selectedLevelId === tab.id
                     ? 'bg-amber-500/20 text-amber-400 border border-amber-500/40 shadow-sm'
                     : 'bg-theme-cardSub text-theme-muted hover:text-theme-text border border-theme-border'
@@ -679,7 +679,7 @@ export default function JavaPracticeView() {
                 {tab.isDone && <Check className="w-3 h-3 text-emerald-400" />}
                 <span>{tab.label}</span>
                 <span className={`text-[10px] font-mono px-1.5 py-0.2 rounded ${
-                  tab.isDone ? 'bg-emerald-950/50 text-emerald-300' : 'bg-black/30'
+                  tab.isDone ? 'bg-emerald-500/15 text-emerald-300' : 'bg-black/30'
                 }`}>
                   {tab.count}
                 </span>
@@ -787,40 +787,36 @@ export default function JavaPracticeView() {
               return (
                 <div
                   key={group.id}
-                  className={`bg-theme-card border rounded-3xl overflow-hidden shadow-sm transition-colors ${
-                    isGroupComplete ? 'border-emerald-500/40 shadow-emerald-950/20' : 'border-theme-border'
+                  className={`bg-theme-card border rounded-3xl overflow-hidden shadow-sm transition-all ${
+                    isGroupComplete
+                      ? 'border-theme-border hover:border-emerald-500/40 border-l-4 border-l-emerald-500'
+                      : 'border-theme-border'
                   }`}
                 >
                   {/* Level Header Accordion Trigger */}
                   <div
                     onClick={() => toggleLevelAccordion(group.id)}
-                    className={`p-4 sm:p-5 border-b cursor-pointer transition-colors flex items-center justify-between gap-3 ${
-                      isGroupComplete
-                        ? 'bg-emerald-500/10 hover:bg-emerald-500/15 border-emerald-500/30'
-                        : 'bg-theme-cardSub/60 hover:bg-theme-cardSub border-theme-border'
-                    }`}
+                    className="p-4 sm:p-5 bg-theme-cardSub/60 hover:bg-theme-cardSub/90 border-b border-theme-border cursor-pointer transition-colors flex items-center justify-between gap-3"
                   >
                     <div className="flex items-center space-x-3 min-w-0">
                       <div className={`w-9 h-9 rounded-xl border flex items-center justify-center flex-shrink-0 transition-colors ${
                         isGroupComplete
-                          ? 'bg-emerald-500/20 border-emerald-500/40 text-emerald-400'
+                          ? 'bg-emerald-500/10 border-emerald-500/25 text-emerald-400'
                           : 'bg-amber-500/15 border-amber-500/30 text-amber-500'
                       }`}>
                         {isGroupComplete ? (
-                          <CheckCircle2 className="w-4.5 h-4.5 text-emerald-400" />
+                          <CheckCircle2 className="w-4 h-4 text-emerald-400" />
                         ) : (
                           <Coffee className="w-4 h-4" />
                         )}
                       </div>
                       <div className="min-w-0">
                         <div className="flex flex-wrap items-center gap-2">
-                          <h3 className={`text-sm sm:text-base font-bold truncate ${
-                            isGroupComplete ? 'text-emerald-300 font-extrabold' : 'text-theme-text'
-                          }`}>
+                          <h3 className="text-sm sm:text-base font-bold text-theme-text truncate">
                             {group.title}
                           </h3>
                           {isGroupComplete && (
-                            <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/25 text-emerald-300 border border-emerald-500/40 flex items-center gap-1 shadow-sm">
+                            <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 flex items-center gap-1">
                               <Check className="w-2.5 h-2.5" /> Complete
                             </span>
                           )}
@@ -833,31 +829,21 @@ export default function JavaPracticeView() {
 
                     <div className="flex items-center space-x-3 flex-shrink-0">
                       <div className="text-right">
-                        <div className={`text-xs font-mono font-bold ${
-                          isGroupComplete ? 'text-emerald-400' : 'text-theme-text'
-                        }`}>
+                        <div className="text-xs font-mono font-bold text-theme-text">
                           {group.doneCount} / {group.allCount}
                         </div>
                         <div className={`text-[10px] font-mono ${
-                          isGroupComplete
-                            ? 'text-emerald-400 font-bold'
-                            : hasProgress
-                            ? 'text-emerald-400 font-semibold'
-                            : 'text-theme-muted'
+                          hasProgress ? 'text-emerald-400 font-semibold' : 'text-theme-muted'
                         }`}>
                           {groupPct}% solved
                         </div>
                       </div>
 
-                      <div className={`w-16 sm:w-28 h-2 sm:h-2.5 rounded-full overflow-hidden ${
-                        isGroupComplete ? 'bg-emerald-950/40 border border-emerald-500/30' : 'bg-theme-border'
-                      }`}>
+                      <div className="w-16 sm:w-28 h-2 sm:h-2.5 bg-theme-border rounded-full overflow-hidden">
                         <div
                           className={`h-full rounded-full transition-all duration-500 ${
-                            isGroupComplete
-                              ? 'bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.6)]'
-                              : hasProgress
-                              ? 'bg-gradient-to-r from-emerald-600 via-emerald-500 to-teal-400'
+                            hasProgress
+                              ? 'bg-gradient-to-r from-emerald-500 via-emerald-400 to-teal-400 shadow-[0_0_8px_rgba(16,185,129,0.35)]'
                               : 'bg-amber-500'
                           }`}
                           style={{ width: `${groupPct}%` }}
@@ -865,9 +851,9 @@ export default function JavaPracticeView() {
                       </div>
 
                       <ChevronDown
-                        className={`w-4 h-4 transition-transform duration-300 ${
-                          isGroupComplete ? 'text-emerald-400' : 'text-theme-muted'
-                        } ${isOpen ? '' : '-rotate-90'}`}
+                        className={`w-4 h-4 text-theme-muted transition-transform duration-300 ${
+                          isOpen ? '' : '-rotate-90'
+                        }`}
                       />
                     </div>
                   </div>
