@@ -119,17 +119,23 @@ function transpileJavaToJS(javaCode) {
     for (const cls of otherClasses) {
       let cBody = cls.classBody;
 
-      // Collect field names
+      // Collect field names (supports multiple fields: int length, width; or int a = 1, b = 2;)
       const fields = [];
-      const fieldDeclRegex = /(?:public\s+|private\s+|protected\s+)?(static\s+)?(?:int|double|float|long|short|byte|boolean|String|char|[A-Z][a-zA-Z0-9_]*)(?:\s*\[\s*\])*\s+([a-zA-Z_$][a-zA-Z0-9_$]*)\s*(?:=\s*([^;]+))?;/g;
-      let fm;
-      while ((fm = fieldDeclRegex.exec(cBody)) !== null) {
-        fields.push({ fieldName: fm[2], isStatic: !!fm[1] });
-      }
-
-      // Convert field declarations to JS class fields
-      cBody = cBody.replace(fieldDeclRegex, (m, staticPart, fieldName, initExpr) => {
-        return `${staticPart || ''}${fieldName}${initExpr !== undefined ? ' = ' + initExpr : ''};`;
+      const fieldDeclRegex = /(?:public\s+|private\s+|protected\s+)?(static\s+)?(?:int|double|float|long|short|byte|boolean|String|char|[A-Z][a-zA-Z0-9_]*)(?:\s*\[\s*\])*\s+([^;(){]+);/g;
+      cBody = cBody.replace(fieldDeclRegex, (m, staticPart, declList) => {
+        const parts = declList.split(',');
+        const jsDeclarations = [];
+        for (const part of parts) {
+          const trimmed = part.trim();
+          const match = trimmed.match(/^([a-zA-Z_$][a-zA-Z0-9_$]*)(?:\s*=\s*(.*))?$/);
+          if (match) {
+            const fieldName = match[1];
+            const initExpr = match[2];
+            fields.push({ fieldName, isStatic: !!staticPart });
+            jsDeclarations.push(`${staticPart || ''}${fieldName}${initExpr !== undefined ? ' = ' + initExpr : ''};`);
+          }
+        }
+        return jsDeclarations.join('\n');
       });
 
       // Convert constructor
