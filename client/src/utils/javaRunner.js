@@ -82,7 +82,7 @@ function transpileJavaToJS(javaCode) {
   if (classMatch && hasMain) {
     body = classMatch[1];
     // Transform all methods into functions with Java Method Overloading Support
-    const methodRegex = /(?:public\s+|private\s+|protected\s+)?(?:static\s+)?(?:int|double|float|long|short|byte|boolean|void|String|char|int\[\]|String\[\]|[A-Z][a-zA-Z0-9_]*)\s+([a-zA-Z_$][a-zA-Z0-9_$]*)\s*\(([^)]*)\)\s*\{/g;
+    const methodRegex = /(?:public\s+|private\s+|protected\s+)?(?:static\s+)?(?:void|int|double|float|long|short|byte|boolean|String|char|[A-Z][a-zA-Z0-9_]*)(?:\s*\[\s*\])*\s+([a-zA-Z_$][a-zA-Z0-9_$]*)\s*\(([^)]*)\)\s*\{/g;
     const methods = [];
     let m;
     while ((m = methodRegex.exec(body)) !== null) {
@@ -108,7 +108,7 @@ function transpileJavaToJS(javaCode) {
 
     for (const item of methods) {
       const { fullMatch, fnName, paramList, rawParams } = item;
-      const cleanParams = rawParams.replace(/\b(?:int|double|float|long|short|byte|boolean|String|char)(?:\[\s*\])?\s+/g, '');
+      const cleanParams = rawParams.replace(/\b(?:void|int|double|float|long|short|byte|boolean|String|char|[A-Z][a-zA-Z0-9_]*)(?:\s*\[\s*\])*\s+/g, '');
       if (counts[fnName] > 1 && fnName !== 'main') {
         const idx = overloadTrackers[fnName] || 0;
         overloadTrackers[fnName] = idx + 1;
@@ -241,22 +241,63 @@ function transpileJavaToJS(javaCode) {
     });
   }
 
-  // 11. Transform Java types and variable declarations to let
+  const TYPE = '(?:int|double|float|long|short|byte|boolean|String|char|[A-Z][a-zA-Z0-9_]*)';
+
+  // 11. 2D Arrays: int[][] arr = new int[rows][cols]; or int arr[][] = new int[rows][cols];
   body = body.replace(
-    /\b(?:int|double|float|long|short|byte|boolean|String|char)\s+(?=[a-zA-Z_$])/g,
+    new RegExp(`\\b${TYPE}\\s*(?:\\[\\s*\\]){2}\\s*([a-zA-Z_$][a-zA-Z0-9_$]*)\\s*=\\s*new\\s+${TYPE}\\s*\\[([^\\]]+)\\]\\s*\\[([^\\]]+)\\];?`, 'g'),
+    'let $1 = Array.from({ length: $2 }, () => new Array($3).fill(0));'
+  );
+  body = body.replace(
+    new RegExp(`\\b${TYPE}\\s+([a-zA-Z_$][a-zA-Z0-9_$]*)\\s*(?:\\[\\s*\\]){2}\\s*=\\s*new\\s+${TYPE}\\s*\\[([^\\]]+)\\]\\s*\\[([^\\]]+)\\];?`, 'g'),
+    'let $1 = Array.from({ length: $2 }, () => new Array($3).fill(0));'
+  );
+  // standalone new TYPE[r][c]
+  body = body.replace(
+    new RegExp(`\\bnew\\s+${TYPE}\\s*\\[([^\\]]+)\\]\\s*\\[([^\\]]+)\\]`, 'g'),
+    'Array.from({ length: $1 }, () => new Array($2).fill(0))'
+  );
+
+  // Jagged 2D Arrays: int[][] arr = new int[r][];
+  body = body.replace(
+    new RegExp(`\\b${TYPE}\\s*(?:\\[\\s*\\]){2}\\s*([a-zA-Z_$][a-zA-Z0-9_$]*)\\s*=\\s*new\\s+${TYPE}\\s*\\[([^\\]]+)\\]\\s*\\[\\s*\\];?`, 'g'),
+    'let $1 = Array.from({ length: $2 }, () => []);'
+  );
+
+  // 1D Arrays: int[] arr = new int[5]; or int arr[] = new int[5];
+  body = body.replace(
+    new RegExp(`\\b${TYPE}\\s*\\[\\s*\\]\\s*([a-zA-Z_$][a-zA-Z0-9_$]*)\\s*=\\s*new\\s+${TYPE}\\s*\\[([^\\]]+)\\];?`, 'g'),
+    'let $1 = new Array($2).fill(0);'
+  );
+  body = body.replace(
+    new RegExp(`\\b${TYPE}\\s+([a-zA-Z_$][a-zA-Z0-9_$]*)\\s*\\[\\s*\\]\\s*=\\s*new\\s+${TYPE}\\s*\\[([^\\]]+)\\];?`, 'g'),
+    'let $1 = new Array($2).fill(0);'
+  );
+  // standalone new TYPE[n]
+  body = body.replace(
+    new RegExp(`\\bnew\\s+${TYPE}\\s*\\[([^\\]]+)\\]`, 'g'),
+    'new Array($1).fill(0)'
+  );
+
+  // Array literals: int[][] arr = {{1, 2}, {3, 4}}; or int[] arr = {1, 2, 3}; or int[] arr = new int[]{1, 2, 3};
+  body = body.replace(
+    new RegExp(`\\b${TYPE}\\s*(?:\\[\\s*\\])+\\s*([a-zA-Z_$][a-zA-Z0-9_$]*)\\s*=\\s*(?:new\\s+${TYPE}\\s*(?:\\[\\s*\\])+\\s*)?(\\{[^;]*\\});?`, 'g'),
+    (match, varName, literal) => {
+      const converted = literal.replace(/\{/g, '[').replace(/\}/g, ']');
+      return `let ${varName} = ${converted};`;
+    }
+  );
+
+  // Array declarations without immediate assignment: int[][] arr; or int[] arr;
+  body = body.replace(
+    new RegExp(`\\b${TYPE}\\s*(?:\\[\\s*\\])+\\s*([a-zA-Z_$][a-zA-Z0-9_$]*)\\s*;`, 'g'),
+    'let $1;'
+  );
+
+  // Transform remaining Java primitive types and object types to let
+  body = body.replace(
+    /\b(?:int|double|float|long|short|byte|boolean|String|char)(?:\s*\[\s*\])*\s+(?=[a-zA-Z_$])/g,
     'let '
-  );
-
-  // Arrays: int[] arr = new int[5]; -> let arr = new Array(5).fill(0);
-  body = body.replace(
-    /\b(?:int|double|float|long|String|boolean|char)\s*\[\s*\]\s*([a-zA-Z_$][a-zA-Z0-9_$]*)\s*=\s*new\s+(?:int|double|float|long|String|boolean|char)\s*\[([^\]]+)\]/g,
-    'let $1 = new Array($2).fill(0)'
-  );
-
-  // Array literals: int[] arr = {1, 2, 3}; -> let arr = [1, 2, 3];
-  body = body.replace(
-    /\b(?:int|double|float|long|String|boolean|char)\s*\[\s*\]\s*([a-zA-Z_$][a-zA-Z0-9_$]*)\s*=\s*\{([^}]+)\}/g,
-    'let $1 = [$2]'
   );
 
   // Scanner instantiation:
