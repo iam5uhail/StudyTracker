@@ -446,11 +446,44 @@ export function executeJavaProgram(javaCode, stdinInput = '') {
   const outputLines = [];
   let currentLine = '';
 
+  // Helper for Java string formatting (printf and String.format)
+  const formatJavaString = (formatStr, ...args) => {
+    let i = 0;
+    return String(formatStr).replace(/%([0-9.]*)?([dfsnc%])/g, (match, spec, type) => {
+      if (type === 'n') return '\n';
+      if (type === '%') return '%';
+      const arg = args[i++];
+      if (arg === undefined) return match;
+      if (type === 'f') {
+        const precision = spec && spec.includes('.') ? parseInt(spec.split('.')[1], 10) : 6;
+        return Number(arg).toFixed(precision);
+      }
+      if (type === 'd') {
+        return Math.trunc(Number(arg));
+      }
+      if (type === 's') {
+        return String(arg);
+      }
+      if (type === 'c') {
+        return String(arg).charAt(0);
+      }
+      return String(arg);
+    });
+  };
+
+  if (!String.format) {
+    String.format = formatJavaString;
+  }
+
   const System = {
     out: {
       print: (...args) => {
         const text = args.map(a => (a === null ? 'null' : String(a))).join('');
-        currentLine += text;
+        const parts = (currentLine + text).split('\n');
+        for (let j = 0; j < parts.length - 1; j++) {
+          outputLines.push(parts[j]);
+        }
+        currentLine = parts[parts.length - 1];
       },
       println: (...args) => {
         const text = args.length === 0 ? '' : args.map(a => (a === null ? 'null' : String(a))).join('');
@@ -459,20 +492,12 @@ export function executeJavaProgram(javaCode, stdinInput = '') {
         currentLine = '';
       },
       printf: (formatStr, ...args) => {
-        let i = 0;
-        const formatted = String(formatStr).replace(/%([0-9.]*)?[dfs]/g, (match, spec) => {
-          const arg = args[i++];
-          if (arg === undefined) return match;
-          if (match.endsWith('f')) {
-            const precision = spec && spec.includes('.') ? parseInt(spec.split('.')[1], 10) : 6;
-            return Number(arg).toFixed(precision);
-          }
-          if (match.endsWith('d')) {
-            return Math.trunc(Number(arg));
-          }
-          return String(arg);
-        });
-        currentLine += formatted;
+        const formatted = formatJavaString(formatStr, ...args);
+        const parts = (currentLine + formatted).split('\n');
+        for (let j = 0; j < parts.length - 1; j++) {
+          outputLines.push(parts[j]);
+        }
+        currentLine = parts[parts.length - 1];
       }
     }
   };
