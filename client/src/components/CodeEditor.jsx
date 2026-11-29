@@ -1,5 +1,5 @@
 import React, { useRef, useMemo, useState, useEffect, useLayoutEffect, useCallback } from 'react';
-import { Sparkles, Code2, Check, ArrowUpDown, HelpCircle } from 'lucide-react';
+import { Sparkles, Code2, Check, ArrowUpDown, HelpCircle, Undo2, Redo2 } from 'lucide-react';
 
 // Tokenizer regex for JavaScript and Java syntax coloring
 const TOKEN_REGEX = new RegExp(
@@ -267,6 +267,95 @@ export default function CodeEditor({
   const [cursorCoords, setCursorCoords] = useState({ line: 1, col: 1 });
   const [formatNotice, setFormatNotice] = useState(false);
 
+  // Undo & Redo History System
+  const historyRef = useRef([{ text: value, cursor: 0 }]);
+  const historyIndexRef = useRef(0);
+  const isInternalChangeRef = useRef(false);
+  const lastChangeTypeRef = useRef('init');
+  const typingTimerRef = useRef(null);
+
+  const [canUndo, setCanUndo] = useState(false);
+  const [canRedo, setCanRedo] = useState(false);
+
+  const updateUndoRedoState = useCallback(() => {
+    setCanUndo(historyIndexRef.current > 0);
+    setCanRedo(historyIndexRef.current < historyRef.current.length - 1);
+  }, []);
+
+  // Sync external value changes (e.g. question change, reset, solution insert)
+  useEffect(() => {
+    if (isInternalChangeRef.current) {
+      isInternalChangeRef.current = false;
+      return;
+    }
+    historyRef.current = [{ text: value, cursor: cursorPos }];
+    historyIndexRef.current = 0;
+    updateUndoRedoState();
+  }, [value, updateUndoRedoState]);
+
+  const pushHistory = useCallback((newText, newCursor, type = 'discrete') => {
+    if (typingTimerRef.current) {
+      clearTimeout(typingTimerRef.current);
+      typingTimerRef.current = null;
+    }
+
+    const currentIndex = historyIndexRef.current;
+    const currentEntry = historyRef.current[currentIndex];
+
+    // If identical text, just update cursor
+    if (currentEntry && currentEntry.text === newText) {
+      currentEntry.cursor = newCursor;
+      return;
+    }
+
+    // Truncate future redo entries
+    const newHistory = historyRef.current.slice(0, currentIndex + 1);
+
+    if (type === 'typing' && lastChangeTypeRef.current === 'typing' && newHistory.length > 1) {
+      const prevText = currentEntry.text;
+      const isWordBoundary = /\s|[{}();,.]/.test(newText.slice(-1)) || Math.abs(newText.length - prevText.length) > 8;
+
+      if (!isWordBoundary) {
+        currentEntry.text = newText;
+        currentEntry.cursor = newCursor;
+        historyRef.current = newHistory;
+        updateUndoRedoState();
+        return;
+      }
+    }
+
+    newHistory.push({ text: newText, cursor: newCursor });
+    if (newHistory.length > 200) {
+      newHistory.shift();
+    }
+    historyRef.current = newHistory;
+    historyIndexRef.current = newHistory.length - 1;
+    lastChangeTypeRef.current = type;
+    updateUndoRedoState();
+  }, [updateUndoRedoState]);
+
+  const handleUndo = useCallback(() => {
+    if (historyIndexRef.current > 0) {
+      historyIndexRef.current--;
+      const target = historyRef.current[historyIndexRef.current];
+      isInternalChangeRef.current = true;
+      pendingSelectionRef.current = target.cursor;
+      onChange(target.text);
+      updateUndoRedoState();
+    }
+  }, [onChange, updateUndoRedoState]);
+
+  const handleRedo = useCallback(() => {
+    if (historyIndexRef.current < historyRef.current.length - 1) {
+      historyIndexRef.current++;
+      const target = historyRef.current[historyIndexRef.current];
+      isInternalChangeRef.current = true;
+      pendingSelectionRef.current = target.cursor;
+      onChange(target.text);
+      updateUndoRedoState();
+    }
+  }, [onChange, updateUndoRedoState]);
+
   // Line count for gutter
   const lineCount = useMemo(() => {
     const lines = value.split('\n').length;
@@ -313,9 +402,13 @@ export default function CodeEditor({
   // Handle format document
   const handleFormatDocument = () => {
     const formatted = formatCode(value);
-    onChange(formatted);
-    setFormatNotice(true);
-    setTimeout(() => setFormatNotice(false), 1800);
+    if (formatted !== value) {
+      isInternalChangeRef.current = true;
+      pushHistory(formatted, cursorPos, 'format');
+      onChange(formatted);
+      setFormatNotice(true);
+      setTimeout(() => setFormatNotice(false), 1800);
+    }
   };
 
   // Synchronize scrolling between textarea, pre, and gutter
@@ -340,17 +433,35 @@ export default function CodeEditor({
   };
 
   // Keyboard enhancements:
-  // 1. Alt + Up / Alt + Down (Move sentence/line up and down)
-  // 2. Tab / Shift+Tab (Indent / Unindent line or selection)
-  // 3. Auto-closing pairs & Backspace pair deletion
-  // 4. Smart Enter key (Auto-indent + block expansion)
-  // 5. Shift + Alt + F (Format Code shortcut)
+  // 1. Ctrl + Z / Ctrl + Y (Undo and Redo with comprehensive state history)
+  // 2. Alt + Up / Alt + Down (Move sentence/line up and down)
+  // 3. Tab / Shift+Tab (Indent / Unindent line or selection)
+  // 4. Auto-closing pairs & Backspace pair deletion
+  // 5. Smart Enter key (Auto-indent + block expansion)
+  // 6. Shift + Alt + F (Format Code shortcut)
   const handleKeyDown = (e) => {
     const textarea = textareaRef.current;
     if (!textarea) return;
 
     const start = textarea.selectionStart;
     const end = textarea.selectionEnd;
+
+    // 1. Ctrl + Z / Cmd + Z -> Undo, Ctrl + Y / Cmd + Y OR Ctrl + Shift + Z -> Redo
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') {
+      e.preventDefault();
+      if (e.shiftKey) {
+        handleRedo();
+      } else {
+        handleUndo();
+      }
+      return;
+    }
+
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'y') {
+      e.preventDefault();
+      handleRedo();
+      return;
+    }
 
     // 2. Ctrl + / or Cmd + / -> Toggle Line Comment (//)
     if ((e.ctrlKey || e.metaKey) && e.key === '/') {
@@ -388,6 +499,8 @@ export default function CodeEditor({
         start: firstLineStart,
         end: actualEnd + delta
       };
+      isInternalChangeRef.current = true;
+      pushHistory(newVal, actualEnd + delta, 'comment');
       onChange(newVal);
       return;
     }
@@ -399,19 +512,21 @@ export default function CodeEditor({
       return;
     }
 
-    // 3. Alt + ArrowUp / Alt + ArrowDown -> Move line(s) up / down
+    // 4. Alt + ArrowUp / Alt + ArrowDown -> Move line(s) up / down
     if (e.altKey && (e.key === 'ArrowUp' || e.key === 'ArrowDown')) {
       e.preventDefault();
       const direction = e.key === 'ArrowUp' ? 'up' : 'down';
       const result = moveLines(value, start, end, direction);
       if (result.text !== value) {
         pendingSelectionRef.current = { start: result.newStart, end: result.newEnd };
+        isInternalChangeRef.current = true;
+        pushHistory(result.text, result.newStart, 'moveLine');
         onChange(result.text);
       }
       return;
     }
 
-    // 4. Tab key -> Indent 2 spaces (Shift+Tab -> Unindent 2 spaces)
+    // 5. Tab key -> Indent 2 spaces (Shift+Tab -> Unindent 2 spaces)
     if (e.key === 'Tab') {
       e.preventDefault();
       if (start !== end) {
@@ -448,6 +563,8 @@ export default function CodeEditor({
         const newBlock = modifiedLines.join('\n');
         const newVal = value.substring(0, firstLineStart) + newBlock + value.substring(actualEnd);
         pendingSelectionRef.current = { start: firstLineStart, end: actualEnd + delta };
+        isInternalChangeRef.current = true;
+        pushHistory(newVal, actualEnd + delta, 'indent');
         onChange(newVal);
       } else {
         // Single cursor indentation
@@ -457,19 +574,23 @@ export default function CodeEditor({
             const newVal = value.slice(0, lineStart) + value.slice(lineStart + 2);
             const targetPos = Math.max(lineStart, start - 2);
             pendingSelectionRef.current = targetPos;
+            isInternalChangeRef.current = true;
+            pushHistory(newVal, targetPos, 'unindent');
             onChange(newVal);
           }
         } else {
           const newVal = value.substring(0, start) + '  ' + value.substring(end);
           const targetPos = start + 2;
           pendingSelectionRef.current = targetPos;
+          isInternalChangeRef.current = true;
+          pushHistory(newVal, targetPos, 'indent');
           onChange(newVal);
         }
       }
       return;
     }
 
-    // 5. Auto-closing pairs: { }, ( ), [ ], " ", ' ', ` `
+    // 6. Auto-closing pairs: { }, ( ), [ ], " ", ' ', ` `
     const pairs = {
       '{': '}',
       '(': ')',
@@ -497,11 +618,13 @@ export default function CodeEditor({
       const newVal = value.substring(0, start) + openChar + selected + closeChar + value.substring(end);
       const targetPos = start + 1 + selected.length;
       pendingSelectionRef.current = targetPos;
+      isInternalChangeRef.current = true;
+      pushHistory(newVal, targetPos, 'autoPair');
       onChange(newVal);
       return;
     }
 
-    // 6. Backspace pair deletion: {|} -> backspace -> removes both
+    // 7. Backspace pair deletion: {|} -> backspace -> removes both
     if (e.key === 'Backspace' && start === end && start > 0) {
       const prevChar = value[start - 1];
       const nextChar = value[start];
@@ -510,12 +633,14 @@ export default function CodeEditor({
         const newVal = value.substring(0, start - 1) + value.substring(start + 1);
         const targetPos = start - 1;
         pendingSelectionRef.current = targetPos;
+        isInternalChangeRef.current = true;
+        pushHistory(newVal, targetPos, 'backspacePair');
         onChange(newVal);
         return;
       }
     }
 
-    // 7. Smart Enter key with block indentation & bracket expansion
+    // 8. Smart Enter key with block indentation & bracket expansion
     if (e.key === 'Enter') {
       e.preventDefault();
       const lineStart = value.lastIndexOf('\n', start - 1) + 1;
@@ -536,6 +661,8 @@ export default function CodeEditor({
         const newVal = value.substring(0, start) + insert + value.substring(end);
         const targetPos = start + 1 + currentIndent.length + extraIndent.length;
         pendingSelectionRef.current = targetPos;
+        isInternalChangeRef.current = true;
+        pushHistory(newVal, targetPos, 'enter');
         onChange(newVal);
       } else if (isAfterOpenBrace) {
         const extraIndent = '  ';
@@ -543,12 +670,16 @@ export default function CodeEditor({
         const newVal = value.substring(0, start) + insert + value.substring(end);
         const targetPos = start + insert.length;
         pendingSelectionRef.current = targetPos;
+        isInternalChangeRef.current = true;
+        pushHistory(newVal, targetPos, 'enter');
         onChange(newVal);
       } else {
         const insert = '\n' + currentIndent;
         const newVal = value.substring(0, start) + insert + value.substring(end);
         const targetPos = start + insert.length;
         pendingSelectionRef.current = targetPos;
+        isInternalChangeRef.current = true;
+        pushHistory(newVal, targetPos, 'enter');
         onChange(newVal);
       }
     }
@@ -603,7 +734,11 @@ export default function CodeEditor({
             ref={textareaRef}
             value={value}
             onChange={(e) => {
-              onChange(e.target.value);
+              const newVal = e.target.value;
+              const newCursor = e.target.selectionStart;
+              isInternalChangeRef.current = true;
+              pushHistory(newVal, newCursor, 'typing');
+              onChange(newVal);
               requestAnimationFrame(updateCursorInfo);
             }}
             onClick={updateCursorInfo}
@@ -630,11 +765,41 @@ export default function CodeEditor({
 
       {/* 2. Professional IDE Status Bar & Action Toolbar */}
       <div className="px-3 py-1.5 bg-[#090d13] border-t border-[#21262d] flex flex-wrap items-center justify-between gap-2 text-[11px] text-zinc-400 font-mono select-none">
-        {/* Left: Position info */}
-        <div className="flex items-center space-x-3">
+        {/* Left: Position info & Undo/Redo Controls */}
+        <div className="flex items-center space-x-2 sm:space-x-3">
           <span className="text-zinc-400 font-medium">
             Ln <strong className="text-zinc-200">{cursorCoords.line}</strong>, Col <strong className="text-zinc-200">{cursorCoords.col}</strong>
           </span>
+
+          <div className="h-3.5 w-px bg-[#30363d]" />
+
+          {/* Undo Button */}
+          <button
+            type="button"
+            onClick={handleUndo}
+            disabled={!canUndo}
+            className={`flex items-center space-x-1 px-1.5 py-0.5 rounded text-zinc-300 hover:text-white hover:bg-[#21262d] transition-all active:scale-95 ${
+              !canUndo ? 'opacity-30 cursor-not-allowed' : 'opacity-90 hover:opacity-100'
+            }`}
+            title="Undo (Ctrl + Z)"
+          >
+            <Undo2 className="w-3.5 h-3.5" />
+            <span className="hidden sm:inline text-[10px]">Undo</span>
+          </button>
+
+          {/* Redo Button */}
+          <button
+            type="button"
+            onClick={handleRedo}
+            disabled={!canRedo}
+            className={`flex items-center space-x-1 px-1.5 py-0.5 rounded text-zinc-300 hover:text-white hover:bg-[#21262d] transition-all active:scale-95 ${
+              !canRedo ? 'opacity-30 cursor-not-allowed' : 'opacity-90 hover:opacity-100'
+            }`}
+            title="Redo (Ctrl + Y)"
+          >
+            <Redo2 className="w-3.5 h-3.5" />
+            <span className="hidden sm:inline text-[10px]">Redo</span>
+          </button>
         </div>
 
         {/* Right: Format Document, Commenting & Keyboard shortcut helpers */}
@@ -660,7 +825,7 @@ export default function CodeEditor({
           </button>
 
           <span className="hidden md:inline text-zinc-500">
-            <span className="text-zinc-400 font-semibold">Ctrl+/</span> Comment • <span className="text-zinc-400 font-semibold">Alt+↑/↓</span> Move • <span className="text-zinc-400 font-semibold">Tab</span> Indent
+            <span className="text-zinc-400 font-semibold">Ctrl+Z</span> Undo • <span className="text-zinc-400 font-semibold">Ctrl+Y</span> Redo • <span className="text-zinc-400 font-semibold">Ctrl+/</span> Comment • <span className="text-zinc-400 font-semibold">Alt+↑/↓</span> Move
           </span>
         </div>
       </div>

@@ -366,9 +366,9 @@ export default function JavaLecturesView({ openAccordionTaskId, onClearOpenAccor
         </div>
 
         {/* View Mode & Filter Tabs */}
-        <div className="mt-6 pt-5 border-t border-theme-border flex flex-col md:flex-row md:items-center justify-between gap-3">
+        <div className="mt-6 pt-5 border-t border-theme-border flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           {/* Level Module Quick Filter Pills - All 9 Levels with completion green tracking */}
-          <div className="flex items-center gap-1.5 sm:gap-2 overflow-x-auto pb-1 max-w-full scrollbar-thin">
+          <div className="flex flex-wrap items-center gap-1.5 sm:gap-2 max-w-full">
             <button
               onClick={() => setSelectedModuleId('all')}
               className={`flex-shrink-0 px-3 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center space-x-1.5 whitespace-nowrap ${
@@ -412,7 +412,7 @@ export default function JavaLecturesView({ openAccordionTaskId, onClearOpenAccor
           </div>
 
           {/* View Mode Toggle: Level Accordions vs Day-by-Day Timeline */}
-          <div className="flex items-center space-x-1 bg-theme-cardSub border border-theme-border p-1 rounded-xl text-xs">
+          <div className="flex-shrink-0 flex items-center space-x-1 bg-theme-cardSub border border-theme-border p-1 rounded-xl text-xs self-start lg:self-center">
             <button
               onClick={() => setViewMode('level-accordions')}
               className={`p-1.5 rounded-lg flex items-center space-x-1.5 transition-colors ${
