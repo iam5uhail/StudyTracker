@@ -138,50 +138,168 @@ function transpileJavaToJS(javaCode) {
         return jsDeclarations.join('\n');
       });
 
-      // Convert constructor
-      const ctorRegex = new RegExp(`(?:public\\s+|private\\s+|protected\\s+)?\\b${cls.className}\\s*\\(([^)]*)\\)\\s*\\{`, 'g');
-      cBody = cBody.replace(ctorRegex, (m, rawParams) => {
-        const cleanParams = rawParams.replace(/\b(?:void|int|double|float|long|short|byte|boolean|String|char|[A-Z][a-zA-Z0-9_]*)(?:\s*\[\s*\])*\s+/g, '');
-        return `constructor(${cleanParams}) {`;
-      });
-
-      // Convert methods
-      const methodRegex = /(?:public\s+|private\s+|protected\s+)?(static\s+)?(?:void|int|double|float|long|short|byte|boolean|String|char|[A-Z][a-zA-Z0-9_]*)(?:\s*\[\s*\])*\s+([a-zA-Z_$][a-zA-Z0-9_$]*)\s*\(([^)]*)\)\s*\{/g;
-      cBody = cBody.replace(methodRegex, (m, staticPart, fnName, rawParams) => {
-        const cleanParams = rawParams.replace(/\b(?:void|int|double|float|long|short|byte|boolean|String|char|[A-Z][a-zA-Z0-9_]*)(?:\s*\[\s*\])*\s+/g, '');
-        return `${staticPart || ''}${fnName}(${cleanParams}) {`;
-      });
-
-      // Qualify unqualified instance fields in methods
-      const fnBlockRegex = /(constructor|[a-zA-Z_$][a-zA-Z0-9_$]*)\s*\(([^)]*)\)\s*\{/g;
-      let fnMatch;
-      const fnSpans = [];
-      while ((fnMatch = fnBlockRegex.exec(cBody)) !== null) {
-        const fnName = fnMatch[1];
-        const params = fnMatch[2].split(',').map(p => p.trim()).filter(Boolean);
-        const fnBodyStart = fnBlockRegex.lastIndex;
-        let depth = 1;
-        let j = fnBodyStart;
-        while (j < cBody.length && depth > 0) {
-          if (cBody[j] === '{') depth++;
-          else if (cBody[j] === '}') depth--;
-          j++;
-        }
-        fnSpans.push({ fnName, params, fnBodyStart, fnEnd: j, fnBody: cBody.slice(fnBodyStart, j - 1) });
+      // 1. Identify all constructors in this class (Supports Constructor Overloading)
+      const ctorHeaderRegex = new RegExp(`(?:public\\s+|private\\s+|protected\\s+)?\\b${cls.className}\\s*\\(([^)]*)\\)\\s*\\{`, 'g');
+      const ctors = [];
+      let ctorMatch;
+      while ((ctorMatch = ctorHeaderRegex.exec(cBody)) !== null) {
+        const fullMatch = ctorMatch[0];
+        const rawParams = ctorMatch[1];
+        const paramList = rawParams.trim() ? rawParams.split(',').map(p => {
+          const parts = p.trim().split(/\s+/);
+          const type = parts.slice(0, -1).join(' ');
+          const name = parts[parts.length - 1];
+          return { type, name };
+        }) : [];
+        ctors.push({ fullMatch, rawParams, paramList });
       }
 
-      for (let k = fnSpans.length - 1; k >= 0; k--) {
-        const span = fnSpans[k];
-        let fnInner = span.fnBody;
-        for (const { fieldName, isStatic } of fields) {
-          if (!span.params.includes(fieldName)) {
-            const prefix = isStatic ? `${cls.className}.` : 'this.';
-            const re = new RegExp(`(?<![a-zA-Z0-9_$.])\\b${fieldName}\\b(?![a-zA-Z0-9_$])`, 'g');
-            fnInner = fnInner.replace(re, `${prefix}${fieldName}`);
+      let ctorDispatcher = '';
+      if (ctors.length === 1) {
+        const cleanParams = ctors[0].rawParams.replace(/\b(?:void|int|double|float|long|short|byte|boolean|String|char|[A-Z][a-zA-Z0-9_]*)(?:\s*\[\s*\])*\s+/g, '');
+        cBody = cBody.replace(ctors[0].fullMatch, `constructor(${cleanParams}) {`);
+      } else if (ctors.length > 1) {
+        for (let i = 0; i < ctors.length; i++) {
+          const ctor = ctors[i];
+          const cleanParams = ctor.rawParams.replace(/\b(?:void|int|double|float|long|short|byte|boolean|String|char|[A-Z][a-zA-Z0-9_]*)(?:\s*\[\s*\])*\s+/g, '');
+          cBody = cBody.replace(ctor.fullMatch, `__ctor_${i}(${cleanParams}) {`);
+        }
+
+        // Support constructor chaining this(...) inside constructors
+        cBody = cBody.replace(/(?<!\w)this\s*\(([^)]*)\);/g, 'this.__init($1);');
+
+        ctorDispatcher = `\n  constructor(...__args) {\n    this.__init(...__args);\n  }\n\n  __init(...__args) {\n`;
+        for (let i = 0; i < ctors.length; i++) {
+          const ctor = ctors[i];
+          let cond = `__args.length === ${ctor.paramList.length}`;
+          if (ctor.paramList.length > 0) {
+            const checks = [];
+            ctor.paramList.forEach((p, idx) => {
+              if (p.type === 'String') checks.push(`typeof __args[${idx}] === 'string'`);
+              else if (p.type === 'boolean') checks.push(`typeof __args[${idx}] === 'boolean'`);
+              else if (['int', 'double', 'float', 'long', 'short', 'byte'].includes(p.type)) checks.push(`typeof __args[${idx}] === 'number'`);
+            });
+            if (checks.length > 0) cond += ` && ${checks.join(' && ')}`;
           }
+          ctorDispatcher += `    if (${cond}) { this.__ctor_${i}(...__args); return; }\n`;
         }
-        cBody = cBody.slice(0, span.fnBodyStart) + fnInner + cBody.slice(span.fnEnd - 1);
+        ctorDispatcher += `    this.__ctor_0(...__args);\n  }\n`;
       }
+
+      // 2. Identify all methods in this class (Supports Method Overloading inside domain classes)
+      const methodRegex = /(?:public\s+|private\s+|protected\s+)?(static\s+)?(?:void|int|double|float|long|short|byte|boolean|String|char|[A-Z][a-zA-Z0-9_]*)(?:\s*\[\s*\])*\s+([a-zA-Z_$][a-zA-Z0-9_$]*)\s*\(([^)]*)\)\s*\{/g;
+      const classMethods = [];
+      let methMatch;
+      while ((methMatch = methodRegex.exec(cBody)) !== null) {
+        const fullMatch = methMatch[0];
+        const staticPart = methMatch[1] || '';
+        const fnName = methMatch[2];
+        const rawParams = methMatch[3];
+        if (fnName === cls.className) continue;
+        const paramList = rawParams.trim() ? rawParams.split(',').map(p => {
+          const parts = p.trim().split(/\s+/);
+          const type = parts.slice(0, -1).join(' ');
+          const name = parts[parts.length - 1];
+          return { type, name };
+        }) : [];
+        classMethods.push({ fullMatch, staticPart, fnName, rawParams, paramList });
+      }
+
+      const methodCounts = {};
+      for (const m of classMethods) {
+        methodCounts[m.fnName] = (methodCounts[m.fnName] || 0) + 1;
+      }
+
+      const methodDispatchers = [];
+      const classOverloadTrackers = {};
+
+      for (const item of classMethods) {
+        const { fullMatch, staticPart, fnName, paramList, rawParams } = item;
+        const cleanParams = rawParams.replace(/\b(?:void|int|double|float|long|short|byte|boolean|String|char|[A-Z][a-zA-Z0-9_]*)(?:\s*\[\s*\])*\s+/g, '');
+        if (methodCounts[fnName] > 1) {
+          const idx = classOverloadTrackers[fnName] || 0;
+          classOverloadTrackers[fnName] = idx + 1;
+          const internalName = `__ovld_${fnName}_${idx}`;
+          cBody = cBody.replace(fullMatch, `${staticPart}${internalName}(${cleanParams}) {`);
+          let d = methodDispatchers.find(x => x.fnName === fnName);
+          if (!d) {
+            d = { fnName, staticPart, overloads: [] };
+            methodDispatchers.push(d);
+          }
+          d.overloads.push({
+            internalName,
+            paramTypes: paramList.map(p => p.type),
+            arity: paramList.length
+          });
+        } else {
+          cBody = cBody.replace(fullMatch, `${staticPart}${fnName}(${cleanParams}) {`);
+        }
+      }
+
+      let methodsDispatcherCode = '';
+      for (const d of methodDispatchers) {
+        const { fnName, staticPart, overloads } = d;
+        methodsDispatcherCode += `\n  ${staticPart}${fnName}(...__args) {\n`;
+        for (const ov of overloads) {
+          let cond = `__args.length === ${ov.arity}`;
+          if (ov.paramTypes.length > 0) {
+            const checks = [];
+            ov.paramTypes.forEach((t, idx) => {
+              if (t === 'String') checks.push(`typeof __args[${idx}] === 'string'`);
+              else if (t === 'boolean') checks.push(`typeof __args[${idx}] === 'boolean'`);
+              else if (['int', 'double', 'float', 'long', 'short', 'byte'].includes(t)) checks.push(`typeof __args[${idx}] === 'number'`);
+            });
+            if (checks.length > 0) cond += ` && ${checks.join(' && ')}`;
+          }
+          methodsDispatcherCode += `    if (${cond}) return this.${ov.internalName}(...__args);\n`;
+        }
+        methodsDispatcherCode += `    return this.${overloads[0].internalName}(...__args);\n  }\n`;
+      }
+
+      // 3. Qualify unqualified instance fields in methods and constructors (strictly excluding if/while/for control flow)
+      const knownNames = [
+        'constructor',
+        ...ctors.map((_, i) => `__ctor_${i}`),
+        ...classMethods.map(m => (methodCounts[m.fnName] > 1 ? null : m.fnName)).filter(Boolean),
+        ...Object.keys(classOverloadTrackers).flatMap(fn =>
+          Array.from({ length: classOverloadTrackers[fn] }, (_, i) => `__ovld_${fn}_${i}`)
+        )
+      ];
+
+      if (knownNames.length > 0) {
+        const fnBlockRegex = new RegExp(`\\b(${knownNames.join('|')})\\s*\\(([^)]*)\\)\\s*\\{`, 'g');
+        let fnMatch;
+        const fnSpans = [];
+        while ((fnMatch = fnBlockRegex.exec(cBody)) !== null) {
+          const fnName = fnMatch[1];
+          const params = fnMatch[2].split(',').map(p => p.trim()).filter(Boolean);
+          const fnBodyStart = fnBlockRegex.lastIndex;
+          let depth = 1;
+          let j = fnBodyStart;
+          while (j < cBody.length && depth > 0) {
+            if (cBody[j] === '{') depth++;
+            else if (cBody[j] === '}') depth--;
+            j++;
+          }
+          fnSpans.push({ fnName, params, fnBodyStart, fnEnd: j, fnBody: cBody.slice(fnBodyStart, j - 1) });
+        }
+
+        for (let k = fnSpans.length - 1; k >= 0; k--) {
+          const span = fnSpans[k];
+          let fnInner = span.fnBody;
+          for (const { fieldName, isStatic } of fields) {
+            if (!span.params.includes(fieldName)) {
+              const prefix = isStatic ? `${cls.className}.` : 'this.';
+              const re = new RegExp(`(?<![a-zA-Z0-9_$.])\\b${fieldName}\\b(?![a-zA-Z0-9_$])`, 'g');
+              fnInner = fnInner.replace(re, `${prefix}${fieldName}`);
+            }
+          }
+          cBody = cBody.slice(0, span.fnBodyStart) + fnInner + cBody.slice(span.fnEnd - 1);
+        }
+      }
+
+      // Append dispatchers to class body
+      cBody += ctorDispatcher + methodsDispatcherCode;
 
       transpiledClassesCode += `class ${cls.className} {${cBody}}\n\n`;
     }
