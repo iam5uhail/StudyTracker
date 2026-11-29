@@ -321,21 +321,28 @@ export default function LectureNotesAccordion({ task, dayNumber, isOpen }) {
   }, [task?.notes, task?.num, task?.topicNum]);
 
   // If task.notes is mismatched or empty, ALWAYS use the official defaultLectureNotes!
-  const effectiveNotes = (!isMismatched && task?.notes) ? task.notes : (defaultLectureNotes || '');
+  // If canonical defaultLectureNotes is richer/longer than stored notes, auto-upgrade!
+  const effectiveNotes = useMemo(() => {
+    if (!task?.notes || isMismatched) return defaultLectureNotes || '';
+    if (defaultLectureNotes && defaultLectureNotes.length > task.notes.length) {
+      return defaultLectureNotes;
+    }
+    return task.notes;
+  }, [task?.notes, defaultLectureNotes, isMismatched]);
 
   const [notes, setNotes] = useState(effectiveNotes);
   const [activeTab, setActiveTab] = useState(effectiveNotes ? 'study' : 'edit');
   const [copied, setCopied] = useState(false);
   const [savedToast, setSavedToast] = useState(false);
 
-  // Sync internal state and self-heal in context if mismatched
+  // Sync internal state and self-heal in context if mismatched or upgraded
   useEffect(() => {
-    if (defaultLectureNotes && isMismatched) {
+    if (defaultLectureNotes && (isMismatched || !task?.notes || defaultLectureNotes.length > (task?.notes?.length || 0))) {
       setNotes(defaultLectureNotes);
       if (dayNumber && task?.id) {
         updateTaskNotes(dayNumber, task.id, defaultLectureNotes);
       }
-    } else if (task?.notes && !isMismatched) {
+    } else if (task?.notes) {
       setNotes(task.notes);
     } else if (defaultLectureNotes) {
       setNotes(defaultLectureNotes);

@@ -3,9 +3,9 @@ import confetti from 'canvas-confetti';
 import { initialPlanDays, DEFAULT_START_DATE } from '../data/planData';
 
 const LearningContext = createContext(null);
-const PLAN_STORAGE_KEY = 'study_daywise_plan_v16_verified_all_topics';
-const LEGACY_STORAGE_KEY = 'study_daywise_plan_v14_java_focus';
-const OLD_LEGACY_STORAGE_KEY = 'study_daywise_plan_v13_namaste_black';
+const PLAN_STORAGE_KEY = 'study_daywise_plan_v17_oop_relationship_notes';
+const LEGACY_STORAGE_KEY = 'study_daywise_plan_v16_verified_all_topics';
+const OLD_LEGACY_STORAGE_KEY = 'study_daywise_plan_v14_java_focus';
 const START_DATE_KEY = 'study_plan_start_date_v13_namaste_black';
 const JAVA_PRACTICE_COMPLETED_KEY = 'java_practice_completed_ids_v1';
 
@@ -39,13 +39,16 @@ export function LearningProvider({ children }) {
                   )
                 );
 
-                // Strictly validate note: if sTask.notes has a heading from a different topic number, discard it!
+                // Strictly validate note: preserve richer canonical notes upon curriculum updates
                 let validNotes = initTask.notes;
                 if (sTask && sTask.notes && sTask.notes.trim()) {
                   const headingMatch = sTask.notes.match(/^#\s*0?(\d+)[\.\s]/);
                   if (headingMatch) {
                     if (parseInt(headingMatch[1], 10) === parseInt(initTask.num, 10)) {
-                      validNotes = sTask.notes;
+                      // If initTask has updated richer notes, use initTask.notes; else preserve user notes
+                      validNotes = (initTask.notes && initTask.notes.length >= sTask.notes.length)
+                        ? initTask.notes
+                        : sTask.notes;
                     } else {
                       // Mismatched topic number: heal by reverting to initTask.notes
                       validNotes = initTask.notes;
