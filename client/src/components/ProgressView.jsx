@@ -17,11 +17,21 @@ import RoadmapView from './RoadmapView';
 import DayWiseProgressBarGraph from './DayWiseProgressBarGraph';
 
 export default function ProgressView({ onOpenNotes }) {
-  const { progressStats, days, activeDayNumber } = useLearning();
+  const {
+    progressStats,
+    days,
+    currentCalendarDay,
+    currentCalendarDayObj
+  } = useLearning();
   const [activeSubTab, setActiveSubTab] = useState('analytics'); // 'analytics' | 'records'
 
   const totalDays = days.length || 47;
   const isAllMastered = progressStats.overallPercent === 100;
+  const todayTasksDone = currentCalendarDayObj?.completedTasks || 0;
+  const todayTasksTotal = currentCalendarDayObj?.totalTasks || 6;
+  const aheadDaysCount = (days || []).filter(
+    d => d.dayNumber > currentCalendarDay && d.completedTasks > 0
+  ).length;
 
   return (
     <div className="space-y-6">
@@ -42,6 +52,13 @@ export default function ProgressView({ onOpenNotes }) {
                 <Calendar className="w-3.5 h-3.5 text-theme-accent" />
                 <span>47-Day Sprint • Starts 21 Nov 2026</span>
               </span>
+
+              <span className="inline-flex items-center space-x-1.5 px-2.5 py-1 rounded-full text-xs font-bold bg-cyan-500/15 text-cyan-400 border border-cyan-500/35">
+                <span className="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-pulse" />
+                <span>
+                  Current Day: Day {currentCalendarDay} of {totalDays} ({currentCalendarDayObj?.dateShort || 'Today'})
+                </span>
+              </span>
             </div>
 
             <h1 className="text-2xl sm:text-3xl font-extrabold text-theme-text tracking-tight">
@@ -53,6 +70,22 @@ export default function ProgressView({ onOpenNotes }) {
             </p>
 
             <div className="flex flex-wrap items-center gap-3 pt-1 text-xs">
+              <div className="flex items-center space-x-1.5 px-3 py-1.5 rounded-xl bg-cyan-500/10 border border-cyan-500/30">
+                <Calendar className="w-4 h-4 text-cyan-400" />
+                <span className="text-theme-muted">Today (Day {currentCalendarDay}):</span>
+                <span className="font-bold text-cyan-400 font-mono">
+                  {todayTasksDone}/{todayTasksTotal} Done
+                </span>
+              </div>
+              {aheadDaysCount > 0 && (
+                <div className="flex items-center space-x-1.5 px-3 py-1.5 rounded-xl bg-indigo-500/10 border border-indigo-500/30">
+                  <Sparkles className="w-4 h-4 text-indigo-400" />
+                  <span className="text-theme-muted">Future Dates:</span>
+                  <span className="font-bold text-indigo-400 font-mono">
+                    {aheadDaysCount} {aheadDaysCount === 1 ? 'Day' : 'Days'} Ahead
+                  </span>
+                </div>
+              )}
               <div className="flex items-center space-x-1.5 px-3 py-1.5 rounded-xl bg-theme-cardSub border border-theme-border">
                 <Flame className="w-4 h-4 text-amber-500" />
                 <span className="text-theme-muted">Streak:</span>

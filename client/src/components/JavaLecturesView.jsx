@@ -118,7 +118,10 @@ export default function JavaLecturesView({ openAccordionTaskId, onClearOpenAccor
   const { 
     activeDay, 
     activeDayNumber, 
-    setActiveDayNumber, 
+    setActiveDayNumber,
+    currentCalendarDay,
+    currentCalendarDayObj,
+    jumpToToday,
     toggleTask, 
     toggleDayComplete, 
     days,
@@ -304,10 +307,25 @@ export default function JavaLecturesView({ openAccordionTaskId, onClearOpenAccor
                 <span>140 Topics • 9 Level Modules</span>
               </span>
 
-              <span className="inline-flex items-center space-x-1 px-2.5 py-1 rounded-full text-xs font-semibold bg-theme-cardSub text-theme-secondary border border-theme-border">
-                <Calendar className="w-3.5 h-3.5 text-theme-accent" />
-                <span>Day {activeDay.dayNumber} of {days?.length || 47}</span>
-              </span>
+              <button
+                type="button"
+                onClick={() => {
+                  jumpToToday();
+                  setViewMode('day-timeline');
+                }}
+                className="inline-flex items-center space-x-1.5 px-2.5 py-1 rounded-full text-xs font-bold bg-cyan-500/15 text-cyan-400 border border-cyan-500/35 hover:bg-cyan-500/25 transition-colors"
+                title="Jump to Today's Sprint Day"
+              >
+                <span className="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-pulse" />
+                <span>Today: Day {currentCalendarDay} of {days?.length || 47} ({currentCalendarDayObj?.dateShort})</span>
+              </button>
+
+              {activeDay.dayNumber !== currentCalendarDay && (
+                <span className="inline-flex items-center space-x-1 px-2.5 py-1 rounded-full text-xs font-semibold bg-theme-cardSub text-theme-secondary border border-theme-border">
+                  <Calendar className="w-3.5 h-3.5 text-theme-accent" />
+                  <span>Viewing Day {activeDay.dayNumber} ({activeDay.dateShort})</span>
+                </span>
+              )}
             </div>
 
             <h1 className="text-2xl sm:text-3xl font-extrabold text-theme-text tracking-tight">
@@ -725,7 +743,18 @@ export default function JavaLecturesView({ openAccordionTaskId, onClearOpenAccor
                   <Code2 className="w-4 h-4" />
                 </div>
                 <div>
-                  <h3 className="text-base font-bold text-theme-text">Day {activeDay.dayNumber} Lecture Targets</h3>
+                  <div className="flex flex-wrap items-center gap-2">
+                    <h3 className="text-base font-bold text-theme-text">Day {activeDay.dayNumber} Lecture Targets</h3>
+                    {activeDay.dayNumber === currentCalendarDay ? (
+                      <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md bg-cyan-500/15 text-cyan-400 border border-cyan-500/35">
+                        Current Day (Today)
+                      </span>
+                    ) : activeDay.dayNumber > currentCalendarDay ? (
+                      <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md bg-indigo-500/15 text-indigo-400 border border-indigo-500/35">
+                        Future Date
+                      </span>
+                    ) : null}
+                  </div>
                   <p className="text-xs text-theme-muted">{activeDay.title} • {activeDay.dateDisplay}</p>
                 </div>
               </div>
@@ -742,11 +771,11 @@ export default function JavaLecturesView({ openAccordionTaskId, onClearOpenAccor
                 </button>
 
                 <span className="font-mono text-theme-muted px-1 font-semibold">
-                  {activeDay.dayNumber} / 70
+                  {activeDay.dayNumber} / {days?.length || 47}
                 </span>
 
                 <button
-                  disabled={activeDay.dayNumber >= 70}
+                  disabled={activeDay.dayNumber >= (days?.length || 47)}
                   onClick={() => setActiveDayNumber(activeDay.dayNumber + 1)}
                   className="px-3 py-1.5 rounded-xl border border-theme-border bg-theme-cardSub text-theme-secondary hover:text-theme-text disabled:opacity-40 transition-colors flex items-center space-x-1"
                 >

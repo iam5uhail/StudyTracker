@@ -3,7 +3,7 @@ import { CheckCircle2, ChevronLeft, ChevronRight, Calendar, Sparkles } from 'luc
 import { useLearning } from '../context/LearningContext';
 
 export default function DayNavigatorTimeline() {
-  const { days, activeDayNumber, setActiveDayNumber, syncStatus } = useLearning();
+  const { days, activeDayNumber, setActiveDayNumber, currentCalendarDay, jumpToToday } = useLearning();
   const scrollContainerRef = useRef(null);
   const activeBtnRef = useRef(null);
 
@@ -45,6 +45,19 @@ export default function DayNavigatorTimeline() {
 
         {/* Scroll Controls & Indicator */}
         <div className="flex items-center space-x-2">
+          <button
+            type="button"
+            onClick={jumpToToday}
+            className={`px-2.5 py-1 rounded-xl text-[11px] font-bold border transition-colors ${
+              activeDayNumber === currentCalendarDay
+                ? 'bg-cyan-500/15 text-cyan-400 border-cyan-500/40'
+                : 'bg-theme-cardSub text-cyan-400 border-cyan-500/30 hover:bg-cyan-500/15'
+            }`}
+            title="Jump to Current Calendar Day"
+          >
+            Today: Day {currentCalendarDay}
+          </button>
+
           <span className="text-[11px] text-theme-muted hidden md:inline">
             Click any day to jump
           </span>
@@ -77,6 +90,7 @@ export default function DayNavigatorTimeline() {
       >
         {days.map((d) => {
           const isActive = d.dayNumber === activeDayNumber;
+          const isToday = d.dayNumber === currentCalendarDay;
           const pct = d.totalTasks > 0 ? (d.completedTasks / d.totalTasks) * 100 : 0;
 
           return (
@@ -84,9 +98,13 @@ export default function DayNavigatorTimeline() {
               key={d.dayNumber}
               ref={isActive ? activeBtnRef : null}
               onClick={() => setActiveDayNumber(d.dayNumber)}
-              className={`flex-shrink-0 flex flex-col justify-between w-[92px] sm:w-[98px] h-[78px] p-2.5 rounded-2xl border transition-all text-left select-none relative group ${
-                isActive
+              className={`flex-shrink-0 flex flex-col justify-between w-[96px] sm:w-[104px] h-[82px] p-2.5 rounded-2xl border transition-all text-left select-none relative group ${
+                isToday && isActive
+                  ? 'bg-cyan-500/10 border-2 border-cyan-400 text-theme-text shadow-theme-glow ring-2 ring-cyan-400/30'
+                  : isActive
                   ? 'bg-theme-cardSub border-2 border-theme-accent text-theme-text shadow-theme-glow ring-2 ring-theme-accent/30'
+                  : isToday
+                  ? 'bg-cyan-500/10 border-2 border-cyan-400/70 text-cyan-300 hover:border-cyan-400'
                   : d.isDayComplete
                   ? 'bg-emerald-500/10 border-emerald-500/40 text-emerald-400 hover:border-emerald-400'
                   : d.isDayInProgress
@@ -96,7 +114,7 @@ export default function DayNavigatorTimeline() {
             >
               {/* Day Label & Completed Badge */}
               <div className="flex items-center justify-between w-full">
-                <span className={`text-xs font-bold font-mono ${isActive ? 'text-theme-text' : ''}`}>
+                <span className={`text-xs font-bold font-mono ${isToday ? 'text-cyan-400' : isActive ? 'text-theme-text' : ''}`}>
                   Day {d.dayNumber}
                 </span>
 
@@ -135,9 +153,20 @@ export default function DayNavigatorTimeline() {
                 ) : null}
               </div>
 
-              {/* Short Date */}
-              <div className={`text-[10px] font-semibold ${isActive ? 'text-theme-accentText' : 'text-theme-muted'}`}>
-                {d.dateShort}
+              {/* Short Date & Today / Ahead indicator */}
+              <div className="flex items-center justify-between w-full gap-1">
+                <span className={`text-[10px] font-semibold ${isToday ? 'text-cyan-400' : isActive ? 'text-theme-accentText' : 'text-theme-muted'}`}>
+                  {d.dateShort}
+                </span>
+                {isToday ? (
+                  <span className="text-[8px] font-extrabold uppercase tracking-wider px-1 py-0.2 rounded bg-cyan-500/20 text-cyan-300 border border-cyan-400/40">
+                    Today
+                  </span>
+                ) : d.isAhead ? (
+                  <span className="text-[8px] font-bold uppercase tracking-wider px-1 py-0.2 rounded bg-indigo-500/20 text-indigo-300 border border-indigo-400/30">
+                    Ahead
+                  </span>
+                ) : null}
               </div>
 
               {/* Mini Progress Bar inside the card with clean breathing room */}

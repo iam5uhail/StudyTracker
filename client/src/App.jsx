@@ -54,11 +54,18 @@ export default function App() {
   const [showInstallGuide, setShowInstallGuide] = useState(false);
   const dropdownRef = useRef(null);
 
-  const { activeDayNumber, activeDay, progressStats, syncStatus, setActiveDayNumber } = useLearning();
+  const {
+    activeDayNumber,
+    currentCalendarDay,
+    currentCalendarDayObj,
+    jumpToToday,
+    syncStatus,
+    setActiveDayNumber
+  } = useLearning();
   const { theme, switchTheme, themes, activeTheme, isDark } = useTheme();
 
-  // Progress metrics for active day
-  const dayTasks = activeDay?.tasks || [];
+  // Progress metrics for Today's real calendar sprint day (tracked from 21 Nov 2026)
+  const dayTasks = currentCalendarDayObj?.tasks || [];
   const totalDayTasks = dayTasks.length;
   const completedDayTasks = dayTasks.filter(t => t.completed).length;
   const dayProgressPct = totalDayTasks > 0 ? (completedDayTasks / totalDayTasks) * 100 : 0;
@@ -204,12 +211,14 @@ export default function App() {
             </button>
           </nav>
 
-          {/* Right Header Controls: Day Pill with integrated Save/Sync dot, Install & Theme Selector */}
+          {/* Right Header Controls: Current Calendar Day Pill with integrated Save/Sync dot, Install & Theme Selector */}
           <div className="flex items-center space-x-1.5 sm:space-x-2 text-xs flex-shrink-0">
-            {/* Active Day Pill (Circular progress border ring + complete full green state) */}
-            <div 
-              className="flex items-center space-x-2 bg-theme-card border border-theme-border px-2.5 py-1 rounded-xl text-xs whitespace-nowrap shadow-sm cursor-default select-none"
-              title={`Day ${activeDayNumber} • ${completedDayTasks}/${totalDayTasks} completed (${Math.round(dayProgressPct)}%) • ${isDayFullyComplete ? 'Full Day Complete & Saved' : completedDayTasks > 0 ? 'Partially Saved to Cloud' : syncStatus === 'saving' ? 'Saving...' : 'Not Started'}`}
+            {/* Current Sprint Day Pill (Dynamic calendar day from 21 Nov 2026 + Today progress ring) */}
+            <button
+              type="button"
+              onClick={jumpToToday}
+              className="flex items-center space-x-2 bg-theme-card border border-theme-border hover:border-theme-accent/60 px-2.5 py-1 rounded-xl text-xs whitespace-nowrap shadow-sm transition-all select-none cursor-pointer"
+              title={`Current Day: Day ${currentCalendarDay} (${currentCalendarDayObj?.dateShort || 'Today'}) • ${completedDayTasks}/${totalDayTasks} completed (${Math.round(dayProgressPct)}%) • ${isDayFullyComplete ? 'Full Day Complete & Saved' : completedDayTasks > 0 ? 'In Progress • Saved to Cloud' : syncStatus === 'saving' ? 'Saving...' : 'Not Started'}${activeDayNumber !== currentCalendarDay ? ` • Viewing Day ${activeDayNumber} (Click to jump to Today)` : ''}`}
             >
               {/* Dynamic Circular Progress Indicator */}
               <div className="relative w-3.5 h-3.5 flex items-center justify-center flex-shrink-0">
@@ -267,8 +276,11 @@ export default function App() {
               </div>
 
               <span className="text-theme-muted font-medium text-[11px] sm:text-xs">Day</span>
-              <strong className="text-theme-text font-mono font-bold text-[11px] sm:text-xs">{activeDayNumber}</strong>
-            </div>
+              <strong className="text-theme-text font-mono font-bold text-[11px] sm:text-xs">{currentCalendarDay}</strong>
+              <span className="hidden sm:inline text-[10px] font-semibold px-1.5 py-0.5 rounded-md bg-emerald-500/15 text-emerald-400 border border-emerald-500/25">
+                Today
+              </span>
+            </button>
 
             {/* Install App Button (Desktop only, mobile has install banner or menu) */}
             {!isStandalone && (

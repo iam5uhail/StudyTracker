@@ -151,13 +151,93 @@ function collectLocalVarNames(fnBody) {
 }
 
 /**
+ * Collapse Java single/multi catch chains into JS catch (__err) blocks
+ */
+function rewriteJavaCatchBlocks(code) {
+  const catchHeadRe = /\bcatch\s*\(\s*([A-Za-z0-9_$|.\s]+?)\s+([a-zA-Z_$][a-zA-Z0-9_$]*)\s*\)\s*\{/g;
+  let result = '';
+  let cursor = 0;
+
+  while (cursor < code.length) {
+    catchHeadRe.lastIndex = cursor;
+    const first = catchHeadRe.exec(code);
+    if (!first) {
+      result += code.slice(cursor);
+      break;
+    }
+
+    result += code.slice(cursor, first.index);
+    const chain = [];
+    let scanPos = first.index;
+
+    while (true) {
+      catchHeadRe.lastIndex = scanPos;
+      const m = catchHeadRe.exec(code);
+      if (!m || code.slice(scanPos, m.index).trim() !== '') break;
+      const blockStart = catchHeadRe.lastIndex;
+      const blockEnd = extractBalancedEnd(code, blockStart);
+      const types = m[1].split('|').map(t => t.trim().split('.').pop()).filter(Boolean);
+      const varName = m[2];
+      const blockBody = code.slice(blockStart, blockEnd - 1);
+      chain.push({ types, varName, blockBody });
+      scanPos = blockEnd;
+    }
+
+    if (chain.length === 1) {
+      const c = chain[0];
+      result += `catch (${c.varName}) {${c.blockBody}}`;
+    } else {
+      result += `catch (__err) {\n`;
+      chain.forEach((c, idx) => {
+        const prefix = idx === 0 ? 'if' : 'else if';
+        const checks = c.types.map(t =>
+          (t === 'Exception' || t === 'Throwable')
+            ? `(__err instanceof Exception || __err instanceof Error)`
+            : `(__err instanceof ${t})`
+        ).join(' || ');
+        result += `  ${prefix} (${checks}) { let ${c.varName} = __err; ${c.blockBody} }\n`;
+      });
+      result += `  else { throw __err; }\n}`;
+    }
+
+    cursor = scanPos;
+  }
+
+  return result;
+}
+
+/**
  * Transpile Java statements & expressions inside a method/constructor/main body into JS
  */
-function transpileBodyToJS(srcBody) {
+function transpileBodyToJS(srcBody, stringLiterals = []) {
   let body = srcBody;
 
   // Strip annotations like @Override, @SuppressWarnings(...)
   body = body.replace(/@[A-Za-z_][A-Za-z0-9_]*(?:\([^)]*\))?\s*/g, '');
+
+  // Collapse Java single/multiple catch blocks into JS-compatible catch blocks
+  body = rewriteJavaCatchBlocks(body);
+  body = body.replace(/\.getMessage\s*\(\s*\)/g, '.message');
+
+  // Java char arithmetic: expr - 'a' and (char) ('a' + i)
+  body = body.replace(/\(\s*char\s*\)\s*\(\s*__STR_(\d+)__\s*\+\s*([^)]+)\)/g, (m, idx, rest) => {
+    const lit = stringLiterals[Number(idx)];
+    if (lit && lit.startsWith("'") && lit.length >= 3) {
+      return `String.fromCharCode(${lit.charCodeAt(1)} + (${rest}))`;
+    }
+    return m;
+  });
+  body = body.replace(/\(\s*char\s*\)\s*\(([^()]+)\)/g, 'String.fromCharCode($1)');
+  body = body.replace(/([a-zA-Z0-9_$.]+(?:\([^()]*\)|\[[^[\]]*\])*)\s*-\s*__STR_(\d+)__/g, (m, expr, idx) => {
+    const lit = stringLiterals[Number(idx)];
+    if (lit && lit.startsWith("'") && lit.length >= 3) {
+      return `(String(${expr}).charCodeAt(0) - ${lit.charCodeAt(1)})`;
+    }
+    return m;
+  });
+
+  // Java String.length() -> JS .length property
+  body = body.replace(/\.length\s*\(\s*\)/g, '.length');
 
   // Strip local variable 'final' modifier and access modifiers
   body = body.replace(/\bfinal\s+/g, '');
@@ -335,8 +415,8 @@ function transpileBodyToJS(srcBody) {
   );
 
   // String equals:
-  body = body.replace(/([a-zA-Z0-9_$.()]+)\.equals\(([^)]+)\)/g, '($1 === $2)');
-  body = body.replace(/([a-zA-Z0-9_$.()]+)\.equalsIgnoreCase\(([^)]+)\)/g, '(String($1).toLowerCase() === String($2).toLowerCase())');
+  body = body.replace(/([a-zA-Z0-9_$.()[\]]+)\.equals\(([^)]+)\)/g, '($1 === $2)');
+  body = body.replace(/([a-zA-Z0-9_$.()[\]]+)\.equalsIgnoreCase\(([^)]+)\)/g, '(String($1).toLowerCase() === String($2).toLowerCase())');
 
   return body;
 }
@@ -654,8 +734,8 @@ function transpileJavaToJS(javaCode) {
         ctorDispatcher += `    this.__ctor_0(...__args);\n  }\n`;
       }
 
-      // 2. Identify all methods in this class (supports static, final, abstract, default, synchronized)
-      const methodRegex = /((?:(?:public|private|protected|static|final|abstract|synchronized|default)\s+)*)(?:void|int|double|float|long|short|byte|boolean|String|char|[A-Z][a-zA-Z0-9_$]*)(?:\s*<[^>]*>)?(?:\s*\[\s*\])*\s+([a-zA-Z_$][a-zA-Z0-9_$]*)\s*\(([^)]*)\)\s*\{/g;
+      // 2. Identify all methods in this class (supports static, final, abstract, default, synchronized, throws)
+      const methodRegex = /((?:(?:public|private|protected|static|final|abstract|synchronized|default)\s+)*)(?:void|int|double|float|long|short|byte|boolean|String|char|[A-Z][a-zA-Z0-9_$]*)(?:\s*<[^>]*>)?(?:\s*\[\s*\])*\s+([a-zA-Z_$][a-zA-Z0-9_$]*)\s*\(([^)]*)\)(?:\s*throws\s+[A-Za-z0-9_$,.\s]+)?\s*\{/g;
       const classMethods = [];
       let methMatch;
       const methBlocks = findDepthOneBlocks(cBody);
@@ -796,7 +876,7 @@ function transpileJavaToJS(javaCode) {
           }
 
           // Transpile Java statements/expressions inside this class method/constructor!
-          fnInner = transpileBodyToJS(fnInner);
+          fnInner = transpileBodyToJS(fnInner, stringLiterals);
 
           cBody = cBody.slice(0, span.fnBodyStart) + fnInner + cBody.slice(span.fnEnd - 1);
         }
@@ -804,22 +884,25 @@ function transpileJavaToJS(javaCode) {
 
       // Append dispatchers to class body
       cBody += ctorDispatcher + methodsDispatcherCode;
+      if (cls.kind === 'interface') {
+        cBody += `\n  static [Symbol.hasInstance](inst) { return !!(inst && inst.__implements_${cls.className}); }\n`;
+      }
 
       const extendsClause = cls.parentClass ? ` extends ${cls.parentClass}` : '';
       transpiledClassesCode += `class ${cls.className}${extendsClause} {${cBody}}\n\n`;
 
-      // Copy any Java 8+ interface default methods onto implementing class prototype
-      if (cls.kind === 'class' && cls.interfaces && cls.interfaces.length > 0) {
+      // Copy any Java 8+ interface default methods & instanceof tags onto implementing class/sub-interface prototype
+      if (cls.interfaces && cls.interfaces.length > 0) {
         const validIfaces = cls.interfaces.filter(name => classMetaMap.has(name));
         if (validIfaces.length > 0) {
-          transpiledClassesCode += `for (const __iface of [${validIfaces.join(', ')}]) {\n  for (const __k of Object.getOwnPropertyNames(__iface.prototype)) {\n    if (__k !== 'constructor' && !Object.prototype.hasOwnProperty.call(${cls.className}.prototype, __k)) {\n      ${cls.className}.prototype[__k] = __iface.prototype[__k];\n    }\n  }\n}\n\n`;
+          transpiledClassesCode += `for (const __iface of [${validIfaces.join(', ')}]) {\n  ${cls.className}.prototype['__implements_' + __iface.name] = true;\n  for (const __k of Object.getOwnPropertyNames(__iface.prototype)) {\n    if (__k.startsWith('__implements_')) ${cls.className}.prototype[__k] = true;\n    else if (__k !== 'constructor' && !Object.prototype.hasOwnProperty.call(${cls.className}.prototype, __k)) {\n      ${cls.className}.prototype[__k] = __iface.prototype[__k];\n    }\n  }\n}\n\n`;
         }
       }
     }
 
     if (mainClass) {
       body = mainClass.classBody;
-      const methodRegex = /(?:(?:public|private|protected|static|final|abstract|synchronized)\s+)*(?:void|int|double|float|long|short|byte|boolean|String|char|[A-Z][a-zA-Z0-9_$]*)(?:\s*<[^>]*>)?(?:\s*\[\s*\])*\s+([a-zA-Z_$][a-zA-Z0-9_$]*)\s*\(([^)]*)\)\s*\{/g;
+      const methodRegex = /(?:(?:public|private|protected|static|final|abstract|synchronized)\s+)*(?:void|int|double|float|long|short|byte|boolean|String|char|[A-Z][a-zA-Z0-9_$]*)(?:\s*<[^>]*>)?(?:\s*\[\s*\])*\s+([a-zA-Z_$][a-zA-Z0-9_$]*)\s*\(([^)]*)\)(?:\s*throws\s+[A-Za-z0-9_$,.\s]+)?\s*\{/g;
       const methods = [];
       let m;
       const mainBlocks = findDepthOneBlocks(body);
@@ -897,7 +980,7 @@ function transpileJavaToJS(javaCode) {
   }
 
   // Transpile main class body / statements
-  body = transpileBodyToJS(body);
+  body = transpileBodyToJS(body, stringLiterals);
 
   let fullCode = transpiledClassesCode + body;
 
@@ -1010,6 +1093,24 @@ export function executeJavaProgram(javaCode, stdinInput = '') {
     toString: (n) => String(n)
   };
 
+  class Exception extends Error {
+    constructor(msg = '') { super(msg); this.name = this.constructor.name; }
+  }
+  class RuntimeException extends Exception {}
+  class ArithmeticException extends RuntimeException {}
+  class ArrayIndexOutOfBoundsException extends RuntimeException {}
+  class IllegalArgumentException extends RuntimeException {}
+  class NullPointerException extends RuntimeException {}
+
+  class StringBuilder {
+    constructor(init = '') { this._buf = String(init); }
+    append(val) { this._buf += String(val); return this; }
+    reverse() { this._buf = this._buf.split('').reverse().join(''); return this; }
+    get length() { return this._buf.length; }
+    charAt(i) { return this._buf.charAt(i); }
+    toString() { return this._buf; }
+  }
+
   try {
     const jsCode = transpileJavaToJS(javaCode);
 
@@ -1020,6 +1121,13 @@ export function executeJavaProgram(javaCode, stdinInput = '') {
       'Character',
       'Integer',
       'Double',
+      'Exception',
+      'RuntimeException',
+      'ArithmeticException',
+      'ArrayIndexOutOfBoundsException',
+      'IllegalArgumentException',
+      'NullPointerException',
+      'StringBuilder',
       'Math',
       'stdinInput',
       `
@@ -1032,7 +1140,22 @@ export function executeJavaProgram(javaCode, stdinInput = '') {
     `
     );
 
-    runner(System, MockScanner, Character, Integer, Double, Math, stdinInput);
+    runner(
+      System,
+      MockScanner,
+      Character,
+      Integer,
+      Double,
+      Exception,
+      RuntimeException,
+      ArithmeticException,
+      ArrayIndexOutOfBoundsException,
+      IllegalArgumentException,
+      NullPointerException,
+      StringBuilder,
+      Math,
+      stdinInput
+    );
 
     if (currentLine.length > 0) {
       outputLines.push(currentLine);

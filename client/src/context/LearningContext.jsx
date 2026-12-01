@@ -9,6 +9,37 @@ const OLD_LEGACY_STORAGE_KEY = 'study_daywise_plan_v14_java_focus';
 const START_DATE_KEY = 'study_plan_start_date_v13_namaste_black';
 const JAVA_PRACTICE_COMPLETED_KEY = 'java_practice_completed_ids_v1';
 
+const parseLocalYmd = (ymd) => {
+  if (typeof ymd === 'string') {
+    const match = ymd.match(/^(\d{4})-(\d{2})-(\d{2})/);
+    if (match) {
+      return new Date(Number(match[1]), Number(match[2]) - 1, Number(match[3]));
+    }
+  }
+  return new Date(2026, 10, 21); // 2026-11-21 fallback
+};
+
+const formatLocalYmd = (date) => {
+  const y = date.getFullYear();
+  const m = String(date.getMonth() + 1).padStart(2, '0');
+  const d = String(date.getDate()).padStart(2, '0');
+  return `${y}-${m}-${d}`;
+};
+
+const computeCalendarSprintDay = (startStr, todayYmd, totalDays) => {
+  const startDate = parseLocalYmd(startStr);
+  const todayDate = parseLocalYmd(todayYmd);
+  const diffDays = Math.round((todayDate.getTime() - startDate.getTime()) / 86400000);
+  const rawDay = diffDays + 1; // 21 Nov 2026 = Day 1
+  const maxDays = totalDays || 47;
+  return {
+    rawDay,
+    currentCalendarDay: Math.max(1, Math.min(maxDays, rawDay)),
+    isSprintStarted: rawDay >= 1,
+    isSprintCompletedByCalendar: rawDay > maxDays,
+  };
+};
+
 export function LearningProvider({ children }) {
   // Plan days: 47 Days Sprint with 3 Core Java Lectures + 3 Java Practice Drills per Day
   const [days, setDays] = useState(() => {
@@ -99,19 +130,53 @@ export function LearningProvider({ children }) {
     return DEFAULT_START_DATE || "2026-11-21";
   });
 
+  const [todayIso, setTodayIso] = useState(() => formatLocalYmd(new Date()));
+
+  const calendarSprintInfo = useMemo(
+    () => computeCalendarSprintDay(startDateStr, todayIso, days.length),
+    [startDateStr, todayIso, days.length]
+  );
+  const { currentCalendarDay, rawDay: rawCalendarDay, isSprintStarted, isSprintCompletedByCalendar } = calendarSprintInfo;
+
+  // Keep todayIso synchronized if the browser stays open across midnight or resumes focus
+  useEffect(() => {
+    const syncToday = () => {
+      const latest = formatLocalYmd(new Date());
+      setTodayIso(prev => (prev === latest ? prev : latest));
+    };
+    const interval = setInterval(syncToday, 60000);
+    window.addEventListener('focus', syncToday);
+    document.addEventListener('visibilitychange', syncToday);
+    return () => {
+      clearInterval(interval);
+      window.removeEventListener('focus', syncToday);
+      document.removeEventListener('visibilitychange', syncToday);
+    };
+  }, []);
+
   const ACTIVE_DAY_STORAGE_KEY = 'study_tracker_active_day_v1';
 
-  // Selected Day number (1 to 47) with localStorage persistence across refreshes
+  // Selected Day number (1 to 47): defaults to today's actual sprint day; remembers manual selection within the same day
   const [activeDayNumber, setActiveDayNumber] = useState(() => {
+    const todayCalDay = computeCalendarSprintDay(startDateStr, formatLocalYmd(new Date()), days.length).currentCalendarDay;
     try {
       const saved = localStorage.getItem(ACTIVE_DAY_STORAGE_KEY);
-      const parsed = parseInt(saved, 10);
-      if (!isNaN(parsed) && parsed >= 1 && parsed <= 47) {
-        return parsed;
+      if (saved && saved.startsWith('{')) {
+        const parsedObj = JSON.parse(saved);
+        const parsedDay = parseInt(parsedObj?.day, 10);
+        if (parsedObj?.date === formatLocalYmd(new Date()) && !isNaN(parsedDay) && parsedDay >= 1 && parsedDay <= days.length) {
+          return parsedDay;
+        }
       }
     } catch (e) {}
-    return 1;
+    return todayCalDay;
   });
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(ACTIVE_DAY_STORAGE_KEY, JSON.stringify({ day: activeDayNumber, date: todayIso }));
+    } catch (e) {}
+  }, [activeDayNumber, todayIso]);
 
   useEffect(() => {
     try {
@@ -231,11 +296,11 @@ export function LearningProvider({ children }) {
     return () => clearTimeout(timer);
   }, [days, startDateStr, isInitialLoadDone]);
 
-  // Compute calendar dates for all days based on startDateStr
+  // Compute calendar dates for all days based on startDateStr (strictly local calendar dates)
   const daysWithDates = useMemo(() => {
-    const baseDate = new Date(startDateStr);
+    const baseDate = parseLocalYmd(startDateStr);
     return days.map((day, idx) => {
-      const dayDate = new Date(baseDate.getTime() + idx * 86400000);
+      const dayDate = new Date(baseDate.getFullYear(), baseDate.getMonth(), baseDate.getDate() + idx);
       const dateDisplay = dayDate.toLocaleDateString('en-US', {
         weekday: 'short',
         month: 'short',
@@ -246,13 +311,17 @@ export function LearningProvider({ children }) {
         month: 'short',
         day: 'numeric'
       });
-      const dateIso = dayDate.toISOString().slice(0, 10);
+      const dateIso = formatLocalYmd(dayDate);
 
       // Status of day
       const totalTasks = day.tasks.length;
       const completedTasks = day.tasks.filter(t => t.completed).length;
       const isDayComplete = completedTasks === totalTasks && totalTasks > 0;
       const isDayInProgress = completedTasks > 0 && !isDayComplete;
+      const isToday = day.dayNumber === currentCalendarDay;
+      const isPast = day.dayNumber < currentCalendarDay;
+      const isFuture = day.dayNumber > currentCalendarDay;
+      const isAhead = isFuture && completedTasks > 0;
 
       return {
         ...day,
@@ -262,10 +331,14 @@ export function LearningProvider({ children }) {
         totalTasks,
         completedTasks,
         isDayComplete,
-        isDayInProgress
+        isDayInProgress,
+        isToday,
+        isPast,
+        isFuture,
+        isAhead
       };
     });
-  }, [days, startDateStr]);
+  }, [days, startDateStr, currentCalendarDay]);
 
   // Overall Statistics & Progress Bar metrics (Core Java Lectures & Java Practice Drills)
   const progressStats = useMemo(() => {
@@ -332,10 +405,16 @@ export function LearningProvider({ children }) {
     };
   }, [days]);
 
-  // Active Day Object
+  // Active Day Object (user-selected day) & Current Calendar Day Object (real calendar Today)
   const activeDay = useMemo(() => {
     return daysWithDates.find(d => d.dayNumber === activeDayNumber) || daysWithDates[0];
   }, [daysWithDates, activeDayNumber]);
+
+  const currentCalendarDayObj = useMemo(() => {
+    return daysWithDates.find(d => d.dayNumber === currentCalendarDay) || daysWithDates[0];
+  }, [daysWithDates, currentCalendarDay]);
+
+  const jumpToToday = () => setActiveDayNumber(currentCalendarDay);
 
   // Toggle Task Completed (with automatic two-way sync for practice questions)
   const toggleTask = (dayNumber, taskId) => {
@@ -455,6 +534,13 @@ export function LearningProvider({ children }) {
         activeDay,
         activeDayNumber,
         setActiveDayNumber,
+        currentCalendarDay,
+        rawCalendarDay,
+        currentCalendarDayObj,
+        todayIso,
+        isSprintStarted,
+        isSprintCompletedByCalendar,
+        jumpToToday,
         progressStats,
         startDateStr,
         setStartDateStr,

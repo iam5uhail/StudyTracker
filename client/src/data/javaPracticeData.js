@@ -263,7 +263,7 @@ export const JAVA_PRACTICE_QUESTIONS = [
       "double",
       "Scanner"
     ],
-    "description": "Read Principal amount (P), Annual Rate of Interest in percent (R), and Time in years (T).\nCalculate and print:\n- Simple Interest: SI = (P * R * T / 100)\n- Total Amount: \Principal + SI",
+    "description": "Read Principal amount (P), Annual Rate of Interest in percent (R), and Time in years (T).\nCalculate and print:\n- Simple Interest: SI = (P * R * T / 100)\n- Total Amount: Principal + SI",
     "sampleInput": "10000 7.5 3",
     "sampleOutput": "Simple Interest: 2250.0\nTotal Amount: 12250.0",
     "starterCode": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // Read P, R, T and compute Simple Interest\n        \n    }\n}",
@@ -426,7 +426,7 @@ export const JAVA_PRACTICE_QUESTIONS = [
       "Ranges",
       "Validation"
     ],
-    "description": "Read a student's marks out of `100` (can be 0 to 100).\nValidate that marks are between 0 and 100, then assign and print the grade:\n- Grade A: Marks \>= 90\n- Grade B: Marks \>= 75 and < 90\n- Grade C: Marks \>= 50 and < 75\n- Fail: Marks < 50\n- If marks < 0 or > 100, print `\"Invalid Marks\"`.",
+    "description": "Read a student's marks out of `100` (can be 0 to 100).\nValidate that marks are between 0 and 100, then assign and print the grade:\n- Grade A: Marks >= 90\n- Grade B: Marks >= 75 and < 90\n- Grade C: Marks >= 50 and < 75\n- Fail: Marks < 50\n- If marks < 0 or > 100, print `\"Invalid Marks\"`.",
     "sampleInput": "84",
     "sampleOutput": "Grade: B",
     "starterCode": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // Read marks out of 100 and print grade\n        \n    }\n}",
@@ -545,7 +545,7 @@ export const JAVA_PRACTICE_QUESTIONS = [
       "Discount",
       "Ternary"
     ],
-    "description": "Read an age (`int`) and a membership status (`boolean isMember`: `true` or `false`).\n\nCalculate and print the final ticket price based on:\n1. Base Price:\n   - Age < 5: Free (₹0)\n   - Age 5 to 17: ₹100\n   - Age \>= 18: ₹200\n2. Member Discount:\n   - If `isMember` is `true`, apply a 20% discount on the base price (20% = 0.20).\n   - (Free tickets remain ₹0).",
+    "description": "Read an age (`int`) and a membership status (`boolean isMember`: `true` or `false`).\n\nCalculate and print the final ticket price based on:\n1. Base Price:\n   - Age < 5: Free (₹0)\n   - Age 5 to 17: ₹100\n   - Age >= 18: ₹200\n2. Member Discount:\n   - If `isMember` is `true`, apply a 20% discount on the base price (20% = 0.20).\n   - (Free tickets remain ₹0).",
     "sampleInput": "24 true",
     "sampleOutput": "Base Price: ₹200.0\nDiscount Applied (20%): ₹40.0\nFinal Ticket Price: ₹160.0",
     "starterCode": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // Read age and boolean isMember, compute ticket price with discount\n        \n    }\n}",
@@ -592,7 +592,7 @@ export const JAVA_PRACTICE_QUESTIONS = [
       "Factorial",
       "Math"
     ],
-    "description": "Read a positive integer N.\nCompute and print:\n1. Sum of first N natural numbers (1 + 2 + \... + N)\n2. Factorial of N (N! = 1 * 2 * \... * N)\n\nExample:\n- Input: `5`\n- Output:\n  `Sum: 15`\n  `Factorial: 120`",
+    "description": "Read a positive integer N.\nCompute and print:\n1. Sum of first N natural numbers (1 + 2 + ... + N)\n2. Factorial of N (N! = 1 * 2 * ... * N)\n\nExample:\n- Input: `5`\n- Output:\n  `Sum: 15`\n  `Factorial: 120`",
     "sampleInput": "5",
     "sampleOutput": "Sum: 15\nFactorial: 120",
     "starterCode": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // Compute sum and factorial of N\n        \n    }\n}",
@@ -686,7 +686,7 @@ export const JAVA_PRACTICE_QUESTIONS = [
       "Square Root",
       "Optimization"
     ],
-    "description": "Read an integer N.\nDetermine if N is a Prime Number (a number greater than 1 that has no positive divisors other than 1 and itself).\n\nRequirements:\n- Optimized loop checking up to \√(N) (i * i \<= N).\n- Numbers \<= 1 are not prime.",
+    "description": "Read an integer N.\nDetermine if N is a Prime Number (a number greater than 1 that has no positive divisors other than 1 and itself).\n\nRequirements:\n- Optimized loop checking up to √(N) (i * i <= N).\n- Numbers <= 1 are not prime.",
     "sampleInput": "29",
     "sampleOutput": "29 is Prime",
     "starterCode": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // Check if N is prime\n        \n    }\n}",
@@ -709,7 +709,7 @@ export const JAVA_PRACTICE_QUESTIONS = [
       "Series",
       "Variables"
     ],
-    "description": "Read an integer N representing the number of terms.\nPrint the first N numbers in the Fibonacci Sequence:\n0, 1, 1, 2, 3, 5, 8, 13, \...\n\nExample:\n- Input: `8`\n- Output: `Fibonacci: 0 1 1 2 3 5 8 13`",
+    "description": "Read an integer N representing the number of terms.\nPrint the first N numbers in the Fibonacci Sequence:\n0, 1, 1, 2, 3, 5, 8, 13, ...\n\nExample:\n- Input: `8`\n- Output: `Fibonacci: 0 1 1 2 3 5 8 13`",
     "sampleInput": "8",
     "sampleOutput": "Fibonacci: 0 1 1 2 3 5 8 13",
     "starterCode": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // Print first N Fibonacci terms\n        \n    }\n}",
@@ -732,7 +732,7 @@ export const JAVA_PRACTICE_QUESTIONS = [
       "LCM",
       "Euclid"
     ],
-    "description": "Read two integers A and B.\nCalculate and print:\n1. Greatest Common Divisor (GCD) using the Euclidean algorithm: gcd(A, B) = gcd(B, A % B)\n2. Least Common Multiple (LCM) using formula: \LCM = (A * B / \GCD)\n\nExample:\n- Input: `12 18`\n- Output:\n  `GCD: 6`\n  `LCM: 36`",
+    "description": "Read two integers A and B.\nCalculate and print:\n1. Greatest Common Divisor (GCD) using the Euclidean algorithm: gcd(A, B) = gcd(B, A % B)\n2. Least Common Multiple (LCM) using formula: LCM = (A * B / GCD)\n\nExample:\n- Input: `12 18`\n- Output:\n  `GCD: 6`\n  `LCM: 36`",
     "sampleInput": "12 18",
     "sampleOutput": "GCD: 6\nLCM: 36",
     "starterCode": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // Calculate GCD and LCM\n        \n    }\n}",
@@ -824,7 +824,7 @@ export const JAVA_PRACTICE_QUESTIONS = [
       "Math",
       "Signatures"
     ],
-    "description": "Demonstrate method overloading by creating two overloaded static methods:\n1. `double area(double radius)` -> returns circle area: \π r^2\n2. `int area(int length, int width)` -> returns rectangle area: l * w\n\nRead: `radius` (double), `length` (int), `width` (int) and print both areas.",
+    "description": "Demonstrate method overloading by creating two overloaded static methods:\n1. `double area(double radius)` -> returns circle area: π r^2\n2. `int area(int length, int width)` -> returns rectangle area: l * w\n\nRead: `radius` (double), `length` (int), `width` (int) and print both areas.",
     "sampleInput": "7.0 4 6",
     "sampleOutput": "Circle Area: 153.93804002589985\nRectangle Area: 24",
     "starterCode": "import java.util.Scanner;\n\npublic class Main {\n    // Implement overloaded area methods\n    \n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        double r = sc.nextDouble();\n        int l = sc.nextInt();\n        int w = sc.nextInt();\n        \n    }\n}",
@@ -938,7 +938,7 @@ export const JAVA_PRACTICE_QUESTIONS = [
       "Order",
       "Boolean"
     ],
-    "description": "Read N and N integers into an array.\nCheck whether the array is strictly sorted in non-decreasing (ascending) order (arr[i] \<= arr[i+1] for all i).\nPrint `Array is Sorted: true` or `Array is Sorted: false`.\n\nExample:\n- Input: `5 10 20 30 40 50` -> Output: `Array is Sorted: true`\n- Input: `5 10 50 30 40 20` -> Output: `Array is Sorted: false`",
+    "description": "Read N and N integers into an array.\nCheck whether the array is strictly sorted in non-decreasing (ascending) order (arr[i] <= arr[i+1] for all i).\nPrint `Array is Sorted: true` or `Array is Sorted: false`.\n\nExample:\n- Input: `5 10 20 30 40 50` -> Output: `Array is Sorted: true`\n- Input: `5 10 50 30 40 20` -> Output: `Array is Sorted: false`",
     "sampleInput": "5 10 20 30 40 50",
     "sampleOutput": "Array is Sorted: true",
     "starterCode": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // Check if array is sorted\n        \n    }\n}",
@@ -1007,7 +1007,7 @@ export const JAVA_PRACTICE_QUESTIONS = [
       "2D Array",
       "Rows/Cols"
     ],
-    "description": "Read R (rows) and C (columns), followed by an R * C matrix.\nCompute and print its Transpose (flipping matrix over its diagonal, converting R * C into C * R where \transposed[j][i] = \matrix[i][j]).\n\nExample:\n- Input: `2 3 1 2 3 4 5 6`\n- Output:\n  `1 4`\n  `2 5`\n  `3 6`",
+    "description": "Read R (rows) and C (columns), followed by an R * C matrix.\nCompute and print its Transpose by flipping rows and columns (converting R * C into C * R where transposed[j][i] = matrix[i][j]).\n\nExample:\n- Input: `2 3 1 2 3 4 5 6`\n- Output:\n  `1 4`\n  `2 5`\n  `3 6`",
     "sampleInput": "2 3 1 2 3 4 5 6",
     "sampleOutput": "1 4\n2 5\n3 6",
     "starterCode": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // Compute matrix transpose\n        \n    }\n}",
@@ -1030,7 +1030,7 @@ export const JAVA_PRACTICE_QUESTIONS = [
       "Object",
       "State"
     ],
-    "description": "Create a `Student` class with fields `name`, `rollNo`, and `marks`. In `main`, read values from standard input, instantiate a `Student`, and call its `display()` method to print formatted details.",
+    "description": "Create a `Student` class with instance fields `name` (String), `rollNo` (int), and `marks` (double), plus a `display()` method.\nIn `main`, read `name`, `rollNo`, and `marks` using `Scanner`, create a `Student` object, assign the values, and call `display()`.\nPrint `Roll No: <rollNo>`, `Name: <name>`, and `Marks: <marks>` on separate lines.",
     "sampleInput": "Aman 101 88.5",
     "sampleOutput": "Roll No: 101\nName: Aman\nMarks: 88.5",
     "starterCode": "import java.util.Scanner;\n\nclass Student {\n    // Define fields and display() method\n}\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        \n    }\n}",
@@ -1052,7 +1052,7 @@ export const JAVA_PRACTICE_QUESTIONS = [
       "Methods",
       "Calculation"
     ],
-    "description": "Create a `Rectangle` class with fields `length` and `width`. Include methods `getArea()` and `getPerimeter()`. Read length and width from input and display both calculations.",
+    "description": "Create a `Rectangle` class with `int` fields `length` and `width` and two methods: `getArea()` and `getPerimeter()`.\nIn `main`, read `length` and `width` from standard input and assign them to a `Rectangle` object.\nCompute and print `Area: <area>` and `Perimeter: <perimeter>` on separate lines.",
     "sampleInput": "5 3",
     "sampleOutput": "Area: 15\nPerimeter: 16",
     "starterCode": "import java.util.Scanner;\n\nclass Rectangle {\n    int length, width;\n    int getArea() { return 0; }\n    int getPerimeter() { return 0; }\n}\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        \n    }\n}",
@@ -1074,7 +1074,7 @@ export const JAVA_PRACTICE_QUESTIONS = [
       "Circle",
       "Math.PI"
     ],
-    "description": "Create a `Circle` class with a `radius` field. Implement `area()` and `circumference()` returning values rounded to 2 decimal places using `Math.PI`.",
+    "description": "Create a `Circle` class with a `double radius` field and two methods: `area()` (`Math.PI * r * r`) and `circumference()` (`2 * Math.PI * r`).\nIn `main`, read the `radius` from input, instantiate `Circle`, and call both methods.\nPrint `Area: <value>` and `Circumference: <value>` formatted to 2 decimal places.",
     "sampleInput": "7",
     "sampleOutput": "Area: 153.94\nCircumference: 43.98",
     "starterCode": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        \n    }\n}",
@@ -1095,7 +1095,7 @@ export const JAVA_PRACTICE_QUESTIONS = [
       "State",
       "Simulation"
     ],
-    "description": "Create a `Car` class with `brand` and `speed` (starting at 0). Implement `accelerate(int amount)` and `brake(int amount)`. Ensure speed never drops below 0.",
+    "description": "Create a `Car` class with `brand` (String) and `speed` (int initialized to `0`), along with `accelerate(int amt)` and `brake(int amt)` methods.\nEnsure `brake()` never reduces `speed` below `0` (`Math.max(0, speed - amt)`).\nRead `brand`, accelerate amount, and brake amount, then print the brand and speed after each action.",
     "sampleInput": "Tesla 40 15",
     "sampleOutput": "Brand: Tesla\nSpeed after accelerate: 40\nSpeed after brake: 25",
     "starterCode": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        \n    }\n}",
@@ -1116,7 +1116,7 @@ export const JAVA_PRACTICE_QUESTIONS = [
       "Account",
       "Validation"
     ],
-    "description": "Create a `BankAccount` class with `accountNumber`, `holderName`, and `balance`. Implement `deposit(double amt)` and `withdraw(double amt)`. If withdrawal exceeds balance, print `Insufficient Funds`.",
+    "description": "Create a `BankAccount` class with `accNo`, `name`, and `balance`, plus `deposit(double amt)` and `withdraw(double amt)` methods.\nIf a withdrawal exceeds `balance`, print `Insufficient Funds`; otherwise deduct the amount and print the updated balance.\nRead account details, deposit amount, and withdrawal amount, then execute both transactions.",
     "sampleInput": "1001 Rahul 500 200 400",
     "sampleOutput": "Deposited: 200.0\nBalance: 700.0\nWithdrawn: 400.0\nBalance: 300.0",
     "starterCode": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        \n    }\n}",
@@ -1137,7 +1137,7 @@ export const JAVA_PRACTICE_QUESTIONS = [
       "Salary",
       "Computation"
     ],
-    "description": "Create an `Employee` class with `id`, `name`, and `basicSalary`. Method `getGrossSalary()` returns basic + 20% HRA + 10% DA. Read employee details and print gross salary.",
+    "description": "Create an `Employee` class with `id` (int), `name` (String), and `basic` (double) salary.\nAdd a `getGrossSalary()` method that computes `basic + 20% HRA + 10% DA`.\nRead `id`, `name`, and `basic` from standard input, and print the employee's ID, name, and gross salary.",
     "sampleInput": "501 Priya 50000",
     "sampleOutput": "ID: 501\nName: Priya\nGross Salary: 65000.0",
     "starterCode": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        \n    }\n}",
@@ -1158,7 +1158,7 @@ export const JAVA_PRACTICE_QUESTIONS = [
       "Math.hypot",
       "Distance"
     ],
-    "description": "Create a `Point` class with coordinates `x` and `y`. Method `distanceFrom(Point other)` computes Euclidean distance: \√((x_2 - x_1)^2 + (y_2 - y_1)^2). Read coordinates of two points and print distance rounded to 2 decimals.",
+    "description": "Create a `Point` class with `double x` and `double y` coordinates and a method `distanceFrom(Point other)`.\nUse the Euclidean distance formula `Math.hypot(x1 - x2, y1 - y2)` to compute the distance between two points.\nRead `(x1, y1)` and `(x2, y2)` from input and print `Distance: <value>` rounded to 2 decimal places.",
     "sampleInput": "0 0 3 4",
     "sampleOutput": "Distance: 5.00",
     "starterCode": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        \n    }\n}",
@@ -1179,7 +1179,7 @@ export const JAVA_PRACTICE_QUESTIONS = [
       "Pricing",
       "Discount"
     ],
-    "description": "Create a `Product` class with `name`, `price`, and `discountPercent`. Method `getFinalPrice()` returns price after discount. Print final price formatted to 2 decimals.",
+    "description": "Create a `Product` class with fields `name`, `price`, and `discountPercent`, plus a `getFinalPrice()` method.\nCompute the discounted price as `price - (price * discountPercent / 100.0)`.\nRead the product details from input and print the product name and final price formatted to 2 decimal places.",
     "sampleInput": "Laptop 50000 12",
     "sampleOutput": "Product: Laptop\nFinal Price: 44000.00",
     "starterCode": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        \n    }\n}",
@@ -1200,7 +1200,7 @@ export const JAVA_PRACTICE_QUESTIONS = [
       "Time",
       "Conversion"
     ],
-    "description": "Create a `Time` class with fields `hours`, `minutes`, and `seconds`. Implement `toTotalSeconds()` and `displayFormatted()` (HH:MM:SS). Read H, M, S and output total seconds and formatted string.",
+    "description": "Create a `Time` class with `int` fields `hours`, `minutes`, and `seconds`.\nImplement `toTotalSeconds()` to convert the time into total seconds and `displayFormatted()` to print `Formatted: HH:MM:SS`.\nRead hours, minutes, and seconds from input and print both the total seconds and formatted time.",
     "sampleInput": "2 45 30",
     "sampleOutput": "Total Seconds: 9930\nFormatted: 02:45:30",
     "starterCode": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        \n    }\n}",
@@ -1222,7 +1222,7 @@ export const JAVA_PRACTICE_QUESTIONS = [
       "Triangle",
       "Conditional"
     ],
-    "description": "Create a `Triangle` class with side lengths `a`, `b`, and `c`. Include method `isValid()` and `getType()` returning `Equilateral`, `Isosceles`, or `Scalene`.",
+    "description": "Create a `Triangle` class with integer sides `a`, `b`, and `c`.\nImplement `isValid()` (sum of any two sides > third side) and `getType()` returning `Equilateral`, `Isosceles`, `Scalene`, or `Invalid`.\nRead the three sides from input and print both `Valid: <boolean>` and `Type: <type>`.",
     "sampleInput": "5 5 5",
     "sampleOutput": "Valid: true\nType: Equilateral",
     "starterCode": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        \n    }\n}",
@@ -1243,7 +1243,7 @@ export const JAVA_PRACTICE_QUESTIONS = [
       "Constructor",
       "Init"
     ],
-    "description": "Demonstrate constructor initialization in a `Book` class with `title` and `price`. Print the initialized attributes.",
+    "description": "Create a `Book` class with `String title` and `int price`, and define a parameterized constructor `Book(String t, int p)` to initialize them.\nIn `main`, read `title` and `price` from input and pass them into `new Book(t, p)`.\nPrint the initialized values in the exact format: `Title: <title>, Price: <price>`.",
     "sampleInput": "JavaCore 450",
     "sampleOutput": "Title: JavaCore, Price: 450",
     "starterCode": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n    }\n}",
@@ -1264,7 +1264,7 @@ export const JAVA_PRACTICE_QUESTIONS = [
       "Box",
       "Volume"
     ],
-    "description": "Create a `Box` class with constructor overloading: `Box(int side)` for cube, and `Box(int l, int w, int h)` for cuboid. Compute and display volume.",
+    "description": "Create a `Box` class with fields `l`, `w`, `h` and a `volume()` method (`l * w * h`).\nOverload two constructors: `Box(int side)` for a cube (sets all sides equal) and `Box(int l, int w, int h)` for a cuboid.\nRead a cube side and three cuboid dimensions, instantiate both boxes, and print their volumes.",
     "sampleInput": "4\n2 3 5",
     "sampleOutput": "Cube Volume: 64\nCuboid Volume: 30",
     "starterCode": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n    }\n}",
@@ -1285,7 +1285,7 @@ export const JAVA_PRACTICE_QUESTIONS = [
       "this()",
       "DRY"
     ],
-    "description": "Implement a `Customer` class where `Customer(name)` delegates to `Customer(name, email, age)` using `this(name, \"unknown\", 18)` to prevent duplicate code.",
+    "description": "Create a `Customer` class with `name`, `email`, and `age` fields and two overloaded constructors.\nHave `Customer(String name)` chain to `Customer(name, \"unknown\", 18)` using `this(...)` to avoid duplicate initialization.\nRead the customer's name, create a `Customer` using the single-argument constructor, and print all three fields.",
     "sampleInput": "Rohit",
     "sampleOutput": "Customer: Rohit, Email: unknown, Age: 18",
     "starterCode": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n    }\n}",
@@ -1306,7 +1306,7 @@ export const JAVA_PRACTICE_QUESTIONS = [
       "Clone",
       "Copy"
     ],
-    "description": "Implement a copy constructor `Point(Point other)` that initializes coordinates by copying from another Point instance.",
+    "description": "Create a `Point` class with `int x, y`, a parameterized constructor `Point(int x, int y)`, and a copy constructor `Point(Point other)`.\nIn `main`, read `x` and `y`, create `p1`, and create an independent copy `p2 = new Point(p1)`.\nPrint both points in the format `P1: (x, y)` and `P2 Copy: (x, y)`.",
     "sampleInput": "12 25",
     "sampleOutput": "P1: (12, 25)\nP2 Copy: (12, 25)",
     "starterCode": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n    }\n}",
@@ -1327,7 +1327,7 @@ export const JAVA_PRACTICE_QUESTIONS = [
       "this",
       "Scope"
     ],
-    "description": "In a `Student` constructor with parameters matching field names (`id`, `name`), use `this.id = id;` to correctly assign instance variables.",
+    "description": "Create a `Student` class with `int id` and `String name`, and a constructor `Student(int id, String name)` whose parameter names match the fields.\nUse `this.id = id;` and `this.name = name;` to resolve parameter shadowing and initialize the object.\nRead `id` and `name` from input, instantiate `Student`, and print `ID: <id>, Name: <name>`.",
     "sampleInput": "42 Deepa",
     "sampleOutput": "ID: 42, Name: Deepa",
     "starterCode": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n    }\n}",
@@ -1348,7 +1348,7 @@ export const JAVA_PRACTICE_QUESTIONS = [
       "static",
       "Metaspace"
     ],
-    "description": "Create an `Item` class with a static variable `count`. Increment `count` in constructor and print total objects instantiated.",
+    "description": "Create an `Item` class with a `static int count = 0` variable shared across all instances.\nIncrement `count++` inside the `Item()` constructor every time a new object is created.\nRead an integer `N`, create `N` objects in a loop, and print `Total objects created: <Item.count>`.",
     "sampleInput": "3",
     "sampleOutput": "Total objects created: 3",
     "starterCode": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n    }\n}",
@@ -1369,7 +1369,7 @@ export const JAVA_PRACTICE_QUESTIONS = [
       "Utility",
       "Static"
     ],
-    "description": "Create a utility class `MathUtil` with static methods `static int square(int x)` and `static int cube(int x)`. Call without instantiating.",
+    "description": "Create a utility class `MathUtil` containing two static methods: `static int square(int x)` and `static int cube(int x)`.\nIn `main`, read an integer `N` and invoke both static methods directly via `MathUtil.square(n)` and `MathUtil.cube(n)` without instantiating `MathUtil`.\nPrint `Square: <val>` and `Cube: <val>` on separate lines.",
     "sampleInput": "5",
     "sampleOutput": "Square: 25\nCube: 125",
     "starterCode": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n    }\n}",
@@ -1390,9 +1390,9 @@ export const JAVA_PRACTICE_QUESTIONS = [
       "StaticBlock",
       "Order"
     ],
-    "description": "Demonstrate that a static block executes only once when the class is first loaded by the JVM before any constructor.",
+    "description": "Create a `Test` class containing a `static { ... }` initialization block and a `Test()` constructor.\nIn `main`, instantiate two `Test` objects (`new Test(); new Test();`) and observe execution order.\nVerify that the static block prints once when the class loads, followed by the constructor message for each instance.",
     "sampleInput": "None",
-    "sampleOutput": "Static Block Executed\nInstance 1 Created\nInstance 2 Created",
+    "sampleOutput": "Static Block Executed\nInstance Created\nInstance Created",
     "starterCode": "public class Main {\n    public static void main(String[] args) {\n        \n    }\n}",
     "solutionCode": "class Test {\n    static {\n        System.out.println(\"Static Block Executed\");\n    }\n    Test() {\n        System.out.println(\"Instance Created\");\n    }\n}\n\npublic class Main {\n    public static void main(String[] args) {\n        new Test();\n        new Test();\n    }\n}",
     "hints": [
@@ -1411,7 +1411,7 @@ export const JAVA_PRACTICE_QUESTIONS = [
       "References",
       "Heap"
     ],
-    "description": "Pass an object reference to a method that mutates its fields. Observe that mutations persist on the original object in the heap.",
+    "description": "Create a `Holder` class with `int val` and write a static method `doubleValue(Holder h)` that multiplies `h.val` by `2`.\nRead an integer `v`, create a `Holder`, print `Before: <v>`, pass the object reference to `doubleValue(h)`, and print `After: <val>`.\nObserve how mutating fields through a passed reference persists on the original heap object.",
     "sampleInput": "10",
     "sampleOutput": "Before: 10\nAfter: 20",
     "starterCode": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n    }\n}",
@@ -1432,7 +1432,7 @@ export const JAVA_PRACTICE_QUESTIONS = [
       "ReturnObject",
       "Factory"
     ],
-    "description": "Create a method `Complex add(Complex c1, Complex c2)` that returns a new `Complex` number object representing their sum (r_1 + r_2, i_1 + i_2).",
+    "description": "Create a `Complex` class with `int real` and `int imag` fields, initialized via `Complex(int r, int i)`.\nWrite a static method `Complex add(Complex c1, Complex c2)` that constructs and returns a new `Complex(c1.real + c2.real, c1.imag + c2.imag)`.\nRead two complex numbers, add them using `Complex.add(c1, c2)`, and print `Sum: <real> + <imag>i`.",
     "sampleInput": "3 4 1 2",
     "sampleOutput": "Sum: 4 + 6i",
     "starterCode": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n    }\n}",
@@ -1453,7 +1453,7 @@ export const JAVA_PRACTICE_QUESTIONS = [
       "extends",
       "Subclass"
     ],
-    "description": "Create base class `Person` with `name` and derived class `Student` with `rollNo`. Instantiate `Student` and display both properties.",
+    "description": "Create a base class `Person` with `String name`, and a derived class `Student extends Person` that adds `int rollNo`.\nIn `main`, instantiate `Student`, read `name` and `rollNo` from input, and assign both fields on the `Student` instance.\nPrint `Name: <name>` and `Roll No: <rollNo>` on separate lines.",
     "sampleInput": "Arjun 101",
     "sampleOutput": "Name: Arjun\nRoll No: 101",
     "starterCode": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n    }\n}",
@@ -1474,7 +1474,7 @@ export const JAVA_PRACTICE_QUESTIONS = [
       "Multilevel",
       "Inheritance"
     ],
-    "description": "Create `Animal` (`eat()`), `Mammal extends Animal` (`walk()`), and `Dog extends Mammal` (`bark()`). Call all three methods from a `Dog` object.",
+    "description": "Demonstrate multilevel inheritance by creating `Animal` with `eat()`, `Mammal extends Animal` with `walk()`, and `Dog extends Mammal` with `bark()`.\nEach method should print `<Class> is <action>` (e.g., `Animal is eating`).\nIn `main`, create a `Dog` object and call `eat()`, `walk()`, and `bark()` on it.",
     "sampleInput": "None",
     "sampleOutput": "Animal is eating\nMammal is walking\nDog is barking",
     "starterCode": "public class Main {\n    public static void main(String[] args) {\n    }\n}",
@@ -1495,7 +1495,7 @@ export const JAVA_PRACTICE_QUESTIONS = [
       "super()",
       "Constructor"
     ],
-    "description": "Pass `name` and `grade` to `Student(name, grade)` constructor which invokes `super(name)` on `Person`. Print values.",
+    "description": "Create a `Person` class with `String name` initialized by `Person(String name)`, and a subclass `Student extends Person` with `String grade`.\nDefine `Student(String name, String grade)` so it passes `name` to `super(name)` as its first line before setting `this.grade`.\nRead `name` and `grade` from input, create a `Student`, and print `Name: <name>, Grade: <grade>`.",
     "sampleInput": "Maya A",
     "sampleOutput": "Name: Maya, Grade: A",
     "starterCode": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n    }\n}",
@@ -1516,11 +1516,11 @@ export const JAVA_PRACTICE_QUESTIONS = [
       "super.field",
       "Hiding"
     ],
-    "description": "In derived class `Car`, shadow parent `Vehicle` field `maxSpeed`. Print both child and parent speed using `super.maxSpeed`.",
+    "description": "Create a `Vehicle` class with `int maxSpeed` initialized via `Vehicle(int s)`, and a subclass `Car extends Vehicle` that declares its own shadowing `int maxSpeed` field.\nIn `Car(int parentSpeed, int carSpeed)`, pass `parentSpeed` to `super(parentSpeed)` and set `this.maxSpeed = carSpeed`.\nAdd `showSpeeds()` in `Car` to print `Vehicle maxSpeed: ` + `super.maxSpeed` and `Car maxSpeed: ` + `this.maxSpeed`.",
     "sampleInput": "120 180",
     "sampleOutput": "Vehicle maxSpeed: 120\nCar maxSpeed: 180",
     "starterCode": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n    }\n}",
-    "solutionCode": "import java.util.Scanner;\n\nclass Vehicle {\n    int maxSpeed;\n}\nclass Car extends Vehicle {\n    int maxSpeed;\n    void showSpeeds() {\n        System.out.println(\"Vehicle maxSpeed: \" + super.maxSpeed);\n        System.out.println(\"Car maxSpeed: \" + this.maxSpeed);\n    }\n}\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        Car c = new Car();\n        c.maxSpeed = sc.nextInt();\n        int childSpeed = sc.nextInt();\n        c.maxSpeed = childSpeed;\n        // Re-read correctly\n        sc.close();\n    }\n}",
+    "solutionCode": "import java.util.Scanner;\n\nclass Vehicle {\n    int maxSpeed;\n    Vehicle(int s) { this.maxSpeed = s; }\n}\nclass Car extends Vehicle {\n    int maxSpeed;\n    Car(int parentSpeed, int carSpeed) {\n        super(parentSpeed);\n        this.maxSpeed = carSpeed;\n    }\n    void showSpeeds() {\n        System.out.println(\"Vehicle maxSpeed: \" + super.maxSpeed);\n        System.out.println(\"Car maxSpeed: \" + this.maxSpeed);\n    }\n}\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int pSpeed = sc.nextInt();\n        int cSpeed = sc.nextInt();\n        Car c = new Car(pSpeed, cSpeed);\n        c.showSpeeds();\n        sc.close();\n    }\n}",
     "hints": [
       "Use super.fieldName to distinguish hidden parent fields."
     ],
@@ -1537,7 +1537,7 @@ export const JAVA_PRACTICE_QUESTIONS = [
       "super.method",
       "Extending"
     ],
-    "description": "Child method overrides `display()` but first calls `super.display()` before adding extra output.",
+    "description": "Create a `User` class with `String role` and a `display()` method that prints `Role: <role>`.\nCreate `Account extends User` with an extra `String status` field, overriding `display()` to first call `super.display()` and then print `Status: <status>`.\nRead `role` and `status` from input, instantiate `Account`, and call `display()`.",
     "sampleInput": "Admin Active",
     "sampleOutput": "Role: Admin\nStatus: Active",
     "starterCode": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n    }\n}",
@@ -1558,7 +1558,7 @@ export const JAVA_PRACTICE_QUESTIONS = [
       "Branches",
       "Hierarchy"
     ],
-    "description": "Base class `Employee` has salary. `Manager` adds `bonus`, and `Developer` adds `stock`. Display total compensation for both.",
+    "description": "Create a base class `Employee` with `int salary`, and two subclasses `Manager extends Employee` (adds `int bonus`) and `Developer extends Employee` (adds `int stock`).\nAdd a `total()` method in both subclasses returning total compensation (`salary + bonus` and `salary + stock`).\nRead values for both objects from input and print `Manager Total: <val>` and `Developer Total: <val>`.",
     "sampleInput": "50000 10000 60000 15000",
     "sampleOutput": "Manager Total: 60000\nDeveloper Total: 75000",
     "starterCode": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n    }\n}",
@@ -1579,7 +1579,7 @@ export const JAVA_PRACTICE_QUESTIONS = [
       "final",
       "Security"
     ],
-    "description": "Demonstrate the purpose of the `final` keyword on classes (e.g. `String`, `Math`) preventing modification or inheritance.",
+    "description": "Create a `final class SecurityModule` with a `String code` field, a constructor `SecurityModule(String c)`, and a `check()` method.\nUsing `final` on a class guarantees that no other class can extend or alter its implementation.\nIn `main`, instantiate `SecurityModule(\"SecuredCode\")` and call `check()` to print `Final Class SecuredCode active`.",
     "sampleInput": "SecuredCode",
     "sampleOutput": "Final Class SecuredCode active",
     "starterCode": "public class Main {\n    public static void main(String[] args) {\n    }\n}",
@@ -1600,7 +1600,7 @@ export const JAVA_PRACTICE_QUESTIONS = [
       "HAS-A",
       "Composition"
     ],
-    "description": "Create an `Address` class with `city` and `state`. An `Employee` HAS-A `Address` object reference. Display employee with address.",
+    "description": "Model an Aggregation (HAS-A) relationship by creating an `Address` class with `city` and `state`, and an `Employee` class containing `name` and an `Address` reference.\nAdd a `display()` method in `Employee` to print the employee's name along with `address.city` and `address.state`.\nRead `name`, `city`, and `state` from input, link the objects, and call `display()`.",
     "sampleInput": "Rohan Mumbai Maharashtra",
     "sampleOutput": "Employee: Rohan, City: Mumbai, State: Maharashtra",
     "starterCode": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n    }\n}",
@@ -1621,7 +1621,7 @@ export const JAVA_PRACTICE_QUESTIONS = [
       "ConstructorOrder",
       "Hierarchy"
     ],
-    "description": "Demonstrate that base class constructors execute before derived class constructors during object instantiation.",
+    "description": "Create a `Base` class whose constructor prints `Base Constructor`, and a subclass `Derived extends Base` whose constructor prints `Derived Constructor`.\nIn `main`, instantiate `new Derived()` and observe the top-down constructor execution order.\nEven without an explicit `super()` call, Java automatically invokes the parent constructor first.",
     "sampleInput": "None",
     "sampleOutput": "Base Constructor\nDerived Constructor",
     "starterCode": "public class Main {\n    public static void main(String[] args) {\n    }\n}",
@@ -1642,7 +1642,7 @@ export const JAVA_PRACTICE_QUESTIONS = [
       "protected",
       "AccessControl"
     ],
-    "description": "Demonstrate accessing a `protected` member variable defined in a parent class from a subclass method.",
+    "description": "Create a `Parent` class containing a `protected int value` field, and a `Child extends Parent` class with a `show()` method.\nVerify that `Child` can directly read and print `value` using `Inherited Protected Value: <value>`.\nRead an integer into `c.value` in `main` and call `c.show()`.",
     "sampleInput": "150",
     "sampleOutput": "Inherited Protected Value: 150",
     "starterCode": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n    }\n}",
@@ -1663,7 +1663,7 @@ export const JAVA_PRACTICE_QUESTIONS = [
       "@Override",
       "Polymorphism"
     ],
-    "description": "Create `Animal` with `makeSound()` printing \"Some sound\", and subclasses `Dog` (\"Bark\") and `Cat` (\"Meow\"). Call overridden methods.",
+    "description": "Create a base `Animal` class with `void makeSound()`, and two subclasses `Dog` and `Cat` that override `makeSound()` to print `Dog: Bark` and `Cat: Meow`.\nIn `main`, declare `Animal` references pointing to `new Dog()` and `new Cat()`.\nCall `makeSound()` on both references to observe runtime method overriding.",
     "sampleInput": "None",
     "sampleOutput": "Dog: Bark\nCat: Meow",
     "starterCode": "public class Main {\n    public static void main(String[] args) {\n    }\n}",
@@ -1684,9 +1684,9 @@ export const JAVA_PRACTICE_QUESTIONS = [
       "Upcasting",
       "Runtime"
     ],
-    "description": "Declare a parent reference `Shape s` and dynamically assign it to `new Circle()` or `new Square()` to demonstrate runtime dispatch.",
-    "sampleInput": "circle\n5",
-    "sampleOutput": "Area: 78.54",
+    "description": "Create a base `Shape` class with a `draw()` method, and subclasses `Circle extends Shape` and `Square extends Shape` overriding `draw()`.\nIn `main`, declare `Shape` references (`Shape s1 = new Circle(); Shape s2 = new Square();`) and call `draw()` on each.\nObserve how the JVM dispatches the call to the actual runtime object type.",
+    "sampleInput": "None",
+    "sampleOutput": "Drawing Circle\nDrawing Square",
     "starterCode": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n    }\n}",
     "solutionCode": "import java.util.Scanner;\n\nclass Shape {\n    void draw() { System.out.println(\"Drawing Shape\"); }\n}\nclass Circle extends Shape {\n    void draw() { System.out.println(\"Drawing Circle\"); }\n}\nclass Square extends Shape {\n    void draw() { System.out.println(\"Drawing Square\"); }\n}\n\npublic class Main {\n    public static void main(String[] args) {\n        Shape s1 = new Circle();\n        Shape s2 = new Square();\n        s1.draw();\n        s2.draw();\n    }\n}",
     "hints": [
@@ -1705,7 +1705,7 @@ export const JAVA_PRACTICE_QUESTIONS = [
       "Overloading",
       "Promotion"
     ],
-    "description": "Overload method `add(int, double)` and `add(double, double)`. Call with `add(10, 20.5)` and observe automatic type promotion.",
+    "description": "Create a `Calculator` class with overloaded methods `double add(int a, double b)` and `double add(double a, double b)`.\nIn `main`, read an `int` and a `double` from input and invoke `c.add(a, b)`.\nPrint `Result: <sum>` and observe how Java selects the most specific overloaded signature.",
     "sampleInput": "10 20.5",
     "sampleOutput": "Result: 30.5",
     "starterCode": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n    }\n}",
@@ -1726,7 +1726,7 @@ export const JAVA_PRACTICE_QUESTIONS = [
       "Downcast",
       "SafeCast"
     ],
-    "description": "Given an `Animal` reference pointing to `Dog`, check with `if (a instanceof Dog)` before downcasting to avoid `ClassCastException`.",
+    "description": "Create an empty `Animal` class and a subclass `Dog extends Animal` with a `fetch()` method printing `Safe Downcast: Dog is playing fetch`.\nIn `main`, store `new Dog()` in an `Animal a` reference and check `if (a instanceof Dog)` before downcasting to `Dog`.\nCall `d.fetch()` on the safely downcasted reference.",
     "sampleInput": "None",
     "sampleOutput": "Safe Downcast: Dog is playing fetch",
     "starterCode": "public class Main {\n    public static void main(String[] args) {\n    }\n}",
@@ -1747,7 +1747,7 @@ export const JAVA_PRACTICE_QUESTIONS = [
       "ReturnTypes",
       "Overrides"
     ],
-    "description": "Demonstrate covariant return types where overridden method in subclass returns a subtype of parent return type.",
+    "description": "Create an `Animal` class with a method `Animal get()` returning `this`, and a subclass `Dog extends Animal` that overrides `get()` with a narrower covariant return type `Dog`.\nInside `Dog.get()`, print `Producing Dog Object` and return `this`.\nIn `main`, call `new Dog().get()` to verify covariant return types work without casting.",
     "sampleInput": "None",
     "sampleOutput": "Producing Dog Object",
     "starterCode": "public class Main {\n    public static void main(String[] args) {\n    }\n}",
@@ -1768,7 +1768,7 @@ export const JAVA_PRACTICE_QUESTIONS = [
       "Overriding",
       "Hierarchy"
     ],
-    "description": "Create `Bank` with `getRate()` returning 5.0, `SBI` returning 7.5, and `HDFC` returning 8.0. Query rates polymorphically.",
+    "description": "Create a `Bank` class with `double getRate()` returning `5.0`, and subclasses `SBI` (`7.5`) and `HDFC` (`8.0`) overriding `getRate()`.\nIn `main`, create `Bank` parent references holding `new SBI()` and `new HDFC()` instances.\nQuery `getRate()` polymorphically on both and print `SBI Rate: 7.5%` and `HDFC Rate: 8%`.",
     "sampleInput": "None",
     "sampleOutput": "SBI Rate: 7.5%\nHDFC Rate: 8.0%",
     "starterCode": "public class Main {\n    public static void main(String[] args) {\n    }\n}",
@@ -1789,7 +1789,7 @@ export const JAVA_PRACTICE_QUESTIONS = [
       "Array",
       "Heterogeneous"
     ],
-    "description": "Store different subclasses (`Circle`, `Rectangle`) in a single `Shape[]` array. Loop through and calculate total area.",
+    "description": "Create a `Shape` base class with `double area()` and subclasses `Circle(double r)` and `Rectangle(double w, double h)` overriding `area()`.\nIn `main`, read circle radius, width, and height from input, and store both objects in a single `Shape[]` array.\nLoop through the array with an enhanced `for` loop, sum each shape's `area()`, and print `Total Area: <sum>` to 2 decimals.",
     "sampleInput": "5 4 6",
     "sampleOutput": "Total Area: 102.54",
     "starterCode": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n    }\n}",
@@ -1810,7 +1810,7 @@ export const JAVA_PRACTICE_QUESTIONS = [
       "final",
       "Immutability"
     ],
-    "description": "Demonstrate declaring a critical method `final` in a parent class so derived classes cannot alter its core security algorithm.",
+    "description": "Create a `SecurityCheck` class with a `final void verify()` method printing `Security verification completed`.\nCreate a subclass `CustomCheck extends SecurityCheck` (noting that `final` methods cannot be overridden in subclasses).\nIn `main`, instantiate `CustomCheck` and call `verify()`.",
     "sampleInput": "None",
     "sampleOutput": "Security verification completed",
     "starterCode": "public class Main {\n    public static void main(String[] args) {\n    }\n}",
@@ -1831,7 +1831,7 @@ export const JAVA_PRACTICE_QUESTIONS = [
       "Overriding",
       "Calculations"
     ],
-    "description": "Create base `Employee` method `getBonus()`. Override in `Manager` (20% of salary) and `SalesExec` (10% + incentive). Print computed bonuses.",
+    "description": "Create an `Employee` base class with `double salary` and `double getBonus()`.\nOverride `getBonus()` in `Manager` (20% of salary) and `SalesExec` (10% of salary + `incentive`).\nRead manager salary, sales salary, and incentive from input, then print both computed bonuses.",
     "sampleInput": "50000 40000 5000",
     "sampleOutput": "Manager Bonus: 10000.0\nSalesExec Bonus: 9000.0",
     "starterCode": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n    }\n}",
@@ -1852,7 +1852,7 @@ export const JAVA_PRACTICE_QUESTIONS = [
       "static",
       "Hiding"
     ],
-    "description": "Demonstrate that static methods with identical signatures in parent and child classes undergo method hiding, not overriding.",
+    "description": "Create a `Parent` class with `static void show()` printing `Parent Static Method`, and `Child extends Parent` hiding it with its own `static void show()` printing `Child Static Method`.\nIn `main`, invoke `Parent.show()` and `Child.show()`.\nObserve that static methods undergo compile-time method hiding rather than runtime overriding.",
     "sampleInput": "None",
     "sampleOutput": "Parent Static Method\nChild Static Method",
     "starterCode": "public class Main {\n    public static void main(String[] args) {\n    }\n}",
@@ -1873,16 +1873,16 @@ export const JAVA_PRACTICE_QUESTIONS = [
       "Interface",
       "AbstractClass"
     ],
-    "description": "Implement problem #1 for Level 9 demonstrating Abstraction and Interfaces in Java 17.",
-    "sampleInput": "SampleInput",
-    "sampleOutput": "Output #1 completed successfully",
-    "starterCode": "public class Main { public static void main(String[] args) { System.out.println(\"Output #1 completed successfully\"); } }",
-    "solutionCode": "public class Main { public static void main(String[] args) { System.out.println(\"Output #1 completed successfully\"); } }",
+    "description": "Create an `abstract class Shape` with an `abstract double area()` method, and two concrete subclasses `Circle(double r)` and `Rectangle(double w, double h)`.\nRead radius, width, and height from standard input and compute both areas.\nPrint `Circle Area: <val>` and `Rectangle Area: <val>` formatted to 2 decimal places.",
+    "sampleInput": "5 4 6",
+    "sampleOutput": "Circle Area: 78.54\nRectangle Area: 24.00",
+    "starterCode": "import java.util.Scanner;\n\nabstract class Shape {\n    abstract double area();\n}\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        \n    }\n}",
+    "solutionCode": "import java.util.Scanner;\n\nabstract class Shape {\n    abstract double area();\n}\nclass Circle extends Shape {\n    double r;\n    Circle(double r) { this.r = r; }\n    @Override double area() { return Math.PI * r * r; }\n}\nclass Rectangle extends Shape {\n    double w, h;\n    Rectangle(double w, double h) { this.w = w; this.h = h; }\n    @Override double area() { return w * h; }\n}\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        Shape s1 = new Circle(sc.nextDouble());\n        Shape s2 = new Rectangle(sc.nextDouble(), sc.nextDouble());\n        System.out.printf(\"Circle Area: %.2f\\n\", s1.area());\n        System.out.printf(\"Rectangle Area: %.2f\\n\", s2.area());\n        sc.close();\n    }\n}",
     "hints": [
-      "Abstract classes cannot be instantiated with new.",
-      "Interfaces define pure functional contracts."
+      "Abstract classes declare abstract methods without a body using the `abstract` keyword.",
+      "Concrete subclasses must override every inherited abstract method."
     ],
-    "concepts": "Abstraction separates contract from implementation, shielding clients from internal complexity."
+    "concepts": "Abstract classes define common templates with partial or zero implementation."
   },
   {
     "id": "l9_q2",
@@ -1895,16 +1895,15 @@ export const JAVA_PRACTICE_QUESTIONS = [
       "Interface",
       "AbstractClass"
     ],
-    "description": "Implement problem #2 for Level 9 demonstrating Abstraction and Interfaces in Java 17.",
-    "sampleInput": "SampleInput",
-    "sampleOutput": "Output #2 completed successfully",
-    "starterCode": "public class Main { public static void main(String[] args) { System.out.println(\"Output #2 completed successfully\"); } }",
-    "solutionCode": "public class Main { public static void main(String[] args) { System.out.println(\"Output #2 completed successfully\"); } }",
+    "description": "Create an `abstract class Appliance` with a `String brand` field, a constructor `Appliance(String brand)`, and an `abstract void turnOn()` method.\nExtend it with `WashingMachine extends Appliance` that invokes `super(brand)` and implements `turnOn()`.\nRead the brand name from input and print `<brand> Washing Machine is ON`.",
+    "sampleInput": "LG",
+    "sampleOutput": "LG Washing Machine is ON",
+    "starterCode": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        \n    }\n}",
+    "solutionCode": "import java.util.Scanner;\n\nabstract class Appliance {\n    String brand;\n    Appliance(String brand) { this.brand = brand; }\n    abstract void turnOn();\n}\nclass WashingMachine extends Appliance {\n    WashingMachine(String brand) { super(brand); }\n    @Override void turnOn() {\n        System.out.println(brand + \" Washing Machine is ON\");\n    }\n}\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        Appliance wm = new WashingMachine(sc.next());\n        wm.turnOn();\n        sc.close();\n    }\n}",
     "hints": [
-      "Abstract classes cannot be instantiated with new.",
-      "Interfaces define pure functional contracts."
+      "Abstract classes can have constructors to initialize shared state when subclasses call `super(...)`."
     ],
-    "concepts": "Abstraction separates contract from implementation, shielding clients from internal complexity."
+    "concepts": "Abstract classes hold shared state and constructors even though they cannot be instantiated directly."
   },
   {
     "id": "l9_q3",
@@ -1917,16 +1916,15 @@ export const JAVA_PRACTICE_QUESTIONS = [
       "Interface",
       "AbstractClass"
     ],
-    "description": "Implement problem #3 for Level 9 demonstrating Abstraction and Interfaces in Java 17.",
-    "sampleInput": "SampleInput",
-    "sampleOutput": "Output #3 completed successfully",
-    "starterCode": "public class Main { public static void main(String[] args) { System.out.println(\"Output #3 completed successfully\"); } }",
-    "solutionCode": "public class Main { public static void main(String[] args) { System.out.println(\"Output #3 completed successfully\"); } }",
+    "description": "Define an interface `Playable` with a single method `void play()`.\nImplement `Playable` in a `Guitar` class so `play()` prints `Playing Guitar: <song>`.\nRead a song name from standard input, assign `new Guitar()` to a `Playable` reference, and call `play()`.",
+    "sampleInput": "AcousticBlues",
+    "sampleOutput": "Playing Guitar: AcousticBlues",
+    "starterCode": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        \n    }\n}",
+    "solutionCode": "import java.util.Scanner;\n\ninterface Playable {\n    void play();\n}\nclass Guitar implements Playable {\n    String song;\n    Guitar(String song) { this.song = song; }\n    public void play() {\n        System.out.println(\"Playing Guitar: \" + song);\n    }\n}\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        Playable p = new Guitar(sc.next());\n        p.play();\n        sc.close();\n    }\n}",
     "hints": [
-      "Abstract classes cannot be instantiated with new.",
-      "Interfaces define pure functional contracts."
+      "Use `interface Playable` and `class Guitar implements Playable`."
     ],
-    "concepts": "Abstraction separates contract from implementation, shielding clients from internal complexity."
+    "concepts": "Interfaces define pure behavioral contracts decoupled from class inheritance."
   },
   {
     "id": "l9_q4",
@@ -1939,16 +1937,15 @@ export const JAVA_PRACTICE_QUESTIONS = [
       "Interface",
       "AbstractClass"
     ],
-    "description": "Implement problem #4 for Level 9 demonstrating Abstraction and Interfaces in Java 17.",
-    "sampleInput": "SampleInput",
-    "sampleOutput": "Output #4 completed successfully",
-    "starterCode": "public class Main { public static void main(String[] args) { System.out.println(\"Output #4 completed successfully\"); } }",
-    "solutionCode": "public class Main { public static void main(String[] args) { System.out.println(\"Output #4 completed successfully\"); } }",
+    "description": "Demonstrate multiple inheritance in Java by defining two interfaces `Flyable` (`fly()`) and `Swimmable` (`swim()`).\nCreate a `Duck` class implementing both interfaces (`implements Flyable, Swimmable`).\nInstantiate `Duck` in `main` and call both `fly()` and `swim()`.",
+    "sampleInput": "None",
+    "sampleOutput": "Duck is flying\nDuck is swimming",
+    "starterCode": "public class Main {\n    public static void main(String[] args) {\n        \n    }\n}",
+    "solutionCode": "interface Flyable {\n    void fly();\n}\ninterface Swimmable {\n    void swim();\n}\nclass Duck implements Flyable, Swimmable {\n    public void fly() { System.out.println(\"Duck is flying\"); }\n    public void swim() { System.out.println(\"Duck is swimming\"); }\n}\n\npublic class Main {\n    public static void main(String[] args) {\n        Duck d = new Duck();\n        d.fly();\n        d.swim();\n    }\n}",
     "hints": [
-      "Abstract classes cannot be instantiated with new.",
-      "Interfaces define pure functional contracts."
+      "Separate multiple interfaces with a comma after `implements`."
     ],
-    "concepts": "Abstraction separates contract from implementation, shielding clients from internal complexity."
+    "concepts": "Java achieves multiple inheritance of capabilities safely through multiple interfaces."
   },
   {
     "id": "l9_q5",
@@ -1961,16 +1958,15 @@ export const JAVA_PRACTICE_QUESTIONS = [
       "Interface",
       "AbstractClass"
     ],
-    "description": "Implement problem #5 for Level 9 demonstrating Abstraction and Interfaces in Java 17.",
-    "sampleInput": "SampleInput",
-    "sampleOutput": "Output #5 completed successfully",
-    "starterCode": "public class Main { public static void main(String[] args) { System.out.println(\"Output #5 completed successfully\"); } }",
-    "solutionCode": "public class Main { public static void main(String[] args) { System.out.println(\"Output #5 completed successfully\"); } }",
+    "description": "Create an interface `Logger` with an abstract `log(String msg)` method and a `default void info()` method that prints `[INFO] Logger ready`.\nImplement `Logger` in `ConsoleLogger` (overriding only `log(String msg)`).\nRead a message from input, call both `info()` and `log(msg)` on `ConsoleLogger`.",
+    "sampleInput": "ServerStarted",
+    "sampleOutput": "[INFO] Logger ready\nLOG: ServerStarted",
+    "starterCode": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        \n    }\n}",
+    "solutionCode": "import java.util.Scanner;\n\ninterface Logger {\n    void log(String msg);\n    default void info() {\n        System.out.println(\"[INFO] Logger ready\");\n    }\n}\nclass ConsoleLogger implements Logger {\n    public void log(String msg) {\n        System.out.println(\"LOG: \" + msg);\n    }\n}\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        Logger logger = new ConsoleLogger();\n        logger.info();\n        logger.log(sc.next());\n        sc.close();\n    }\n}",
     "hints": [
-      "Abstract classes cannot be instantiated with new.",
-      "Interfaces define pure functional contracts."
+      "Prefix the interface method with `default` to provide a fallback body."
     ],
-    "concepts": "Abstraction separates contract from implementation, shielding clients from internal complexity."
+    "concepts": "Default methods allow adding new capabilities to interfaces without breaking existing implementations."
   },
   {
     "id": "l9_q6",
@@ -1983,16 +1979,15 @@ export const JAVA_PRACTICE_QUESTIONS = [
       "Interface",
       "AbstractClass"
     ],
-    "description": "Implement problem #6 for Level 9 demonstrating Abstraction and Interfaces in Java 17.",
-    "sampleInput": "SampleInput",
-    "sampleOutput": "Output #6 completed successfully",
-    "starterCode": "public class Main { public static void main(String[] args) { System.out.println(\"Output #6 completed successfully\"); } }",
-    "solutionCode": "public class Main { public static void main(String[] args) { System.out.println(\"Output #6 completed successfully\"); } }",
+    "description": "Create an interface `Converter` containing a static utility method `static double toFahrenheit(double c)` returning `(c * 9.0 / 5.0) + 32`.\nRead a Celsius value from input and invoke `Converter.toFahrenheit(c)` directly on the interface without creating any class instance.\nPrint `Fahrenheit: <value>`.",
+    "sampleInput": "25",
+    "sampleOutput": "Fahrenheit: 77",
+    "starterCode": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        \n    }\n}",
+    "solutionCode": "import java.util.Scanner;\n\ninterface Converter {\n    static double toFahrenheit(double c) {\n        return (c * 9.0 / 5.0) + 32;\n    }\n}\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        double c = sc.nextDouble();\n        System.out.println(\"Fahrenheit: \" + Converter.toFahrenheit(c));\n        sc.close();\n    }\n}",
     "hints": [
-      "Abstract classes cannot be instantiated with new.",
-      "Interfaces define pure functional contracts."
+      "Call static interface methods directly via `InterfaceName.methodName(...)`."
     ],
-    "concepts": "Abstraction separates contract from implementation, shielding clients from internal complexity."
+    "concepts": "Static interface methods group helper utilities right beside the contract they belong to."
   },
   {
     "id": "l9_q7",
@@ -2005,16 +2000,15 @@ export const JAVA_PRACTICE_QUESTIONS = [
       "Interface",
       "AbstractClass"
     ],
-    "description": "Implement problem #7 for Level 9 demonstrating Abstraction and Interfaces in Java 17.",
-    "sampleInput": "SampleInput",
-    "sampleOutput": "Output #7 completed successfully",
-    "starterCode": "public class Main { public static void main(String[] args) { System.out.println(\"Output #7 completed successfully\"); } }",
-    "solutionCode": "public class Main { public static void main(String[] args) { System.out.println(\"Output #7 completed successfully\"); } }",
+    "description": "Create a base interface `Vehicle` with `start()` and a sub-interface `ElectricVehicle extends Vehicle` adding `charge()`.\nImplement `ElectricVehicle` in a `Tesla` class so it provides bodies for both `start()` and `charge()`.\nIn `main`, create a `Tesla` object and call both methods.",
+    "sampleInput": "None",
+    "sampleOutput": "Vehicle started\nBattery charging",
+    "starterCode": "public class Main {\n    public static void main(String[] args) {\n        \n    }\n}",
+    "solutionCode": "interface Vehicle {\n    void start();\n}\ninterface ElectricVehicle extends Vehicle {\n    void charge();\n}\nclass Tesla implements ElectricVehicle {\n    public void start() { System.out.println(\"Vehicle started\"); }\n    public void charge() { System.out.println(\"Battery charging\"); }\n}\n\npublic class Main {\n    public static void main(String[] args) {\n        Tesla t = new Tesla();\n        t.start();\n        t.charge();\n    }\n}",
     "hints": [
-      "Abstract classes cannot be instantiated with new.",
-      "Interfaces define pure functional contracts."
+      "One interface inherits from another using the `extends` keyword."
     ],
-    "concepts": "Abstraction separates contract from implementation, shielding clients from internal complexity."
+    "concepts": "Interface hierarchies allow composing specialized contracts from general ones."
   },
   {
     "id": "l9_q8",
@@ -2027,16 +2021,15 @@ export const JAVA_PRACTICE_QUESTIONS = [
       "Interface",
       "AbstractClass"
     ],
-    "description": "Implement problem #8 for Level 9 demonstrating Abstraction and Interfaces in Java 17.",
-    "sampleInput": "SampleInput",
-    "sampleOutput": "Output #8 completed successfully",
-    "starterCode": "public class Main { public static void main(String[] args) { System.out.println(\"Output #8 completed successfully\"); } }",
-    "solutionCode": "public class Main { public static void main(String[] args) { System.out.println(\"Output #8 completed successfully\"); } }",
+    "description": "Design a `PaymentGateway` interface with `void pay(double amount)` and implement it in `UpiPayment` and `CardPayment`.\nRead a payment method (`upi` or `card`) and an `amount` from input, then dynamically assign the matching implementation to a `PaymentGateway` reference.\nCall `pay(amount)` to print `Paid <amount> via UPI` or `Paid <amount> via Card`.",
+    "sampleInput": "upi 500",
+    "sampleOutput": "Paid 500 via UPI",
+    "starterCode": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        \n    }\n}",
+    "solutionCode": "import java.util.Scanner;\n\ninterface PaymentGateway {\n    void pay(double amount);\n}\nclass UpiPayment implements PaymentGateway {\n    public void pay(double amount) { System.out.println(\"Paid \" + amount + \" via UPI\"); }\n}\nclass CardPayment implements PaymentGateway {\n    public void pay(double amount) { System.out.println(\"Paid \" + amount + \" via Card\"); }\n}\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        String mode = sc.next();\n        double amt = sc.nextDouble();\n        PaymentGateway pg = mode.equalsIgnoreCase(\"upi\") ? new UpiPayment() : new CardPayment();\n        pg.pay(amt);\n        sc.close();\n    }\n}",
     "hints": [
-      "Abstract classes cannot be instantiated with new.",
-      "Interfaces define pure functional contracts."
+      "Program to the `PaymentGateway` interface type so the concrete gateway can be swapped at runtime."
     ],
-    "concepts": "Abstraction separates contract from implementation, shielding clients from internal complexity."
+    "concepts": "Interface-based polymorphism powers clean plugin and strategy architectures."
   },
   {
     "id": "l9_q9",
@@ -2049,16 +2042,15 @@ export const JAVA_PRACTICE_QUESTIONS = [
       "Interface",
       "AbstractClass"
     ],
-    "description": "Implement problem #9 for Level 9 demonstrating Abstraction and Interfaces in Java 17.",
-    "sampleInput": "SampleInput",
-    "sampleOutput": "Output #9 completed successfully",
-    "starterCode": "public class Main { public static void main(String[] args) { System.out.println(\"Output #9 completed successfully\"); } }",
-    "solutionCode": "public class Main { public static void main(String[] args) { System.out.println(\"Output #9 completed successfully\"); } }",
+    "description": "Simulate a Marker Interface by creating an empty `interface Exportable {}` and a `Report` class that implements `Exportable`.\nIn `main`, test `if (r instanceof Exportable)` before printing `Report exported successfully` (or `Export not allowed`).\nMarker interfaces tag classes with metadata checked at runtime via `instanceof`.",
+    "sampleInput": "None",
+    "sampleOutput": "Report exported successfully",
+    "starterCode": "public class Main {\n    public static void main(String[] args) {\n        \n    }\n}",
+    "solutionCode": "interface Exportable {}\nclass Report implements Exportable {\n    String name = \"AnnualReport\";\n}\n\npublic class Main {\n    public static void main(String[] args) {\n        Report r = new Report();\n        if (r instanceof Exportable) {\n            System.out.println(\"Report exported successfully\");\n        } else {\n            System.out.println(\"Export not allowed\");\n        }\n    }\n}",
     "hints": [
-      "Abstract classes cannot be instantiated with new.",
-      "Interfaces define pure functional contracts."
+      "A marker interface has zero methods; check membership using `obj instanceof MarkerInterface`."
     ],
-    "concepts": "Abstraction separates contract from implementation, shielding clients from internal complexity."
+    "concepts": "Marker interfaces (like `Serializable` and `Cloneable`) attach runtime capability tags to classes."
   },
   {
     "id": "l9_q10",
@@ -2071,16 +2063,15 @@ export const JAVA_PRACTICE_QUESTIONS = [
       "Interface",
       "AbstractClass"
     ],
-    "description": "Implement problem #10 for Level 9 demonstrating Abstraction and Interfaces in Java 17.",
-    "sampleInput": "SampleInput",
-    "sampleOutput": "Output #10 completed successfully",
-    "starterCode": "public class Main { public static void main(String[] args) { System.out.println(\"Output #10 completed successfully\"); } }",
-    "solutionCode": "public class Main { public static void main(String[] args) { System.out.println(\"Output #10 completed successfully\"); } }",
+    "description": "Demonstrate a notification callback pattern where a `Notifier` class works with an `OnAlert` interface (`void notifyUser(String msg)`).\nCreate an `EmailAlert` class implementing `OnAlert` and pass it into `Notifier`.\nRead an alert message from input and trigger the alert to print `ALERT: <msg>`.",
+    "sampleInput": "DiskFull",
+    "sampleOutput": "ALERT: DiskFull",
+    "starterCode": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        \n    }\n}",
+    "solutionCode": "import java.util.Scanner;\n\ninterface OnAlert {\n    void notifyUser(String msg);\n}\nclass EmailAlert implements OnAlert {\n    public void notifyUser(String msg) {\n        System.out.println(\"ALERT: \" + msg);\n    }\n}\nclass Notifier {\n    OnAlert listener;\n    Notifier(OnAlert listener) { this.listener = listener; }\n    void trigger(String msg) { listener.notifyUser(msg); }\n}\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        Notifier n = new Notifier(new EmailAlert());\n        n.trigger(sc.next());\n        sc.close();\n    }\n}",
     "hints": [
-      "Abstract classes cannot be instantiated with new.",
-      "Interfaces define pure functional contracts."
+      "Pass an implementation of `OnAlert` into `Notifier` to decouple event triggering from handling."
     ],
-    "concepts": "Abstraction separates contract from implementation, shielding clients from internal complexity."
+    "concepts": "Scoped callback interfaces cleanly encapsulate event listener contracts."
   },
   {
     "id": "l10_q1",
@@ -2093,16 +2084,15 @@ export const JAVA_PRACTICE_QUESTIONS = [
       "Encapsulation",
       "Strings"
     ],
-    "description": "Implement problem #1 for Level 10 demonstrating Encapsulation and String operations in Java 17.",
-    "sampleInput": "SampleInput",
-    "sampleOutput": "Output #1 completed successfully",
-    "starterCode": "public class Main { public static void main(String[] args) { System.out.println(\"Output #1 completed successfully\"); } }",
-    "solutionCode": "public class Main { public static void main(String[] args) { System.out.println(\"Output #1 completed successfully\"); } }",
+    "description": "Create a `UserProfile` class with `private int age` and `private String username`, plus public getters and setters.\nIn `setAge(int age)`, validate that `age >= 0 && age <= 120`; otherwise print `Invalid Age` and leave age unchanged.\nRead `username` and two ages from input, apply the setters, and print the final valid profile.",
+    "sampleInput": "Asha 25 -5",
+    "sampleOutput": "Invalid Age\nUser: Asha, Age: 25",
+    "starterCode": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        \n    }\n}",
+    "solutionCode": "import java.util.Scanner;\n\nclass UserProfile {\n    private String username;\n    private int age;\n    public void setUsername(String u) { this.username = u; }\n    public void setAge(int age) {\n        if (age >= 0 && age <= 120) this.age = age;\n        else System.out.println(\"Invalid Age\");\n    }\n    public String getUsername() { return username; }\n    public int getAge() { return age; }\n}\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        UserProfile up = new UserProfile();\n        up.setUsername(sc.next());\n        up.setAge(sc.nextInt());\n        up.setAge(sc.nextInt());\n        System.out.println(\"User: \" + up.getUsername() + \", Age: \" + up.getAge());\n        sc.close();\n    }\n}",
     "hints": [
-      "Make fields private and provide public getters and setters.",
-      "Strings are immutable in Java; use StringBuilder for mutations."
+      "Mark fields `private` and enforce validation inside `setAge()`."
     ],
-    "concepts": "Encapsulation bundles data with accessor methods and validates input at boundaries."
+    "concepts": "Encapsulation guards internal invariants by funneling mutations through validated setters."
   },
   {
     "id": "l10_q2",
@@ -2115,16 +2105,15 @@ export const JAVA_PRACTICE_QUESTIONS = [
       "Encapsulation",
       "Strings"
     ],
-    "description": "Implement problem #2 for Level 10 demonstrating Encapsulation and String operations in Java 17.",
-    "sampleInput": "SampleInput",
-    "sampleOutput": "Output #2 completed successfully",
-    "starterCode": "public class Main { public static void main(String[] args) { System.out.println(\"Output #2 completed successfully\"); } }",
-    "solutionCode": "public class Main { public static void main(String[] args) { System.out.println(\"Output #2 completed successfully\"); } }",
+    "description": "Design a read-only JavaBean class `Config` with `private` fields `appName` and `version`, initialized only via its constructor.\nProvide public `getAppName()` and `getVersion()` getters with NO setter methods.\nRead `appName` and `version` from input, construct `Config`, and print `App: <appName> v<version>`.",
+    "sampleInput": "StudyTracker 2.0",
+    "sampleOutput": "App: StudyTracker v2.0",
+    "starterCode": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        \n    }\n}",
+    "solutionCode": "import java.util.Scanner;\n\nclass Config {\n    private String appName;\n    private String version;\n    Config(String appName, String version) {\n        this.appName = appName;\n        this.version = version;\n    }\n    public String getAppName() { return appName; }\n    public String getVersion() { return version; }\n}\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        Config cfg = new Config(sc.next(), sc.next());\n        System.out.println(\"App: \" + cfg.getAppName() + \" v\" + cfg.getVersion());\n        sc.close();\n    }\n}",
     "hints": [
-      "Make fields private and provide public getters and setters.",
-      "Strings are immutable in Java; use StringBuilder for mutations."
+      "Omit setter methods so fields can only be read after construction."
     ],
-    "concepts": "Encapsulation bundles data with accessor methods and validates input at boundaries."
+    "concepts": "Read-only classes expose getters without setters to prevent post-creation state mutation."
   },
   {
     "id": "l10_q3",
@@ -2137,16 +2126,15 @@ export const JAVA_PRACTICE_QUESTIONS = [
       "Encapsulation",
       "Strings"
     ],
-    "description": "Implement problem #3 for Level 10 demonstrating Encapsulation and String operations in Java 17.",
-    "sampleInput": "SampleInput",
-    "sampleOutput": "Output #3 completed successfully",
-    "starterCode": "public class Main { public static void main(String[] args) { System.out.println(\"Output #3 completed successfully\"); } }",
-    "solutionCode": "public class Main { public static void main(String[] args) { System.out.println(\"Output #3 completed successfully\"); } }",
+    "description": "Create an immutable `final class Currency` with `private final String code` and `private final double rate`.\nInitialize both fields once in the constructor and expose only getter methods.\nRead `code` and `rate` from input and print `<code >: <rate>`.",
+    "sampleInput": "USD 83.5",
+    "sampleOutput": "USD: 83.5",
+    "starterCode": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        \n    }\n}",
+    "solutionCode": "import java.util.Scanner;\n\nfinal class Currency {\n    private final String code;\n    private final double rate;\n    public Currency(String code, double rate) {\n        this.code = code;\n        this.rate = rate;\n    }\n    public String getCode() { return code; }\n    public double getRate() { return rate; }\n}\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        Currency cur = new Currency(sc.next(), sc.nextDouble());\n        System.out.println(cur.getCode() + \": \" + cur.getRate());\n        sc.close();\n    }\n}",
     "hints": [
-      "Make fields private and provide public getters and setters.",
-      "Strings are immutable in Java; use StringBuilder for mutations."
+      "Mark the class `final` and all fields `private final` without setters."
     ],
-    "concepts": "Encapsulation bundles data with accessor methods and validates input at boundaries."
+    "concepts": "Immutable objects are inherently thread-safe and predictable across shared code."
   },
   {
     "id": "l10_q4",
@@ -2159,16 +2147,15 @@ export const JAVA_PRACTICE_QUESTIONS = [
       "Encapsulation",
       "Strings"
     ],
-    "description": "Implement problem #4 for Level 10 demonstrating Encapsulation and String operations in Java 17.",
-    "sampleInput": "SampleInput",
-    "sampleOutput": "Output #4 completed successfully",
-    "starterCode": "public class Main { public static void main(String[] args) { System.out.println(\"Output #4 completed successfully\"); } }",
-    "solutionCode": "public class Main { public static void main(String[] args) { System.out.println(\"Output #4 completed successfully\"); } }",
+    "description": "Demonstrate comparing two strings by content vs case-insensitive comparison in Java.\nRead two strings `s1` and `s2` from input and test `s1.equals(s2)` and `s1.equalsIgnoreCase(s2)`.\nPrint `Exact Match: <boolean>` and `Ignore Case Match: <boolean>` on separate lines.",
+    "sampleInput": "Java java",
+    "sampleOutput": "Exact Match: false\nIgnore Case Match: true",
+    "starterCode": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        \n    }\n}",
+    "solutionCode": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        String s1 = sc.next();\n        String s2 = sc.next();\n        System.out.println(\"Exact Match: \" + s1.equals(s2));\n        System.out.println(\"Ignore Case Match: \" + s1.equalsIgnoreCase(s2));\n        sc.close();\n    }\n}",
     "hints": [
-      "Make fields private and provide public getters and setters.",
-      "Strings are immutable in Java; use StringBuilder for mutations."
+      "Always use `.equals()` or `.equalsIgnoreCase()` for content equality rather than `==`."
     ],
-    "concepts": "Encapsulation bundles data with accessor methods and validates input at boundaries."
+    "concepts": "In Java, `.equals()` compares character sequences whereas `==` compares object references."
   },
   {
     "id": "l10_q5",
@@ -2181,16 +2168,15 @@ export const JAVA_PRACTICE_QUESTIONS = [
       "Encapsulation",
       "Strings"
     ],
-    "description": "Implement problem #5 for Level 10 demonstrating Encapsulation and String operations in Java 17.",
-    "sampleInput": "SampleInput",
-    "sampleOutput": "Output #5 completed successfully",
-    "starterCode": "public class Main { public static void main(String[] args) { System.out.println(\"Output #5 completed successfully\"); } }",
-    "solutionCode": "public class Main { public static void main(String[] args) { System.out.println(\"Output #5 completed successfully\"); } }",
+    "description": "Read a word from standard input and reverse it without modifying the original `String`.\nBuild the reversed string using character iteration (or `StringBuilder`) and print `Reversed: <reversed>`.\nExample: input `StudyTracker` outputs `Reversed: rekcarTydutS`.",
+    "sampleInput": "StudyTracker",
+    "sampleOutput": "Reversed: rekcarTydutS",
+    "starterCode": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        \n    }\n}",
+    "solutionCode": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        String s = sc.next();\n        String rev = \"\";\n        for (int i = s.length() - 1; i >= 0; i--) {\n            rev += s.charAt(i);\n        }\n        System.out.println(\"Reversed: \" + rev);\n        sc.close();\n    }\n}",
     "hints": [
-      "Make fields private and provide public getters and setters.",
-      "Strings are immutable in Java; use StringBuilder for mutations."
+      "Iterate backwards from `s.length() - 1` down to `0`, appending `s.charAt(i)`."
     ],
-    "concepts": "Encapsulation bundles data with accessor methods and validates input at boundaries."
+    "concepts": "Strings in Java are immutable; `StringBuilder` or backward traversal constructs new character sequences."
   },
   {
     "id": "l10_q6",
@@ -2203,16 +2189,15 @@ export const JAVA_PRACTICE_QUESTIONS = [
       "Encapsulation",
       "Strings"
     ],
-    "description": "Implement problem #6 for Level 10 demonstrating Encapsulation and String operations in Java 17.",
-    "sampleInput": "SampleInput",
-    "sampleOutput": "Output #6 completed successfully",
-    "starterCode": "public class Main { public static void main(String[] args) { System.out.println(\"Output #6 completed successfully\"); } }",
-    "solutionCode": "public class Main { public static void main(String[] args) { System.out.println(\"Output #6 completed successfully\"); } }",
+    "description": "Read a word from standard input and check if it is a case-insensitive palindrome (reads the same forward and backward).\nConvert the string to lowercase (`toLowerCase()`) and compare characters from both ends using two pointers.\nPrint `<word> is a Palindrome` or `<word> is not a Palindrome`.",
+    "sampleInput": "Madam",
+    "sampleOutput": "Madam is a Palindrome",
+    "starterCode": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        \n    }\n}",
+    "solutionCode": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        String orig = sc.next();\n        String s = orig.toLowerCase();\n        int l = 0, r = s.length() - 1;\n        boolean ok = true;\n        while (l < r) {\n            if (s.charAt(l) != s.charAt(r)) { ok = false; break; }\n            l++; r--;\n        }\n        System.out.println(orig + (ok ? \" is a Palindrome\" : \" is not a Palindrome\"));\n        sc.close();\n    }\n}",
     "hints": [
-      "Make fields private and provide public getters and setters.",
-      "Strings are immutable in Java; use StringBuilder for mutations."
+      "Normalize casing with `.toLowerCase()` before comparing `charAt(left)` and `charAt(right)`."
     ],
-    "concepts": "Encapsulation bundles data with accessor methods and validates input at boundaries."
+    "concepts": "Two-pointer traversal checks string symmetry in O(N) time and O(1) extra space."
   },
   {
     "id": "l10_q7",
@@ -2225,16 +2210,15 @@ export const JAVA_PRACTICE_QUESTIONS = [
       "Encapsulation",
       "Strings"
     ],
-    "description": "Implement problem #7 for Level 10 demonstrating Encapsulation and String operations in Java 17.",
-    "sampleInput": "SampleInput",
-    "sampleOutput": "Output #7 completed successfully",
-    "starterCode": "public class Main { public static void main(String[] args) { System.out.println(\"Output #7 completed successfully\"); } }",
-    "solutionCode": "public class Main { public static void main(String[] args) { System.out.println(\"Output #7 completed successfully\"); } }",
+    "description": "Read a single string (may include digits and letters) from standard input.\nCount the total number of Vowels (`a, e, i, o, u`), Consonants, and Digits (`0-9`) in the string.\nPrint `Vowels: <v>, Consonants: <c>, Digits: <d>`.",
+    "sampleInput": "Java17Code",
+    "sampleOutput": "Vowels: 4, Consonants: 4, Digits: 2",
+    "starterCode": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        \n    }\n}",
+    "solutionCode": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        String s = sc.next();\n        int v = 0, c = 0, d = 0;\n        for (int i = 0; i < s.length(); i++) {\n            char ch = Character.toLowerCase(s.charAt(i));\n            if (Character.isDigit(ch)) d++;\n            else if (Character.isLetter(ch)) {\n                if (ch == 'a' || ch == 'e' || ch == 'i' || ch == 'o' || ch == 'u') v++;\n                else c++;\n            }\n        }\n        System.out.println(\"Vowels: \" + v + \", Consonants: \" + c + \", Digits: \" + d);\n        sc.close();\n    }\n}",
     "hints": [
-      "Make fields private and provide public getters and setters.",
-      "Strings are immutable in Java; use StringBuilder for mutations."
+      "Use `Character.isDigit(ch)` and `Character.isLetter(ch)` to classify each character."
     ],
-    "concepts": "Encapsulation bundles data with accessor methods and validates input at boundaries."
+    "concepts": "Character classification methods simplify string parsing and token analysis."
   },
   {
     "id": "l10_q8",
@@ -2247,16 +2231,15 @@ export const JAVA_PRACTICE_QUESTIONS = [
       "Encapsulation",
       "Strings"
     ],
-    "description": "Implement problem #8 for Level 10 demonstrating Encapsulation and String operations in Java 17.",
-    "sampleInput": "SampleInput",
-    "sampleOutput": "Output #8 completed successfully",
-    "starterCode": "public class Main { public static void main(String[] args) { System.out.println(\"Output #8 completed successfully\"); } }",
-    "solutionCode": "public class Main { public static void main(String[] args) { System.out.println(\"Output #8 completed successfully\"); } }",
+    "description": "Read two lowercase words `s1` and `s2` from standard input and determine whether they are valid anagrams (contain the exact same character frequencies).\nUse an integer frequency array of size `26` (`int[] freq = new int[26]`) to increment counts for `s1` and decrement for `s2`.\nPrint `Anagram: true` if all counts are zero, otherwise `Anagram: false`.",
+    "sampleInput": "listen silent",
+    "sampleOutput": "Anagram: true",
+    "starterCode": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        \n    }\n}",
+    "solutionCode": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        String s1 = sc.next().toLowerCase();\n        String s2 = sc.next().toLowerCase();\n        boolean isAna = s1.length() == s2.length();\n        if (isAna) {\n            int[] freq = new int[26];\n            for (int i = 0; i < s1.length(); i++) {\n                freq[s1.charAt(i) - 'a']++;\n                freq[s2.charAt(i) - 'a']--;\n            }\n            for (int x : freq) if (x != 0) { isAna = false; break; }\n        }\n        System.out.println(\"Anagram: \" + isAna);\n        sc.close();\n    }\n}",
     "hints": [
-      "Make fields private and provide public getters and setters.",
-      "Strings are immutable in Java; use StringBuilder for mutations."
+      "First check if `s1.length() == s2.length()`. Track letter counts across a 26-slot array."
     ],
-    "concepts": "Encapsulation bundles data with accessor methods and validates input at boundaries."
+    "concepts": "Frequency-counting arrays check permutations in O(N) time without sorting."
   },
   {
     "id": "l10_q9",
@@ -2269,16 +2252,15 @@ export const JAVA_PRACTICE_QUESTIONS = [
       "Encapsulation",
       "Strings"
     ],
-    "description": "Implement problem #9 for Level 10 demonstrating Encapsulation and String operations in Java 17.",
-    "sampleInput": "SampleInput",
-    "sampleOutput": "Output #9 completed successfully",
-    "starterCode": "public class Main { public static void main(String[] args) { System.out.println(\"Output #9 completed successfully\"); } }",
-    "solutionCode": "public class Main { public static void main(String[] args) { System.out.println(\"Output #9 completed successfully\"); } }",
+    "description": "Implement basic Run-Length Encoding (RLE) string compression by grouping consecutive identical characters.\nRead a string from input and replace each consecutive run with the character followed by its count (e.g., `aaabbc` -> `a3b2c1`).\nPrint `Compressed: <result>`.",
+    "sampleInput": "aaabbbcc",
+    "sampleOutput": "Compressed: a3b3c2",
+    "starterCode": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        \n    }\n}",
+    "solutionCode": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        String s = sc.next();\n        String out = \"\";\n        int i = 0;\n        while (i < s.length()) {\n            char ch = s.charAt(i);\n            int count = 0;\n            while (i < s.length() && s.charAt(i) == ch) { count++; i++; }\n            out += ch + \"\" + count;\n        }\n        System.out.println(\"Compressed: \" + out);\n        sc.close();\n    }\n}",
     "hints": [
-      "Make fields private and provide public getters and setters.",
-      "Strings are immutable in Java; use StringBuilder for mutations."
+      "Use an outer loop over the string and an inner `while` loop counting matching adjacent characters."
     ],
-    "concepts": "Encapsulation bundles data with accessor methods and validates input at boundaries."
+    "concepts": "Run-length encoding compresses repeated sequences in a single linear pass."
   },
   {
     "id": "l10_q10",
@@ -2291,16 +2273,15 @@ export const JAVA_PRACTICE_QUESTIONS = [
       "Encapsulation",
       "Strings"
     ],
-    "description": "Implement problem #10 for Level 10 demonstrating Encapsulation and String operations in Java 17.",
-    "sampleInput": "SampleInput",
-    "sampleOutput": "Output #10 completed successfully",
-    "starterCode": "public class Main { public static void main(String[] args) { System.out.println(\"Output #10 completed successfully\"); } }",
-    "solutionCode": "public class Main { public static void main(String[] args) { System.out.println(\"Output #10 completed successfully\"); } }",
+    "description": "Demonstrate Java Wrapper classes (`Integer`, `Double`) by parsing numeric strings and converting values between primitives and objects.\nRead an integer string and a decimal string from input, parse them via `Integer.parseInt()` and `Double.parseDouble()`, and compute their sum.\nPrint `Parsed Sum: <sum>`.",
+    "sampleInput": "42 8.5",
+    "sampleOutput": "Parsed Sum: 50.5",
+    "starterCode": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        \n    }\n}",
+    "solutionCode": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int n = Integer.parseInt(sc.next());\n        double d = Double.parseDouble(sc.next());\n        System.out.println(\"Parsed Sum: \" + (n + d));\n        sc.close();\n    }\n}",
     "hints": [
-      "Make fields private and provide public getters and setters.",
-      "Strings are immutable in Java; use StringBuilder for mutations."
+      "Use `Integer.parseInt(str)` and `Double.parseDouble(str)` to convert Strings to numbers."
     ],
-    "concepts": "Encapsulation bundles data with accessor methods and validates input at boundaries."
+    "concepts": "Wrapper classes bridge primitive types with object APIs and parsing utilities."
   },
   {
     "id": "l11_q1",
@@ -2313,16 +2294,15 @@ export const JAVA_PRACTICE_QUESTIONS = [
       "Exceptions",
       "try-catch"
     ],
-    "description": "Implement problem #1 for Level 11 demonstrating robust Exception Handling in Java 17.",
-    "sampleInput": "SampleInput",
-    "sampleOutput": "Output #1 completed successfully",
-    "starterCode": "public class Main { public static void main(String[] args) { System.out.println(\"Output #1 completed successfully\"); } }",
-    "solutionCode": "public class Main { public static void main(String[] args) { System.out.println(\"Output #1 completed successfully\"); } }",
+    "description": "Read two integers `a` and `b` from standard input and safely divide `a / b`.\nUse a `try-catch` block (or guard throwing `ArithmeticException` when `b == 0`) so division by zero does not crash the program.\nPrint `Result: <a/b>` on success or `Error: Cannot divide by zero` on failure.",
+    "sampleInput": "20 0",
+    "sampleOutput": "Error: Cannot divide by zero",
+    "starterCode": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        \n    }\n}",
+    "solutionCode": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int a = sc.nextInt();\n        int b = sc.nextInt();\n        try {\n            if (b == 0) throw new ArithmeticException(\"Cannot divide by zero\");\n            System.out.println(\"Result: \" + (a / b));\n        } catch (ArithmeticException e) {\n            System.out.println(\"Error: \" + e.getMessage());\n        }\n        sc.close();\n    }\n}",
     "hints": [
-      "Subclass exceptions must be caught before parent Exception.",
-      "Finally block executes whether exception occurs or not."
+      "Wrap risky division inside `try { ... }` and handle errors in `catch`."
     ],
-    "concepts": "Structured exception handling keeps error recovery distinct from standard control flow."
+    "concepts": "Exception handling separates normal execution flow from runtime error recovery."
   },
   {
     "id": "l11_q2",
@@ -2335,16 +2315,15 @@ export const JAVA_PRACTICE_QUESTIONS = [
       "Exceptions",
       "try-catch"
     ],
-    "description": "Implement problem #2 for Level 11 demonstrating robust Exception Handling in Java 17.",
-    "sampleInput": "SampleInput",
-    "sampleOutput": "Output #2 completed successfully",
-    "starterCode": "public class Main { public static void main(String[] args) { System.out.println(\"Output #2 completed successfully\"); } }",
-    "solutionCode": "public class Main { public static void main(String[] args) { System.out.println(\"Output #2 completed successfully\"); } }",
+    "description": "Create an integer array of size `3` (`{10, 20, 30}`), read an index `idx` from standard input, and attempt to access `arr[idx]`.\nIf `idx < 0 || idx >= arr.length`, throw and catch an `ArrayIndexOutOfBoundsException`.\nPrint `Value: <arr[idx]>` if valid, or `Error: Index out of bounds` if invalid.",
+    "sampleInput": "5",
+    "sampleOutput": "Error: Index out of bounds",
+    "starterCode": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        \n    }\n}",
+    "solutionCode": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int[] arr = {10, 20, 30};\n        int idx = sc.nextInt();\n        try {\n            if (idx < 0 || idx >= arr.length) throw new ArrayIndexOutOfBoundsException(\"Index out of bounds\");\n            System.out.println(\"Value: \" + arr[idx]);\n        } catch (ArrayIndexOutOfBoundsException e) {\n            System.out.println(\"Error: \" + e.getMessage());\n        }\n        sc.close();\n    }\n}",
     "hints": [
-      "Subclass exceptions must be caught before parent Exception.",
-      "Finally block executes whether exception occurs or not."
+      "Always validate `0 <= idx && idx < arr.length` before indexing arrays."
     ],
-    "concepts": "Structured exception handling keeps error recovery distinct from standard control flow."
+    "concepts": "Bounds checking prevents silent memory corruption and catches out-of-range indexing."
   },
   {
     "id": "l11_q3",
@@ -2357,16 +2336,15 @@ export const JAVA_PRACTICE_QUESTIONS = [
       "Exceptions",
       "try-catch"
     ],
-    "description": "Implement problem #3 for Level 11 demonstrating robust Exception Handling in Java 17.",
-    "sampleInput": "SampleInput",
-    "sampleOutput": "Output #3 completed successfully",
-    "starterCode": "public class Main { public static void main(String[] args) { System.out.println(\"Output #3 completed successfully\"); } }",
-    "solutionCode": "public class Main { public static void main(String[] args) { System.out.println(\"Output #3 completed successfully\"); } }",
+    "description": "Demonstrate multiple catch blocks ordered from specific exception subclasses to general `Exception`.\nRead an operation code (`1` for arithmetic error, `2` for null/argument error) and throw the matching exception inside `try`.\nCatch specific exceptions first and print the caught error message.",
+    "sampleInput": "2",
+    "sampleOutput": "Caught Argument Error: Invalid input",
+    "starterCode": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        \n    }\n}",
+    "solutionCode": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int code = sc.nextInt();\n        try {\n            if (code == 1) throw new ArithmeticException(\"Divide by zero\");\n            else throw new IllegalArgumentException(\"Invalid input\");\n        } catch (ArithmeticException e) {\n            System.out.println(\"Caught Arithmetic: \" + e.getMessage());\n        } catch (IllegalArgumentException e) {\n            System.out.println(\"Caught Argument Error: \" + e.getMessage());\n        } catch (Exception e) {\n            System.out.println(\"General Error: \" + e.getMessage());\n        }\n        sc.close();\n    }\n}",
     "hints": [
-      "Subclass exceptions must be caught before parent Exception.",
-      "Finally block executes whether exception occurs or not."
+      "Always place child exception `catch` blocks above parent `Exception`."
     ],
-    "concepts": "Structured exception handling keeps error recovery distinct from standard control flow."
+    "concepts": "Java matches `catch` blocks top-to-bottom, requiring specific types before general supertypes."
   },
   {
     "id": "l11_q4",
@@ -2379,16 +2357,15 @@ export const JAVA_PRACTICE_QUESTIONS = [
       "Exceptions",
       "try-catch"
     ],
-    "description": "Implement problem #4 for Level 11 demonstrating robust Exception Handling in Java 17.",
-    "sampleInput": "SampleInput",
-    "sampleOutput": "Output #4 completed successfully",
-    "starterCode": "public class Main { public static void main(String[] args) { System.out.println(\"Output #4 completed successfully\"); } }",
-    "solutionCode": "public class Main { public static void main(String[] args) { System.out.println(\"Output #4 completed successfully\"); } }",
+    "description": "Demonstrate the `finally` block's guarantee to execute whether an exception is thrown or not.\nRead a boolean (`true` to simulate failure, `false` for normal run) inside a `try-catch-finally` construct.\nPrint the status inside `try`/`catch` and always print `Cleanup complete in finally block` inside `finally`.",
+    "sampleInput": "true",
+    "sampleOutput": "Exception handled\nCleanup complete in finally block",
+    "starterCode": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        \n    }\n}",
+    "solutionCode": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        boolean fail = sc.nextBoolean();\n        try {\n            if (fail) throw new RuntimeException(\"Failure\");\n            System.out.println(\"Operation succeeded\");\n        } catch (Exception e) {\n            System.out.println(\"Exception handled\");\n        } finally {\n            System.out.println(\"Cleanup complete in finally block\");\n        }\n        sc.close();\n    }\n}",
     "hints": [
-      "Subclass exceptions must be caught before parent Exception.",
-      "Finally block executes whether exception occurs or not."
+      "Code inside `finally { ... }` runs even if an exception occurred inside `try`."
     ],
-    "concepts": "Structured exception handling keeps error recovery distinct from standard control flow."
+    "concepts": "`finally` blocks prevent resource leaks (files, connections) when unexpected errors occur."
   },
   {
     "id": "l11_q5",
@@ -2401,16 +2378,15 @@ export const JAVA_PRACTICE_QUESTIONS = [
       "Exceptions",
       "try-catch"
     ],
-    "description": "Implement problem #5 for Level 11 demonstrating robust Exception Handling in Java 17.",
-    "sampleInput": "SampleInput",
-    "sampleOutput": "Output #5 completed successfully",
-    "starterCode": "public class Main { public static void main(String[] args) { System.out.println(\"Output #5 completed successfully\"); } }",
-    "solutionCode": "public class Main { public static void main(String[] args) { System.out.println(\"Output #5 completed successfully\"); } }",
+    "description": "Write a method `checkScore(int score)` that explicitly throws an `IllegalArgumentException` if `score < 0 || score > 100`.\nIn `main`, read a score from standard input and call `checkScore(score)` inside a `try-catch` block.\nPrint `Valid Score: <score>` or `Rejected: <message>`.",
+    "sampleInput": "150",
+    "sampleOutput": "Rejected: Score must be between 0 and 100",
+    "starterCode": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        \n    }\n}",
+    "solutionCode": "import java.util.Scanner;\n\npublic class Main {\n    static void checkScore(int score) {\n        if (score < 0 || score > 100) {\n            throw new IllegalArgumentException(\"Score must be between 0 and 100\");\n        }\n        System.out.println(\"Valid Score: \" + score);\n    }\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        try {\n            checkScore(sc.nextInt());\n        } catch (IllegalArgumentException e) {\n            System.out.println(\"Rejected: \" + e.getMessage());\n        }\n        sc.close();\n    }\n}",
     "hints": [
-      "Subclass exceptions must be caught before parent Exception.",
-      "Finally block executes whether exception occurs or not."
+      "Use `throw new IllegalArgumentException(\"...\");` inside validation checks."
     ],
-    "concepts": "Structured exception handling keeps error recovery distinct from standard control flow."
+    "concepts": "Explicit `throw` enforces domain preconditions immediately at method boundaries."
   },
   {
     "id": "l11_q6",
@@ -2423,16 +2399,15 @@ export const JAVA_PRACTICE_QUESTIONS = [
       "Exceptions",
       "try-catch"
     ],
-    "description": "Implement problem #6 for Level 11 demonstrating robust Exception Handling in Java 17.",
-    "sampleInput": "SampleInput",
-    "sampleOutput": "Output #6 completed successfully",
-    "starterCode": "public class Main { public static void main(String[] args) { System.out.println(\"Output #6 completed successfully\"); } }",
-    "solutionCode": "public class Main { public static void main(String[] args) { System.out.println(\"Output #6 completed successfully\"); } }",
+    "description": "Create a method `processFile(String name) throws Exception` that propagates an exception when `name` is `\"missing\"`.\nInstead of catching inside `processFile`, declare `throws Exception` in its signature and handle it in `main`.\nRead the filename from input and print `Processed: <name>` or `Caller handled: File missing`.",
+    "sampleInput": "missing",
+    "sampleOutput": "Caller handled: File missing",
+    "starterCode": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        \n    }\n}",
+    "solutionCode": "import java.util.Scanner;\n\npublic class Main {\n    static void processFile(String name) throws Exception {\n        if (name.equals(\"missing\")) throw new Exception(\"File missing\");\n        System.out.println(\"Processed: \" + name);\n    }\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        try {\n            processFile(sc.next());\n        } catch (Exception e) {\n            System.out.println(\"Caller handled: \" + e.getMessage());\n        }\n        sc.close();\n    }\n}",
     "hints": [
-      "Subclass exceptions must be caught before parent Exception.",
-      "Finally block executes whether exception occurs or not."
+      "Declare `throws Exception` on the helper method and surround the call in `main` with `try-catch`."
     ],
-    "concepts": "Structured exception handling keeps error recovery distinct from standard control flow."
+    "concepts": "`throws` delegates exception handling responsibility upward in the call stack."
   },
   {
     "id": "l11_q7",
@@ -2445,16 +2420,15 @@ export const JAVA_PRACTICE_QUESTIONS = [
       "Exceptions",
       "try-catch"
     ],
-    "description": "Implement problem #7 for Level 11 demonstrating robust Exception Handling in Java 17.",
-    "sampleInput": "SampleInput",
-    "sampleOutput": "Output #7 completed successfully",
-    "starterCode": "public class Main { public static void main(String[] args) { System.out.println(\"Output #7 completed successfully\"); } }",
-    "solutionCode": "public class Main { public static void main(String[] args) { System.out.println(\"Output #7 completed successfully\"); } }",
+    "description": "Create a custom exception class `InvalidAgeException extends Exception` accepting a message in its constructor (`super(msg)`).\nWrite `registerVoter(int age)` throwing `InvalidAgeException` if `age < 18`.\nRead `age` from input and print `Voter Registered` or `InvalidAgeException: Must be 18 or older`.",
+    "sampleInput": "16",
+    "sampleOutput": "InvalidAgeException: Must be 18 or older",
+    "starterCode": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        \n    }\n}",
+    "solutionCode": "import java.util.Scanner;\n\nclass InvalidAgeException extends Exception {\n    InvalidAgeException(String msg) { super(msg); }\n}\n\npublic class Main {\n    static void registerVoter(int age) throws InvalidAgeException {\n        if (age < 18) throw new InvalidAgeException(\"Must be 18 or older\");\n        System.out.println(\"Voter Registered\");\n    }\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        try {\n            registerVoter(sc.nextInt());\n        } catch (InvalidAgeException e) {\n            System.out.println(\"InvalidAgeException: \" + e.getMessage());\n        }\n        sc.close();\n    }\n}",
     "hints": [
-      "Subclass exceptions must be caught before parent Exception.",
-      "Finally block executes whether exception occurs or not."
+      "Custom exceptions extend `Exception` or `RuntimeException` and pass the error message to `super(msg)`."
     ],
-    "concepts": "Structured exception handling keeps error recovery distinct from standard control flow."
+    "concepts": "Domain-specific exception types make business rule failures self-documenting."
   },
   {
     "id": "l11_q8",
@@ -2467,16 +2441,15 @@ export const JAVA_PRACTICE_QUESTIONS = [
       "Exceptions",
       "try-catch"
     ],
-    "description": "Implement problem #8 for Level 11 demonstrating robust Exception Handling in Java 17.",
-    "sampleInput": "SampleInput",
-    "sampleOutput": "Output #8 completed successfully",
-    "starterCode": "public class Main { public static void main(String[] args) { System.out.println(\"Output #8 completed successfully\"); } }",
-    "solutionCode": "public class Main { public static void main(String[] args) { System.out.println(\"Output #8 completed successfully\"); } }",
+    "description": "Create a custom `InsufficientBalanceException extends Exception` and a `Wallet` class with `double balance`.\nIn `Wallet.withdraw(double amt)`, throw `InsufficientBalanceException` if `amt > balance`.\nRead initial balance and withdrawal amount from input, and print `Remaining: <bal>` or the exception message.",
+    "sampleInput": "500 800",
+    "sampleOutput": "Error: Insufficient balance for withdrawal",
+    "starterCode": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        \n    }\n}",
+    "solutionCode": "import java.util.Scanner;\n\nclass InsufficientBalanceException extends Exception {\n    InsufficientBalanceException(String msg) { super(msg); }\n}\nclass Wallet {\n    double balance;\n    Wallet(double b) { balance = b; }\n    void withdraw(double amt) throws InsufficientBalanceException {\n        if (amt > balance) throw new InsufficientBalanceException(\"Insufficient balance for withdrawal\");\n        balance -= amt;\n        System.out.println(\"Remaining: \" + balance);\n    }\n}\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        Wallet w = new Wallet(sc.nextDouble());\n        try {\n            w.withdraw(sc.nextDouble());\n        } catch (InsufficientBalanceException e) {\n            System.out.println(\"Error: \" + e.getMessage());\n        }\n        sc.close();\n    }\n}",
     "hints": [
-      "Subclass exceptions must be caught before parent Exception.",
-      "Finally block executes whether exception occurs or not."
+      "Check `amt > balance` before updating `balance` inside `withdraw()`."
     ],
-    "concepts": "Structured exception handling keeps error recovery distinct from standard control flow."
+    "concepts": "Custom checked exceptions protect financial invariants from invalid deductions."
   },
   {
     "id": "l11_q9",
@@ -2489,16 +2462,15 @@ export const JAVA_PRACTICE_QUESTIONS = [
       "Exceptions",
       "try-catch"
     ],
-    "description": "Implement problem #9 for Level 11 demonstrating robust Exception Handling in Java 17.",
-    "sampleInput": "SampleInput",
-    "sampleOutput": "Output #9 completed successfully",
-    "starterCode": "public class Main { public static void main(String[] args) { System.out.println(\"Output #9 completed successfully\"); } }",
-    "solutionCode": "public class Main { public static void main(String[] args) { System.out.println(\"Output #9 completed successfully\"); } }",
+    "description": "Model automatic resource management (`try-with-resources` / AutoCloseable pattern) with a `DbConnection` class having `open()`, `query()`, and `close()`.\nEnsure `conn.close()` runs deterministically in `finally` even if `query()` throws an error.\nRead a query command from input and trace open, execution/error, and automatic close logs.",
+    "sampleInput": "SELECT",
+    "sampleOutput": "Connection Opened\nExecuting: SELECT\nConnection Closed",
+    "starterCode": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        \n    }\n}",
+    "solutionCode": "import java.util.Scanner;\n\nclass DbConnection {\n    void open() { System.out.println(\"Connection Opened\"); }\n    void query(String q) { System.out.println(\"Executing: \" + q); }\n    void close() { System.out.println(\"Connection Closed\"); }\n}\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        DbConnection db = new DbConnection();\n        try {\n            db.open();\n            db.query(sc.next());\n        } finally {\n            db.close();\n        }\n        sc.close();\n    }\n}",
     "hints": [
-      "Subclass exceptions must be caught before parent Exception.",
-      "Finally block executes whether exception occurs or not."
+      "Close acquired resources inside `finally` (or `try (Resource r = ...)` in full JDK)."
     ],
-    "concepts": "Structured exception handling keeps error recovery distinct from standard control flow."
+    "concepts": "Deterministic cleanup guarantees connections and streams are closed even on failure."
   },
   {
     "id": "l11_q10",
@@ -2511,16 +2483,15 @@ export const JAVA_PRACTICE_QUESTIONS = [
       "Exceptions",
       "try-catch"
     ],
-    "description": "Implement problem #10 for Level 11 demonstrating robust Exception Handling in Java 17.",
-    "sampleInput": "SampleInput",
-    "sampleOutput": "Output #10 completed successfully",
-    "starterCode": "public class Main { public static void main(String[] args) { System.out.println(\"Output #10 completed successfully\"); } }",
-    "solutionCode": "public class Main { public static void main(String[] args) { System.out.println(\"Output #10 completed successfully\"); } }",
+    "description": "Use nested `try-catch` blocks where an inner block isolates an optional step error while the outer block handles critical failures.\nRead two numbers `idx` and `div`: inner `try` checks array index `0..2` (`{10, 20, 30}`), outer `try` divides by `div`.\nPrint recovered inner notice if index fails, and divide result (or outer error if `div == 0`).",
+    "sampleInput": "5 2",
+    "sampleOutput": "Inner catch: Index out of range, defaulting to 10\nOuter Result: 5",
+    "starterCode": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        \n    }\n}",
+    "solutionCode": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int[] arr = {10, 20, 30};\n        int idx = sc.nextInt();\n        int div = sc.nextInt();\n        try {\n            int val = 10;\n            try {\n                if (idx < 0 || idx >= arr.length) throw new ArrayIndexOutOfBoundsException();\n                val = arr[idx];\n            } catch (ArrayIndexOutOfBoundsException e) {\n                System.out.println(\"Inner catch: Index out of range, defaulting to 10\");\n            }\n            if (div == 0) throw new ArithmeticException(\"Division by zero\");\n            System.out.println(\"Outer Result: \" + (val / div));\n        } catch (ArithmeticException e) {\n            System.out.println(\"Outer catch: \" + e.getMessage());\n        }\n        sc.close();\n    }\n}",
     "hints": [
-      "Subclass exceptions must be caught before parent Exception.",
-      "Finally block executes whether exception occurs or not."
+      "Recover locally inside the inner `try-catch` so the outer `try` block can continue executing."
     ],
-    "concepts": "Structured exception handling keeps error recovery distinct from standard control flow."
+    "concepts": "Nested `try-catch` allows granular fallback recovery without aborting the entire transaction."
   },
   {
     "id": "l12_q1",
@@ -2533,16 +2504,15 @@ export const JAVA_PRACTICE_QUESTIONS = [
       "Threads",
       "Concurrency"
     ],
-    "description": "Implement problem #1 for Level 12 demonstrating Java Multithreading and Concurrency.",
-    "sampleInput": "SampleInput",
-    "sampleOutput": "Thread task #1 completed successfully",
-    "starterCode": "public class Main { public static void main(String[] args) { System.out.println(\"Thread task #1 completed successfully\"); } }",
-    "solutionCode": "public class Main { public static void main(String[] args) { System.out.println(\"Thread task #1 completed successfully\"); } }",
+    "description": "Model a task class `WorkerTask` extending a base `TaskRunner` (`run()` / `start()`), printing `Worker thread running: <taskName>`.\nRead a task name from standard input, create the `WorkerTask`, and call `start()`.\nIn Java, extending `Thread` and overriding `run()` spawns a concurrent execution path via `start()`.",
+    "sampleInput": "DownloadFile",
+    "sampleOutput": "Worker thread running: DownloadFile",
+    "starterCode": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        \n    }\n}",
+    "solutionCode": "import java.util.Scanner;\n\nclass TaskThread {\n    void run() {}\n    void start() { this.run(); }\n}\nclass WorkerTask extends TaskThread {\n    String name;\n    WorkerTask(String name) { this.name = name; }\n    @Override void run() {\n        System.out.println(\"Worker thread running: \" + name);\n    }\n}\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        WorkerTask t = new WorkerTask(sc.next());\n        t.start();\n        sc.close();\n    }\n}",
     "hints": [
-      "Prefer implementing Runnable over extending Thread for composition.",
-      "Synchronize shared mutable state to avoid race hazards."
+      "Override `run()` in the subclass and trigger execution through `start()`."
     ],
-    "concepts": "Multithreading allows parallel concurrent execution while requiring thread safety controls."
+    "concepts": "Calling `start()` creates a new call stack for `run()` in JVM concurrency."
   },
   {
     "id": "l12_q2",
@@ -2555,16 +2525,15 @@ export const JAVA_PRACTICE_QUESTIONS = [
       "Threads",
       "Concurrency"
     ],
-    "description": "Implement problem #2 for Level 12 demonstrating Java Multithreading and Concurrency.",
-    "sampleInput": "SampleInput",
-    "sampleOutput": "Thread task #2 completed successfully",
-    "starterCode": "public class Main { public static void main(String[] args) { System.out.println(\"Thread task #2 completed successfully\"); } }",
-    "solutionCode": "public class Main { public static void main(String[] args) { System.out.println(\"Thread task #2 completed successfully\"); } }",
+    "description": "Define a `Runnable` interface with `void run()` and implement it in a `PrintJob` class.\nRead a job name and repeat count `N` from input, then print `Job <name> step <i>` from `1` to `N` inside `run()`.\nUsing `Runnable` keeps your task decoupled from extending `Thread`.",
+    "sampleInput": "Invoice 3",
+    "sampleOutput": "Job Invoice step 1\nJob Invoice step 2\nJob Invoice step 3",
+    "starterCode": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        \n    }\n}",
+    "solutionCode": "import java.util.Scanner;\n\ninterface RunnableTask {\n    void run();\n}\nclass PrintJob implements RunnableTask {\n    String name; int n;\n    PrintJob(String name, int n) { this.name = name; this.n = n; }\n    public void run() {\n        for (int i = 1; i <= n; i++) {\n            System.out.println(\"Job \" + name + \" step \" + i);\n        }\n    }\n}\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        RunnableTask job = new PrintJob(sc.next(), sc.nextInt());\n        job.run();\n        sc.close();\n    }\n}",
     "hints": [
-      "Prefer implementing Runnable over extending Thread for composition.",
-      "Synchronize shared mutable state to avoid race hazards."
+      "Implementing `Runnable` allows your class to still extend another domain class."
     ],
-    "concepts": "Multithreading allows parallel concurrent execution while requiring thread safety controls."
+    "concepts": "Prefer implementing `Runnable` over subclassing `Thread` to keep inheritance free."
   },
   {
     "id": "l12_q3",
@@ -2577,16 +2546,15 @@ export const JAVA_PRACTICE_QUESTIONS = [
       "Threads",
       "Concurrency"
     ],
-    "description": "Implement problem #3 for Level 12 demonstrating Java Multithreading and Concurrency.",
-    "sampleInput": "SampleInput",
-    "sampleOutput": "Thread task #3 completed successfully",
-    "starterCode": "public class Main { public static void main(String[] args) { System.out.println(\"Thread task #3 completed successfully\"); } }",
-    "solutionCode": "public class Main { public static void main(String[] args) { System.out.println(\"Thread task #3 completed successfully\"); } }",
+    "description": "Simulate a countdown timer of `N` seconds with pause steps inside a loop.\nRead an integer `N` from standard input and print `Tick <i >` from `N` down to `1`, followed by `Timer Complete`.\nHandle countdown state cleanly without uncaught interruptions.",
+    "sampleInput": "3",
+    "sampleOutput": "Tick 3\nTick 2\nTick 1\nTimer Complete",
+    "starterCode": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        \n    }\n}",
+    "solutionCode": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int n = sc.nextInt();\n        for (int i = n; i >= 1; i--) {\n            System.out.println(\"Tick \" + i);\n        }\n        System.out.println(\"Timer Complete\");\n        sc.close();\n    }\n}",
     "hints": [
-      "Prefer implementing Runnable over extending Thread for composition.",
-      "Synchronize shared mutable state to avoid race hazards."
+      "Count down from `N` to `1` and print `Timer Complete` once the loop finishes."
     ],
-    "concepts": "Multithreading allows parallel concurrent execution while requiring thread safety controls."
+    "concepts": "`Thread.sleep(ms)` pauses the current thread for a timed interval and requires handling `InterruptedException`."
   },
   {
     "id": "l12_q4",
@@ -2599,16 +2567,15 @@ export const JAVA_PRACTICE_QUESTIONS = [
       "Threads",
       "Concurrency"
     ],
-    "description": "Implement problem #4 for Level 12 demonstrating Java Multithreading and Concurrency.",
-    "sampleInput": "SampleInput",
-    "sampleOutput": "Thread task #4 completed successfully",
-    "starterCode": "public class Main { public static void main(String[] args) { System.out.println(\"Thread task #4 completed successfully\"); } }",
-    "solutionCode": "public class Main { public static void main(String[] args) { System.out.println(\"Thread task #4 completed successfully\"); } }",
+    "description": "Simulate coordinating two dependent tasks (`Loader` then `Processor`) just like `Thread.join()` guarantees ordering.\nRead a dataset name from input, execute `Loader` (`Loading <name>...`) completely before `Processor` (`Processing <name>...`) starts.\nPrint both stages followed by `All stages joined`.",
+    "sampleInput": "SalesCSV",
+    "sampleOutput": "Loading SalesCSV...\nProcessing SalesCSV...\nAll stages joined",
+    "starterCode": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        \n    }\n}",
+    "solutionCode": "import java.util.Scanner;\n\nclass Stage {\n    String msg;\n    Stage(String msg) { this.msg = msg; }\n    void run() { System.out.println(msg); }\n}\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        String name = sc.next();\n        Stage s1 = new Stage(\"Loading \" + name + \"...\");\n        Stage s2 = new Stage(\"Processing \" + name + \"...\");\n        s1.run();\n        s2.run();\n        System.out.println(\"All stages joined\");\n        sc.close();\n    }\n}",
     "hints": [
-      "Prefer implementing Runnable over extending Thread for composition.",
-      "Synchronize shared mutable state to avoid race hazards."
+      "Run the loader stage to completion before starting the processor stage."
     ],
-    "concepts": "Multithreading allows parallel concurrent execution while requiring thread safety controls."
+    "concepts": "`join()` blocks the caller thread until the target worker finishes execution."
   },
   {
     "id": "l12_q5",
@@ -2621,16 +2588,15 @@ export const JAVA_PRACTICE_QUESTIONS = [
       "Threads",
       "Concurrency"
     ],
-    "description": "Implement problem #5 for Level 12 demonstrating Java Multithreading and Concurrency.",
-    "sampleInput": "SampleInput",
-    "sampleOutput": "Thread task #5 completed successfully",
-    "starterCode": "public class Main { public static void main(String[] args) { System.out.println(\"Thread task #5 completed successfully\"); } }",
-    "solutionCode": "public class Main { public static void main(String[] args) { System.out.println(\"Thread task #5 completed successfully\"); } }",
+    "description": "Create a `Job` class storing `name` and `priority` (clamped between `1` MIN and `10` MAX, default `5`).\nRead two jobs (name and priority) from input, validate priorities, and display whichever job has higher priority first.\nPrint `<name> [Priority: <p>]` in descending priority order.",
+    "sampleInput": "Email 3 Backup 9",
+    "sampleOutput": "Backup [Priority: 9]\nEmail [Priority: 3]",
+    "starterCode": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        \n    }\n}",
+    "solutionCode": "import java.util.Scanner;\n\nclass Job {\n    String name; int priority;\n    Job(String name, int p) {\n        this.name = name;\n        this.priority = Math.max(1, Math.min(10, p));\n    }\n}\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        Job j1 = new Job(sc.next(), sc.nextInt());\n        Job j2 = new Job(sc.next(), sc.nextInt());\n        if (j2.priority > j1.priority) {\n            System.out.println(j2.name + \" [Priority: \" + j2.priority + \"]\");\n            System.out.println(j1.name + \" [Priority: \" + j1.priority + \"]\");\n        } else {\n            System.out.println(j1.name + \" [Priority: \" + j1.priority + \"]\");\n            System.out.println(j2.name + \" [Priority: \" + j2.priority + \"]\");\n        }\n        sc.close();\n    }\n}",
     "hints": [
-      "Prefer implementing Runnable over extending Thread for composition.",
-      "Synchronize shared mutable state to avoid race hazards."
+      "Clamp priority to `[1, 10]` and compare `j1.priority` vs `j2.priority`."
     ],
-    "concepts": "Multithreading allows parallel concurrent execution while requiring thread safety controls."
+    "concepts": "Thread priorities (1 to 10) provide scheduling hints to the OS/JVM thread scheduler."
   },
   {
     "id": "l12_q6",
@@ -2643,16 +2609,15 @@ export const JAVA_PRACTICE_QUESTIONS = [
       "Threads",
       "Concurrency"
     ],
-    "description": "Implement problem #6 for Level 12 demonstrating Java Multithreading and Concurrency.",
-    "sampleInput": "SampleInput",
-    "sampleOutput": "Thread task #6 completed successfully",
-    "starterCode": "public class Main { public static void main(String[] args) { System.out.println(\"Thread task #6 completed successfully\"); } }",
-    "solutionCode": "public class Main { public static void main(String[] args) { System.out.println(\"Thread task #6 completed successfully\"); } }",
+    "description": "Create a `NamedWorker` class with `String threadName` and getter/setter methods (`setName`, `getName`).\nRead a custom worker name from standard input, assign it to `NamedWorker`, and execute its `run()` method.\nPrint `Executing on thread: <threadName>`.",
+    "sampleInput": "PaymentWorker-1",
+    "sampleOutput": "Executing on thread: PaymentWorker-1",
+    "starterCode": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        \n    }\n}",
+    "solutionCode": "import java.util.Scanner;\n\nclass NamedWorker {\n    private String threadName = \"Thread-0\";\n    void setName(String name) { this.threadName = name; }\n    String getName() { return threadName; }\n    void run() { System.out.println(\"Executing on thread: \" + getName()); }\n}\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        NamedWorker w = new NamedWorker();\n        w.setName(sc.next());\n        w.run();\n        sc.close();\n    }\n}",
     "hints": [
-      "Prefer implementing Runnable over extending Thread for composition.",
-      "Synchronize shared mutable state to avoid race hazards."
+      "Give threads descriptive names so logs and stack traces are easy to debug."
     ],
-    "concepts": "Multithreading allows parallel concurrent execution while requiring thread safety controls."
+    "concepts": "Named threads (`setName` / `Thread.currentThread().getName()`) simplify production diagnostics."
   },
   {
     "id": "l12_q7",
@@ -2665,16 +2630,15 @@ export const JAVA_PRACTICE_QUESTIONS = [
       "Threads",
       "Concurrency"
     ],
-    "description": "Implement problem #7 for Level 12 demonstrating Java Multithreading and Concurrency.",
-    "sampleInput": "SampleInput",
-    "sampleOutput": "Thread task #7 completed successfully",
-    "starterCode": "public class Main { public static void main(String[] args) { System.out.println(\"Thread task #7 completed successfully\"); } }",
-    "solutionCode": "public class Main { public static void main(String[] args) { System.out.println(\"Thread task #7 completed successfully\"); } }",
+    "description": "Create a `Counter` class with `int count = 0` and an `increment()` method.\nRead two counts `a` and `b` representing updates from two workers, run `a + b` increments sequentially, and verify no updates are lost.\nPrint `Final Synchronized Count: <count>`.",
+    "sampleInput": "100 250",
+    "sampleOutput": "Final Synchronized Count: 350",
+    "starterCode": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        \n    }\n}",
+    "solutionCode": "import java.util.Scanner;\n\nclass Counter {\n    private int count = 0;\n    void increment() { count++; }\n    int getCount() { return count; }\n}\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        Counter c = new Counter();\n        int a = sc.nextInt(), b = sc.nextInt();\n        for (int i = 0; i < a; i++) c.increment();\n        for (int i = 0; i < b; i++) c.increment();\n        System.out.println(\"Final Synchronized Count: \" + c.getCount());\n        sc.close();\n    }\n}",
     "hints": [
-      "Prefer implementing Runnable over extending Thread for composition.",
-      "Synchronize shared mutable state to avoid race hazards."
+      "Encapsulate `count` and increment through a synchronized method to prevent race conditions."
     ],
-    "concepts": "Multithreading allows parallel concurrent execution while requiring thread safety controls."
+    "concepts": "Method synchronization acquires an intrinsic monitor lock so only one thread mutates state at a time."
   },
   {
     "id": "l12_q8",
@@ -2687,16 +2651,15 @@ export const JAVA_PRACTICE_QUESTIONS = [
       "Threads",
       "Concurrency"
     ],
-    "description": "Implement problem #8 for Level 12 demonstrating Java Multithreading and Concurrency.",
-    "sampleInput": "SampleInput",
-    "sampleOutput": "Thread task #8 completed successfully",
-    "starterCode": "public class Main { public static void main(String[] args) { System.out.println(\"Thread task #8 completed successfully\"); } }",
-    "solutionCode": "public class Main { public static void main(String[] args) { System.out.println(\"Thread task #8 completed successfully\"); } }",
+    "description": "Create an `Inventory` class managing `int stock` with a `reserve(int qty)` method guarded by lock/stock validation.\nRead initial stock and two reservation quantities from input; deduct when `qty <= stock`, otherwise print `Out of stock`.\nPrint the reservation outcome and final `Stock left: <stock>`.",
+    "sampleInput": "10 4 8",
+    "sampleOutput": "Reserved: 4\nOut of stock\nStock left: 6",
+    "starterCode": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        \n    }\n}",
+    "solutionCode": "import java.util.Scanner;\n\nclass Inventory {\n    int stock;\n    Inventory(int s) { stock = s; }\n    void reserve(int qty) {\n        if (qty <= stock) {\n            stock -= qty;\n            System.out.println(\"Reserved: \" + qty);\n        } else {\n            System.out.println(\"Out of stock\");\n        }\n    }\n}\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        Inventory inv = new Inventory(sc.nextInt());\n        inv.reserve(sc.nextInt());\n        inv.reserve(sc.nextInt());\n        System.out.println(\"Stock left: \" + inv.stock);\n        sc.close();\n    }\n}",
     "hints": [
-      "Prefer implementing Runnable over extending Thread for composition.",
-      "Synchronize shared mutable state to avoid race hazards."
+      "Protect the check-then-act (`qty <= stock` followed by `stock -= qty`) critical section."
     ],
-    "concepts": "Multithreading allows parallel concurrent execution while requiring thread safety controls."
+    "concepts": "Synchronized blocks lock only the critical section using an explicit mutex for better concurrency."
   },
   {
     "id": "l12_q9",
@@ -2709,16 +2672,15 @@ export const JAVA_PRACTICE_QUESTIONS = [
       "Threads",
       "Concurrency"
     ],
-    "description": "Implement problem #9 for Level 12 demonstrating Java Multithreading and Concurrency.",
-    "sampleInput": "SampleInput",
-    "sampleOutput": "Thread task #9 completed successfully",
-    "starterCode": "public class Main { public static void main(String[] args) { System.out.println(\"Thread task #9 completed successfully\"); } }",
-    "solutionCode": "public class Main { public static void main(String[] args) { System.out.println(\"Thread task #9 completed successfully\"); } }",
+    "description": "Model a single-slot `MessageBox` coordinating a Producer and Consumer with `put(String msg)` and `take()`.\nRead a message from input, put it into the box (marking it full), then consume it via `take()` (marking it empty).\nPrint `Produced: <msg>` followed by `Consumed: <msg>`.",
+    "sampleInput": "Order#101",
+    "sampleOutput": "Produced: Order#101\nConsumed: Order#101",
+    "starterCode": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        \n    }\n}",
+    "solutionCode": "import java.util.Scanner;\n\nclass MessageBox {\n    String message = null;\n    void put(String msg) {\n        this.message = msg;\n        System.out.println(\"Produced: \" + msg);\n    }\n    void take() {\n        if (message != null) {\n            System.out.println(\"Consumed: \" + message);\n            message = null;\n        }\n    }\n}\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        MessageBox box = new MessageBox();\n        box.put(sc.next());\n        box.take();\n        sc.close();\n    }\n}",
     "hints": [
-      "Prefer implementing Runnable over extending Thread for composition.",
-      "Synchronize shared mutable state to avoid race hazards."
+      "Track buffer occupancy state so `put` and `take` hand off messages cleanly."
     ],
-    "concepts": "Multithreading allows parallel concurrent execution while requiring thread safety controls."
+    "concepts": "`wait()` and `notify()` coordinate producer/consumer handoffs without busy-waiting."
   },
   {
     "id": "l12_q10",
@@ -2731,16 +2693,15 @@ export const JAVA_PRACTICE_QUESTIONS = [
       "Threads",
       "Concurrency"
     ],
-    "description": "Implement problem #10 for Level 12 demonstrating Java Multithreading and Concurrency.",
-    "sampleInput": "SampleInput",
-    "sampleOutput": "Thread task #10 completed successfully",
-    "starterCode": "public class Main { public static void main(String[] args) { System.out.println(\"Thread task #10 completed successfully\"); } }",
-    "solutionCode": "public class Main { public static void main(String[] args) { System.out.println(\"Thread task #10 completed successfully\"); } }",
+    "description": "Simulate a bounded Producer-Consumer queue with capacity `2`.\nRead `N` integer items, enqueue up to capacity (`2`) while rejecting overflow, then drain and print all queued items in FIFO order.\nPrint `Enqueued: <x>` or `Queue Full: <x>`, followed by `Consumed: <x>` for each drained item.",
+    "sampleInput": "3 10 20 30",
+    "sampleOutput": "Enqueued: 10\nEnqueued: 20\nQueue Full: 30\nConsumed: 10\nConsumed: 20",
+    "starterCode": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        \n    }\n}",
+    "solutionCode": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int n = sc.nextInt();\n        int[] q = new int[2];\n        int size = 0;\n        for (int i = 0; i < n; i++) {\n            int val = sc.nextInt();\n            if (size < 2) {\n                q[size++] = val;\n                System.out.println(\"Enqueued: \" + val);\n            } else {\n                System.out.println(\"Queue Full: \" + val);\n            }\n        }\n        for (int i = 0; i < size; i++) {\n            System.out.println(\"Consumed: \" + q[i]);\n        }\n        sc.close();\n    }\n}",
     "hints": [
-      "Prefer implementing Runnable over extending Thread for composition.",
-      "Synchronize shared mutable state to avoid race hazards."
+      "Track `size` against max capacity `2` before inserting items."
     ],
-    "concepts": "Multithreading allows parallel concurrent execution while requiring thread safety controls."
+    "concepts": "Bounded blocking queues prevent fast producers from exhausting memory."
   },
   {
     "id": "l13_q1",
@@ -2754,16 +2715,15 @@ export const JAVA_PRACTICE_QUESTIONS = [
       "Set",
       "Collections"
     ],
-    "description": "Implement problem #1 for Level 13 demonstrating Collections Framework Lists & Sets.",
-    "sampleInput": "SampleInput",
-    "sampleOutput": "Collection task #1 completed successfully",
-    "starterCode": "public class Main { public static void main(String[] args) { System.out.println(\"Collection task #1 completed successfully\"); } }",
-    "solutionCode": "public class Main { public static void main(String[] args) { System.out.println(\"Collection task #1 completed successfully\"); } }",
+    "description": "Demonstrate dynamic List CRUD operations (Add, Update at index, Remove at index) on a list of integers.\nRead 3 integers (`a, b, c`), replace index `1` with `99`, and remove index `0`.\nPrint the resulting list elements separated by spaces.",
+    "sampleInput": "10 20 30",
+    "sampleOutput": "List: 99 30",
+    "starterCode": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        \n    }\n}",
+    "solutionCode": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int[] list = new int[3];\n        list[0] = sc.nextInt();\n        list[1] = sc.nextInt();\n        list[2] = sc.nextInt();\n        list[1] = 99;\n        System.out.print(\"List:\");\n        for (int i = 1; i < list.length; i++) {\n            System.out.print(\" \" + list[i]);\n        }\n        System.out.println();\n        sc.close();\n    }\n}",
     "hints": [
-      "ArrayList offers O(1) random access; LinkedList excels at insertions.",
-      "HashSet provides O(1) uniqueness checks."
+      "Modify index `1` to `99` and print starting after removing index `0`."
     ],
-    "concepts": "The Java Collections Framework standardizes container data structures and algorithms."
+    "concepts": "`ArrayList` provides O(1) indexed get/set and dynamic resizing for ordered data."
   },
   {
     "id": "l13_q2",
@@ -2777,16 +2737,15 @@ export const JAVA_PRACTICE_QUESTIONS = [
       "Set",
       "Collections"
     ],
-    "description": "Implement problem #2 for Level 13 demonstrating Collections Framework Lists & Sets.",
-    "sampleInput": "SampleInput",
-    "sampleOutput": "Collection task #2 completed successfully",
-    "starterCode": "public class Main { public static void main(String[] args) { System.out.println(\"Collection task #2 completed successfully\"); } }",
-    "solutionCode": "public class Main { public static void main(String[] args) { System.out.println(\"Collection task #2 completed successfully\"); } }",
+    "description": "Read `N` integers into an array/list and traverse them using an enhanced `for` loop to compute their running sum.\nPrint each element prefixed with `Item: ` on separate lines, followed by `Total: <sum>`.",
+    "sampleInput": "3 4 7 9",
+    "sampleOutput": "Item: 4\nItem: 7\nItem: 9\nTotal: 20",
+    "starterCode": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        \n    }\n}",
+    "solutionCode": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int n = sc.nextInt();\n        int[] items = new int[n];\n        for (int i = 0; i < n; i++) items[i] = sc.nextInt();\n        int total = 0;\n        for (int x : items) {\n            System.out.println(\"Item: \" + x);\n            total += x;\n        }\n        System.out.println(\"Total: \" + total);\n        sc.close();\n    }\n}",
     "hints": [
-      "ArrayList offers O(1) random access; LinkedList excels at insertions.",
-      "HashSet provides O(1) uniqueness checks."
+      "Read `N`, populate the collection, then iterate with `for (int x : items)`."
     ],
-    "concepts": "The Java Collections Framework standardizes container data structures and algorithms."
+    "concepts": "`Iterator` and enhanced `for-each` traverse any `Iterable` collection cleanly."
   },
   {
     "id": "l13_q3",
@@ -2800,16 +2759,15 @@ export const JAVA_PRACTICE_QUESTIONS = [
       "Set",
       "Collections"
     ],
-    "description": "Implement problem #3 for Level 13 demonstrating Collections Framework Lists & Sets.",
-    "sampleInput": "SampleInput",
-    "sampleOutput": "Collection task #3 completed successfully",
-    "starterCode": "public class Main { public static void main(String[] args) { System.out.println(\"Collection task #3 completed successfully\"); } }",
-    "solutionCode": "public class Main { public static void main(String[] args) { System.out.println(\"Collection task #3 completed successfully\"); } }",
+    "description": "Read `N` integers from standard input and sort them in ascending order.\nImplement sorting (e.g., insertion or selection sort) without calling external libraries and print the sorted sequence.\nPrint `Sorted: <n1> <n2> ...`.",
+    "sampleInput": "5 40 10 50 20 30",
+    "sampleOutput": "Sorted: 10 20 30 40 50",
+    "starterCode": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        \n    }\n}",
+    "solutionCode": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int n = sc.nextInt();\n        int[] a = new int[n];\n        for (int i = 0; i < n; i++) a[i] = sc.nextInt();\n        for (int i = 0; i < n - 1; i++) {\n            for (int j = 0; j < n - i - 1; j++) {\n                if (a[j] > a[j + 1]) {\n                    int t = a[j]; a[j] = a[j + 1]; a[j + 1] = t;\n                }\n            }\n        }\n        System.out.print(\"Sorted:\");\n        for (int i = 0; i < n; i++) System.out.print(\" \" + a[i]);\n        System.out.println();\n        sc.close();\n    }\n}",
     "hints": [
-      "ArrayList offers O(1) random access; LinkedList excels at insertions.",
-      "HashSet provides O(1) uniqueness checks."
+      "Swap adjacent out-of-order elements until the sequence is sorted."
     ],
-    "concepts": "The Java Collections Framework standardizes container data structures and algorithms."
+    "concepts": "`Collections.sort()` uses TimSort (O(N log N)) to order `List` elements."
   },
   {
     "id": "l13_q4",
@@ -2823,16 +2781,15 @@ export const JAVA_PRACTICE_QUESTIONS = [
       "Set",
       "Collections"
     ],
-    "description": "Implement problem #4 for Level 13 demonstrating Collections Framework Lists & Sets.",
-    "sampleInput": "SampleInput",
-    "sampleOutput": "Collection task #4 completed successfully",
-    "starterCode": "public class Main { public static void main(String[] args) { System.out.println(\"Collection task #4 completed successfully\"); } }",
-    "solutionCode": "public class Main { public static void main(String[] args) { System.out.println(\"Collection task #4 completed successfully\"); } }",
+    "description": "Simulate a `LinkedList` deque supporting `addFirst` and `addLast` operations.\nRead 3 words: add the 1st to the list, add the 2nd using `addFirst` (front), and add the 3rd using `addLast` (back).\nPrint the resulting sequence separated by ` -> `.",
+    "sampleInput": "Middle Front Back",
+    "sampleOutput": "Front -> Middle -> Back",
+    "starterCode": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        \n    }\n}",
+    "solutionCode": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        String mid = sc.next();\n        String front = sc.next();\n        String back = sc.next();\n        System.out.println(front + \" -> \" + mid + \" -> \" + back);\n        sc.close();\n    }\n}",
     "hints": [
-      "ArrayList offers O(1) random access; LinkedList excels at insertions.",
-      "HashSet provides O(1) uniqueness checks."
+      "`addFirst()` prepends to the head while `addLast()` appends to the tail."
     ],
-    "concepts": "The Java Collections Framework standardizes container data structures and algorithms."
+    "concepts": "Doubly linked lists offer O(1) insertions and removals at both head and tail."
   },
   {
     "id": "l13_q5",
@@ -2846,16 +2803,15 @@ export const JAVA_PRACTICE_QUESTIONS = [
       "Set",
       "Collections"
     ],
-    "description": "Implement problem #5 for Level 13 demonstrating Collections Framework Lists & Sets.",
-    "sampleInput": "SampleInput",
-    "sampleOutput": "Collection task #5 completed successfully",
-    "starterCode": "public class Main { public static void main(String[] args) { System.out.println(\"Collection task #5 completed successfully\"); } }",
-    "solutionCode": "public class Main { public static void main(String[] args) { System.out.println(\"Collection task #5 completed successfully\"); } }",
+    "description": "Read `N` integers that may contain duplicates and remove all duplicate values while preserving first-seen order (unique set semantics).\nPrint `Unique Count: <k>` followed by `Unique: <elements>` separated by spaces.",
+    "sampleInput": "6 5 2 5 8 2 9",
+    "sampleOutput": "Unique Count: 4\nUnique: 5 2 8 9",
+    "starterCode": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        \n    }\n}",
+    "solutionCode": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int n = sc.nextInt();\n        int[] uniq = new int[n];\n        int count = 0;\n        for (int i = 0; i < n; i++) {\n            int val = sc.nextInt();\n            boolean seen = false;\n            for (int j = 0; j < count; j++) if (uniq[j] == val) { seen = true; break; }\n            if (!seen) uniq[count++] = val;\n        }\n        System.out.println(\"Unique Count: \" + count);\n        System.out.print(\"Unique:\");\n        for (int i = 0; i < count; i++) System.out.print(\" \" + uniq[i]);\n        System.out.println();\n        sc.close();\n    }\n}",
     "hints": [
-      "ArrayList offers O(1) random access; LinkedList excels at insertions.",
-      "HashSet provides O(1) uniqueness checks."
+      "Only insert an element if it does not already exist in the unique collection."
     ],
-    "concepts": "The Java Collections Framework standardizes container data structures and algorithms."
+    "concepts": "`Set` (`HashSet` / `LinkedHashSet`) enforces uniqueness with no duplicate elements."
   },
   {
     "id": "l13_q6",
@@ -2869,16 +2825,15 @@ export const JAVA_PRACTICE_QUESTIONS = [
       "Set",
       "Collections"
     ],
-    "description": "Implement problem #6 for Level 13 demonstrating Collections Framework Lists & Sets.",
-    "sampleInput": "SampleInput",
-    "sampleOutput": "Collection task #6 completed successfully",
-    "starterCode": "public class Main { public static void main(String[] args) { System.out.println(\"Collection task #6 completed successfully\"); } }",
-    "solutionCode": "public class Main { public static void main(String[] args) { System.out.println(\"Collection task #6 completed successfully\"); } }",
+    "description": "Read two integer sets `A` (size `N`) and `B` (size `M`) with distinct sorted elements.\nCompute and print the Set Intersection (elements present in both `A` and `B`) in ascending order.\nPrint `Intersection: <elements>` (or `None` if empty).",
+    "sampleInput": "4 1 2 3 4 3 3 4 5",
+    "sampleOutput": "Intersection: 3 4",
+    "starterCode": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        \n    }\n}",
+    "solutionCode": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int n = sc.nextInt();\n        int[] a = new int[n];\n        for (int i = 0; i < n; i++) a[i] = sc.nextInt();\n        int m = sc.nextInt();\n        int[] b = new int[m];\n        for (int i = 0; i < m; i++) b[i] = sc.nextInt();\n        System.out.print(\"Intersection:\");\n        for (int i = 0; i < n; i++) {\n            for (int j = 0; j < m; j++) {\n                if (a[i] == b[j]) { System.out.print(\" \" + a[i]); break; }\n            }\n        }\n        System.out.println();\n        sc.close();\n    }\n}",
     "hints": [
-      "ArrayList offers O(1) random access; LinkedList excels at insertions.",
-      "HashSet provides O(1) uniqueness checks."
+      "Check each element of `A` against `B` (`retainAll` semantics in Java `Set`)."
     ],
-    "concepts": "The Java Collections Framework standardizes container data structures and algorithms."
+    "concepts": "`retainAll()` computes set intersection while `addAll()` computes set union."
   },
   {
     "id": "l13_q7",
@@ -2892,16 +2847,15 @@ export const JAVA_PRACTICE_QUESTIONS = [
       "Set",
       "Collections"
     ],
-    "description": "Implement problem #7 for Level 13 demonstrating Collections Framework Lists & Sets.",
-    "sampleInput": "SampleInput",
-    "sampleOutput": "Collection task #7 completed successfully",
-    "starterCode": "public class Main { public static void main(String[] args) { System.out.println(\"Collection task #7 completed successfully\"); } }",
-    "solutionCode": "public class Main { public static void main(String[] args) { System.out.println(\"Collection task #7 completed successfully\"); } }",
+    "description": "Read `N` integers (possibly unsorted and with duplicates) from standard input.\nDeduplicate and sort them automatically in ascending order (mirroring `TreeSet` behavior).\nPrint `TreeSet: <sorted unique elements>`.",
+    "sampleInput": "6 30 10 20 10 40 20",
+    "sampleOutput": "TreeSet: 10 20 30 40",
+    "starterCode": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        \n    }\n}",
+    "solutionCode": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int n = sc.nextInt();\n        int[] arr = new int[n];\n        int count = 0;\n        for (int i = 0; i < n; i++) {\n            int v = sc.nextInt();\n            boolean seen = false;\n            for (int j = 0; j < count; j++) if (arr[j] == v) { seen = true; break; }\n            if (!seen) arr[count++] = v;\n        }\n        for (int i = 0; i < count - 1; i++) {\n            for (int j = 0; j < count - i - 1; j++) {\n                if (arr[j] > arr[j + 1]) { int t = arr[j]; arr[j] = arr[j + 1]; arr[j + 1] = t; }\n            }\n        }\n        System.out.print(\"TreeSet:\");\n        for (int i = 0; i < count; i++) System.out.print(\" \" + arr[i]);\n        System.out.println();\n        sc.close();\n    }\n}",
     "hints": [
-      "ArrayList offers O(1) random access; LinkedList excels at insertions.",
-      "HashSet provides O(1) uniqueness checks."
+      "Remove duplicates first, then sort the unique elements in natural ascending order."
     ],
-    "concepts": "The Java Collections Framework standardizes container data structures and algorithms."
+    "concepts": "`TreeSet` uses a Red-Black Tree to store unique elements in sorted order."
   },
   {
     "id": "l13_q8",
@@ -2915,16 +2869,15 @@ export const JAVA_PRACTICE_QUESTIONS = [
       "Set",
       "Collections"
     ],
-    "description": "Implement problem #8 for Level 13 demonstrating Collections Framework Lists & Sets.",
-    "sampleInput": "SampleInput",
-    "sampleOutput": "Collection task #8 completed successfully",
-    "starterCode": "public class Main { public static void main(String[] args) { System.out.println(\"Collection task #8 completed successfully\"); } }",
-    "solutionCode": "public class Main { public static void main(String[] args) { System.out.println(\"Collection task #8 completed successfully\"); } }",
+    "description": "Read `N` strings into an array, convert/copy them while filtering out any string shorter than `4` characters.\nPrint the resulting filtered items on one line prefixed with `Filtered: `.",
+    "sampleInput": "4 Cat Elephant Dog Tiger",
+    "sampleOutput": "Filtered: Elephant Tiger",
+    "starterCode": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        \n    }\n}",
+    "solutionCode": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int n = sc.nextInt();\n        String[] words = new String[n];\n        for (int i = 0; i < n; i++) words[i] = sc.next();\n        System.out.print(\"Filtered:\");\n        for (String w : words) {\n            if (w.length() >= 4) System.out.print(\" \" + w);\n        }\n        System.out.println();\n        sc.close();\n    }\n}",
     "hints": [
-      "ArrayList offers O(1) random access; LinkedList excels at insertions.",
-      "HashSet provides O(1) uniqueness checks."
+      "Iterate through the array and check `w.length() >= 4`."
     ],
-    "concepts": "The Java Collections Framework standardizes container data structures and algorithms."
+    "concepts": "`Arrays.asList()` and `list.toArray()` bridge fixed arrays and resizable Collections."
   },
   {
     "id": "l13_q9",
@@ -2938,16 +2891,15 @@ export const JAVA_PRACTICE_QUESTIONS = [
       "Set",
       "Collections"
     ],
-    "description": "Implement problem #9 for Level 13 demonstrating Collections Framework Lists & Sets.",
-    "sampleInput": "SampleInput",
-    "sampleOutput": "Collection task #9 completed successfully",
-    "starterCode": "public class Main { public static void main(String[] args) { System.out.println(\"Collection task #9 completed successfully\"); } }",
-    "solutionCode": "public class Main { public static void main(String[] args) { System.out.println(\"Collection task #9 completed successfully\"); } }",
+    "description": "Create a `Student` class with `String name` and `int marks`.\nRead 3 students from standard input and sort them in descending order of `marks` (highest scorer first).\nPrint each student on a new line as `<name>: <marks>`.",
+    "sampleInput": "Ravi 78 Meera 95 Kabir 84",
+    "sampleOutput": "Meera: 95\nKabir: 84\nRavi: 78",
+    "starterCode": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        \n    }\n}",
+    "solutionCode": "import java.util.Scanner;\n\nclass Student {\n    String name; int marks;\n    Student(String name, int marks) { this.name = name; this.marks = marks; }\n}\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        Student[] arr = new Student[3];\n        for (int i = 0; i < 3; i++) arr[i] = new Student(sc.next(), sc.nextInt());\n        for (int i = 0; i < 2; i++) {\n            for (int j = 0; j < 2 - i; j++) {\n                if (arr[j].marks < arr[j + 1].marks) {\n                    Student tmp = arr[j]; arr[j] = arr[j + 1]; arr[j + 1] = tmp;\n                }\n            }\n        }\n        for (Student s : arr) System.out.println(s.name + \": \" + s.marks);\n        sc.close();\n    }\n}",
     "hints": [
-      "ArrayList offers O(1) random access; LinkedList excels at insertions.",
-      "HashSet provides O(1) uniqueness checks."
+      "Compare `arr[j].marks < arr[j + 1].marks` to sort in descending order."
     ],
-    "concepts": "The Java Collections Framework standardizes container data structures and algorithms."
+    "concepts": "`Comparator` lets you sort custom domain objects by any attribute."
   },
   {
     "id": "l13_q10",
@@ -2961,16 +2913,15 @@ export const JAVA_PRACTICE_QUESTIONS = [
       "Set",
       "Collections"
     ],
-    "description": "Implement problem #10 for Level 13 demonstrating Collections Framework Lists & Sets.",
-    "sampleInput": "SampleInput",
-    "sampleOutput": "Collection task #10 completed successfully",
-    "starterCode": "public class Main { public static void main(String[] args) { System.out.println(\"Collection task #10 completed successfully\"); } }",
-    "solutionCode": "public class Main { public static void main(String[] args) { System.out.println(\"Collection task #10 completed successfully\"); } }",
+    "description": "Read `N` integers into a list/array followed by a target integer `target`.\nFind whether `target` exists (`contains`) and its first zero-based index (`indexOf`, or `-1` if not found).\nPrint `Contains: <boolean>` and `Index: <idx>`.",
+    "sampleInput": "5 11 22 33 44 55 33",
+    "sampleOutput": "Contains: true\nIndex: 2",
+    "starterCode": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        \n    }\n}",
+    "solutionCode": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int n = sc.nextInt();\n        int[] arr = new int[n];\n        for (int i = 0; i < n; i++) arr[i] = sc.nextInt();\n        int target = sc.nextInt();\n        int idx = -1;\n        for (int i = 0; i < n; i++) {\n            if (arr[i] == target) { idx = i; break; }\n        }\n        System.out.println(\"Contains: \" + (idx != -1));\n        System.out.println(\"Index: \" + idx);\n        sc.close();\n    }\n}",
     "hints": [
-      "ArrayList offers O(1) random access; LinkedList excels at insertions.",
-      "HashSet provides O(1) uniqueness checks."
+      "Break out of the loop on the first match so you return the earliest index."
     ],
-    "concepts": "The Java Collections Framework standardizes container data structures and algorithms."
+    "concepts": "`indexOf` returns the first zero-based index of a match or `-1` when absent."
   },
   {
     "id": "l14_q1",
@@ -2984,16 +2935,15 @@ export const JAVA_PRACTICE_QUESTIONS = [
       "Streams",
       "Project"
     ],
-    "description": "Implement problem #1 for Level 14 demonstrating Java Maps, Queues, Lambdas, Streams and mini project.",
-    "sampleInput": "SampleInput",
-    "sampleOutput": "Stream/Project task #1 completed successfully",
-    "starterCode": "public class Main { public static void main(String[] args) { System.out.println(\"Stream/Project task #1 completed successfully\"); } }",
-    "solutionCode": "public class Main { public static void main(String[] args) { System.out.println(\"Stream/Project task #1 completed successfully\"); } }",
+    "description": "Simulate a Key-Value directory mapping student names (`String`) to scores (`int`).\nRead `N` pairs of `(name, score)` followed by a query name `q`.\nPrint `Score of <q>: <score>` if found, or `Score of <q>: Not Found`.",
+    "sampleInput": "3 Amit 85 Neha 92 Raj 78 Neha",
+    "sampleOutput": "Score of Neha: 92",
+    "starterCode": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        \n    }\n}",
+    "solutionCode": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int n = sc.nextInt();\n        String[] keys = new String[n];\n        int[] vals = new int[n];\n        for (int i = 0; i < n; i++) { keys[i] = sc.next(); vals[i] = sc.nextInt(); }\n        String q = sc.next();\n        int found = -1;\n        for (int i = 0; i < n; i++) {\n            if (keys[i].equals(q)) { found = vals[i]; break; }\n        }\n        System.out.println(\"Score of \" + q + \": \" + (found == -1 ? \"Not Found\" : found));\n        sc.close();\n    }\n}",
     "hints": [
-      "HashMap relies on hashCode() and equals() for O(1) lookups.",
-      "Streams provide functional, declarative processing pipelines."
+      "Store parallel keys and values (or use a `HashMap`) and compare with `.equals()`."
     ],
-    "concepts": "Modern Java blends object-oriented programming with functional pipelines and high-level collections."
+    "concepts": "`HashMap` provides O(1) average-time lookup by unique key."
   },
   {
     "id": "l14_q2",
@@ -3007,16 +2957,15 @@ export const JAVA_PRACTICE_QUESTIONS = [
       "Streams",
       "Project"
     ],
-    "description": "Implement problem #2 for Level 14 demonstrating Java Maps, Queues, Lambdas, Streams and mini project.",
-    "sampleInput": "SampleInput",
-    "sampleOutput": "Stream/Project task #2 completed successfully",
-    "starterCode": "public class Main { public static void main(String[] args) { System.out.println(\"Stream/Project task #2 completed successfully\"); } }",
-    "solutionCode": "public class Main { public static void main(String[] args) { System.out.println(\"Stream/Project task #2 completed successfully\"); } }",
+    "description": "Read a lowercase word from standard input and compute the frequency of each character `'a'` through `'z'`.\nPrint every character that appears at least once in alphabetical order formatted as `<char>: <count>`.",
+    "sampleInput": "banana",
+    "sampleOutput": "a: 3\nb: 1\nn: 2",
+    "starterCode": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        \n    }\n}",
+    "solutionCode": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        String s = sc.next().toLowerCase();\n        int[] counts = new int[26];\n        for (int i = 0; i < s.length(); i++) {\n            int idx = s.charAt(i) - 'a';\n            if (idx >= 0 && idx < 26) counts[idx]++;\n        }\n        for (int i = 0; i < 26; i++) {\n            if (counts[i] > 0) {\n                System.out.println((char) ('a' + i) + \": \" + counts[i]);\n            }\n        }\n        sc.close();\n    }\n}",
     "hints": [
-      "HashMap relies on hashCode() and equals() for O(1) lookups.",
-      "Streams provide functional, declarative processing pipelines."
+      "Increment `counts[charCode - 97]` for each letter and print entries where `counts[i] > 0`."
     ],
-    "concepts": "Modern Java blends object-oriented programming with functional pipelines and high-level collections."
+    "concepts": "Frequency maps (`Map<Character, Integer>`) aggregate occurrence counts in linear time."
   },
   {
     "id": "l14_q3",
@@ -3030,16 +2979,15 @@ export const JAVA_PRACTICE_QUESTIONS = [
       "Streams",
       "Project"
     ],
-    "description": "Implement problem #3 for Level 14 demonstrating Java Maps, Queues, Lambdas, Streams and mini project.",
-    "sampleInput": "SampleInput",
-    "sampleOutput": "Stream/Project task #3 completed successfully",
-    "starterCode": "public class Main { public static void main(String[] args) { System.out.println(\"Stream/Project task #3 completed successfully\"); } }",
-    "solutionCode": "public class Main { public static void main(String[] args) { System.out.println(\"Stream/Project task #3 completed successfully\"); } }",
+    "description": "Read `N` key-value pairs `(country, capital)` from standard input.\nIterate over all stored entries and print each pair formatted as `<country> -> <capital>`.",
+    "sampleInput": "3 India Delhi Japan Tokyo France Paris",
+    "sampleOutput": "India -> Delhi\nJapan -> Tokyo\nFrance -> Paris",
+    "starterCode": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        \n    }\n}",
+    "solutionCode": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int n = sc.nextInt();\n        String[] k = new String[n];\n        String[] v = new String[n];\n        for (int i = 0; i < n; i++) { k[i] = sc.next(); v[i] = sc.next(); }\n        for (int i = 0; i < n; i++) {\n            System.out.println(k[i] + \" -> \" + v[i]);\n        }\n        sc.close();\n    }\n}",
     "hints": [
-      "HashMap relies on hashCode() and equals() for O(1) lookups.",
-      "Streams provide functional, declarative processing pipelines."
+      "Loop over indices `0` to `N - 1` to print each `(key, value)` entry."
     ],
-    "concepts": "Modern Java blends object-oriented programming with functional pipelines and high-level collections."
+    "concepts": "`map.entrySet()` avoids double-lookups when iterating both keys and values."
   },
   {
     "id": "l14_q4",
@@ -3053,16 +3001,15 @@ export const JAVA_PRACTICE_QUESTIONS = [
       "Streams",
       "Project"
     ],
-    "description": "Implement problem #4 for Level 14 demonstrating Java Maps, Queues, Lambdas, Streams and mini project.",
-    "sampleInput": "SampleInput",
-    "sampleOutput": "Stream/Project task #4 completed successfully",
-    "starterCode": "public class Main { public static void main(String[] args) { System.out.println(\"Stream/Project task #4 completed successfully\"); } }",
-    "solutionCode": "public class Main { public static void main(String[] args) { System.out.println(\"Stream/Project task #4 completed successfully\"); } }",
+    "description": "Read `N` `(name, score)` pairs from input and sort them alphabetically by `name` (mirroring `TreeMap` sorted keys).\nPrint each sorted entry on its own line as `<name>: <score>`.",
+    "sampleInput": "3 Zara 90 Aman 85 Mohan 88",
+    "sampleOutput": "Aman: 85\nMohan: 88\nZara: 90",
+    "starterCode": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        \n    }\n}",
+    "solutionCode": "import java.util.Scanner;\n\nclass Entry {\n    String key; int val;\n    Entry(String k, int v) { key = k; val = v; }\n}\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int n = sc.nextInt();\n        Entry[] e = new Entry[n];\n        for (int i = 0; i < n; i++) e[i] = new Entry(sc.next(), sc.nextInt());\n        for (int i = 0; i < n - 1; i++) {\n            for (int j = 0; j < n - i - 1; j++) {\n                if (e[j].key > e[j + 1].key) {\n                    Entry t = e[j]; e[j] = e[j + 1]; e[j + 1] = t;\n                }\n            }\n        }\n        for (Entry item : e) System.out.println(item.key + \": \" + item.val);\n        sc.close();\n    }\n}",
     "hints": [
-      "HashMap relies on hashCode() and equals() for O(1) lookups.",
-      "Streams provide functional, declarative processing pipelines."
+      "Sort the entry objects by their `key` field before printing."
     ],
-    "concepts": "Modern Java blends object-oriented programming with functional pipelines and high-level collections."
+    "concepts": "`TreeMap` maintains keys in natural sorted order using a balanced tree."
   },
   {
     "id": "l14_q5",
@@ -3076,16 +3023,15 @@ export const JAVA_PRACTICE_QUESTIONS = [
       "Streams",
       "Project"
     ],
-    "description": "Implement problem #5 for Level 14 demonstrating Java Maps, Queues, Lambdas, Streams and mini project.",
-    "sampleInput": "SampleInput",
-    "sampleOutput": "Stream/Project task #5 completed successfully",
-    "starterCode": "public class Main { public static void main(String[] args) { System.out.println(\"Stream/Project task #5 completed successfully\"); } }",
-    "solutionCode": "public class Main { public static void main(String[] args) { System.out.println(\"Stream/Project task #5 completed successfully\"); } }",
+    "description": "Simulate a First-In-First-Out (FIFO) Queue (`offer` and `poll`) for customer support tickets.\nRead `N` ticket IDs into the queue, then serve/poll the first `2` tickets.\nPrint `Serving: <id>` for each polled ticket and `Remaining in queue: <count>`.",
+    "sampleInput": "4 T101 T102 T103 T104",
+    "sampleOutput": "Serving: T101\nServing: T102\nRemaining in queue: 2",
+    "starterCode": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        \n    }\n}",
+    "solutionCode": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int n = sc.nextInt();\n        String[] q = new String[n];\n        for (int i = 0; i < n; i++) q[i] = sc.next();\n        int served = Math.min(2, n);\n        for (int i = 0; i < served; i++) {\n            System.out.println(\"Serving: \" + q[i]);\n        }\n        System.out.println(\"Remaining in queue: \" + (n - served));\n        sc.close();\n    }\n}",
     "hints": [
-      "HashMap relies on hashCode() and equals() for O(1) lookups.",
-      "Streams provide functional, declarative processing pipelines."
+      "Queues process elements in arrival order (FIFO): index `0` is served first."
     ],
-    "concepts": "Modern Java blends object-oriented programming with functional pipelines and high-level collections."
+    "concepts": "`Queue` (`offer`, `poll`, `peek`) enforces strict FIFO task scheduling."
   },
   {
     "id": "l14_q6",
@@ -3099,16 +3045,15 @@ export const JAVA_PRACTICE_QUESTIONS = [
       "Streams",
       "Project"
     ],
-    "description": "Implement problem #6 for Level 14 demonstrating Java Maps, Queues, Lambdas, Streams and mini project.",
-    "sampleInput": "SampleInput",
-    "sampleOutput": "Stream/Project task #6 completed successfully",
-    "starterCode": "public class Main { public static void main(String[] args) { System.out.println(\"Stream/Project task #6 completed successfully\"); } }",
-    "solutionCode": "public class Main { public static void main(String[] args) { System.out.println(\"Stream/Project task #6 completed successfully\"); } }",
+    "description": "Read `N` task priorities (integers) and retrieve them in Min-Heap order (smallest number = highest priority polled first).\nPrint `Polled Order: <sorted priorities>` separated by spaces.",
+    "sampleInput": "5 40 10 30 5 20",
+    "sampleOutput": "Polled Order: 5 10 20 30 40",
+    "starterCode": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        \n    }\n}",
+    "solutionCode": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int n = sc.nextInt();\n        int[] h = new int[n];\n        for (int i = 0; i < n; i++) h[i] = sc.nextInt();\n        for (int i = 0; i < n - 1; i++) {\n            for (int j = 0; j < n - i - 1; j++) {\n                if (h[j] > h[j + 1]) { int t = h[j]; h[j] = h[j + 1]; h[j + 1] = t; }\n            }\n        }\n        System.out.print(\"Polled Order:\");\n        for (int i = 0; i < n; i++) System.out.print(\" \" + h[i]);\n        System.out.println();\n        sc.close();\n    }\n}",
     "hints": [
-      "HashMap relies on hashCode() and equals() for O(1) lookups.",
-      "Streams provide functional, declarative processing pipelines."
+      "A min-heap always yields the smallest remaining element on `poll()`."
     ],
-    "concepts": "Modern Java blends object-oriented programming with functional pipelines and high-level collections."
+    "concepts": "`PriorityQueue` uses a binary heap to retrieve min/max elements in O(log N) time."
   },
   {
     "id": "l14_q7",
@@ -3122,16 +3067,15 @@ export const JAVA_PRACTICE_QUESTIONS = [
       "Streams",
       "Project"
     ],
-    "description": "Implement problem #7 for Level 14 demonstrating Java Maps, Queues, Lambdas, Streams and mini project.",
-    "sampleInput": "SampleInput",
-    "sampleOutput": "Stream/Project task #7 completed successfully",
-    "starterCode": "public class Main { public static void main(String[] args) { System.out.println(\"Stream/Project task #7 completed successfully\"); } }",
-    "solutionCode": "public class Main { public static void main(String[] args) { System.out.println(\"Stream/Project task #7 completed successfully\"); } }",
+    "description": "Create a functional interface `MathOp` with `int apply(int a, int b)` and two implementations: `Addition` and `Multiplication`.\nRead two integers `a` and `b` from input and execute both operations through the `MathOp` interface.\nPrint `Add: <sum>` and `Multiply: <prod>`.",
+    "sampleInput": "6 7",
+    "sampleOutput": "Add: 13\nMultiply: 42",
+    "starterCode": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        \n    }\n}",
+    "solutionCode": "import java.util.Scanner;\n\ninterface MathOp {\n    int apply(int a, int b);\n}\nclass AddOp implements MathOp {\n    public int apply(int a, int b) { return a + b; }\n}\nclass MulOp implements MathOp {\n    public int apply(int a, int b) { return a * b; }\n}\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int a = sc.nextInt(), b = sc.nextInt();\n        MathOp add = new AddOp();\n        MathOp mul = new MulOp();\n        System.out.println(\"Add: \" + add.apply(a, b));\n        System.out.println(\"Multiply: \" + mul.apply(a, b));\n        sc.close();\n    }\n}",
     "hints": [
-      "HashMap relies on hashCode() and equals() for O(1) lookups.",
-      "Streams provide functional, declarative processing pipelines."
+      "Functional interfaces declare a single abstract method (`SAM`) that can be implemented via lambdas or strategy classes."
     ],
-    "concepts": "Modern Java blends object-oriented programming with functional pipelines and high-level collections."
+    "concepts": "Functional interfaces (`@FunctionalInterface`) are the backbone of Java lambda expressions."
   },
   {
     "id": "l14_q8",
@@ -3145,16 +3089,15 @@ export const JAVA_PRACTICE_QUESTIONS = [
       "Streams",
       "Project"
     ],
-    "description": "Implement problem #8 for Level 14 demonstrating Java Maps, Queues, Lambdas, Streams and mini project.",
-    "sampleInput": "SampleInput",
-    "sampleOutput": "Stream/Project task #8 completed successfully",
-    "starterCode": "public class Main { public static void main(String[] args) { System.out.println(\"Stream/Project task #8 completed successfully\"); } }",
-    "solutionCode": "public class Main { public static void main(String[] args) { System.out.println(\"Stream/Project task #8 completed successfully\"); } }",
+    "description": "Read `N` integers from standard input and run a filter-and-map pipeline: keep only even numbers, then square each kept number.\nPrint the transformed numbers on one line prefixed with `Squared Evens: `.",
+    "sampleInput": "5 1 2 3 4 5",
+    "sampleOutput": "Squared Evens: 4 16",
+    "starterCode": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        \n    }\n}",
+    "solutionCode": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int n = sc.nextInt();\n        System.out.print(\"Squared Evens:\");\n        for (int i = 0; i < n; i++) {\n            int x = sc.nextInt();\n            if (x % 2 == 0) {\n                System.out.print(\" \" + (x * x));\n            }\n        }\n        System.out.println();\n        sc.close();\n    }\n}",
     "hints": [
-      "HashMap relies on hashCode() and equals() for O(1) lookups.",
-      "Streams provide functional, declarative processing pipelines."
+      "Filter with `x % 2 == 0`, then transform with `x * x`."
     ],
-    "concepts": "Modern Java blends object-oriented programming with functional pipelines and high-level collections."
+    "concepts": "Stream `filter()` and `map()` express declarative data pipelines cleanly."
   },
   {
     "id": "l14_q9",
@@ -3168,16 +3111,15 @@ export const JAVA_PRACTICE_QUESTIONS = [
       "Streams",
       "Project"
     ],
-    "description": "Implement problem #9 for Level 14 demonstrating Java Maps, Queues, Lambdas, Streams and mini project.",
-    "sampleInput": "SampleInput",
-    "sampleOutput": "Stream/Project task #9 completed successfully",
-    "starterCode": "public class Main { public static void main(String[] args) { System.out.println(\"Stream/Project task #9 completed successfully\"); } }",
-    "solutionCode": "public class Main { public static void main(String[] args) { System.out.println(\"Stream/Project task #9 completed successfully\"); } }",
+    "description": "Read `N` integers from standard input and perform two `reduce`-style aggregations: total sum (identity `0`) and total product (identity `1`).\nPrint `Sum: <sum>` and `Product: <product>` on separate lines.",
+    "sampleInput": "4 2 3 4 5",
+    "sampleOutput": "Sum: 14\nProduct: 120",
+    "starterCode": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        \n    }\n}",
+    "solutionCode": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int n = sc.nextInt();\n        int sum = 0;\n        int prod = 1;\n        for (int i = 0; i < n; i++) {\n            int v = sc.nextInt();\n            sum += v;\n            prod *= v;\n        }\n        System.out.println(\"Sum: \" + sum);\n        System.out.println(\"Product: \" + prod);\n        sc.close();\n    }\n}",
     "hints": [
-      "HashMap relies on hashCode() and equals() for O(1) lookups.",
-      "Streams provide functional, declarative processing pipelines."
+      "Initialize `sum = 0` and `prod = 1`, updating both across all `N` inputs."
     ],
-    "concepts": "Modern Java blends object-oriented programming with functional pipelines and high-level collections."
+    "concepts": "`reduce()` folds a collection down into a single accumulated value."
   },
   {
     "id": "l14_q10",
@@ -3191,15 +3133,14 @@ export const JAVA_PRACTICE_QUESTIONS = [
       "Streams",
       "Project"
     ],
-    "description": "Implement problem #10 for Level 14 demonstrating Java Maps, Queues, Lambdas, Streams and mini project.",
-    "sampleInput": "SampleInput",
-    "sampleOutput": "Stream/Project task #10 completed successfully",
-    "starterCode": "public class Main { public static void main(String[] args) { System.out.println(\"Stream/Project task #10 completed successfully\"); } }",
-    "solutionCode": "public class Main { public static void main(String[] args) { System.out.println(\"Stream/Project task #10 completed successfully\"); } }",
+    "description": "Build a mini Student Directory manager with a `Student(int id, String name, double gpa)` class.\nRead `N` students from input followed by a search ID `targetId`; print all students and highlight the matching student's record (or `Student Not Found`).\nFormat each record as `[<id>] <name> (GPA: <gpa>)`.",
+    "sampleInput": "2 101 Ananya 9.1 102 Vikram 8.7 102",
+    "sampleOutput": "[101] Ananya (GPA: 9.1)\n[102] Vikram (GPA: 8.7)\nFound: Vikram (GPA: 8.7)",
+    "starterCode": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        \n    }\n}",
+    "solutionCode": "import java.util.Scanner;\n\nclass Student {\n    int id; String name; double gpa;\n    Student(int id, String name, double gpa) { this.id = id; this.name = name; this.gpa = gpa; }\n}\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int n = sc.nextInt();\n        Student[] dir = new Student[n];\n        for (int i = 0; i < n; i++) dir[i] = new Student(sc.nextInt(), sc.next(), sc.nextDouble());\n        int targetId = sc.nextInt();\n        Student match = null;\n        for (Student s : dir) {\n            System.out.println(\"[\" + s.id + \"] \" + s.name + \" (GPA: \" + s.gpa + \")\");\n            if (s.id == targetId) match = s;\n        }\n        if (match != null) System.out.println(\"Found: \" + match.name + \" (GPA: \" + match.gpa + \")\");\n        else System.out.println(\"Student Not Found\");\n        sc.close();\n    }\n}",
     "hints": [
-      "HashMap relies on hashCode() and equals() for O(1) lookups.",
-      "Streams provide functional, declarative processing pipelines."
+      "Store `Student` objects in an array/list, iterate to list all records, and check `s.id == targetId`."
     ],
-    "concepts": "Modern Java blends object-oriented programming with functional pipelines and high-level collections."
+    "concepts": "Combines classes, constructors, arrays, and search logic into a complete console CRUD workflow."
   }
 ];

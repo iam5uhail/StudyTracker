@@ -16,26 +16,30 @@ import {
 import { useLearning } from '../context/LearningContext';
 
 export default function DayWiseProgressBarGraph() {
-  const { days, activeDayNumber, setActiveDayNumber } = useLearning();
+  const { days, activeDayNumber, setActiveDayNumber, currentCalendarDay } = useLearning();
 
-  // Active view chunk / range: 'chunk-1' (1-14), 'chunk-2' (15-28), 'chunk-3' (29-42), 'chunk-4' (43-56), 'chunk-5' (57-70), or 'all'
+  // Active view chunk / range: 'chunk-1' (1-12), 'chunk-2' (13-24), 'chunk-3' (25-36), 'chunk-4' (37-47), or 'all'
   const [selectedRange, setSelectedRange] = useState('all');
   const [hoveredDay, setHoveredDay] = useState(null);
 
-  // Prepare 70 days data with exact task counts and breakdown (2 Lectures + 2 Practice Drills per day)
+  // Prepare 47 days data with exact task counts and breakdown (3 Lectures + 3 Practice Drills per day)
   const dailyData = useMemo(() => {
     return (days || []).map(day => {
       const tasks = day.tasks || [];
-      const total = tasks.length || 4;
+      const total = tasks.length || 6;
       const completed = tasks.filter(t => t.completed).length;
       const javaDone = tasks.filter(t => t.type === 'java' && t.completed).length;
       const practiceDone = tasks.filter(t => t.type === 'practice' && t.completed).length;
       const pct = total > 0 ? Math.round((completed / total) * 100) : 0;
       const isFull = total > 0 && completed === total;
+      const isToday = day.dayNumber === currentCalendarDay;
+      const isFuture = day.dayNumber > currentCalendarDay;
+      const isAhead = isFuture && completed > 0;
 
       return {
         dayNumber: day.dayNumber,
         dateDisplay: day.dateDisplay,
+        dateShort: day.dateShort,
         title: day.title,
         tasks,
         total,
@@ -43,10 +47,13 @@ export default function DayWiseProgressBarGraph() {
         javaDone,
         practiceDone,
         pct,
-        isFull
+        isFull,
+        isToday,
+        isFuture,
+        isAhead
       };
     });
-  }, [days]);
+  }, [days, currentCalendarDay]);
 
   // Overall counts for summary
   const fullyDoneDays = dailyData.filter(d => d.isFull).length;
@@ -62,8 +69,8 @@ export default function DayWiseProgressBarGraph() {
     return dailyData; // 'all' 47 days
   }, [dailyData, selectedRange]);
 
-  // Active or hovered day preview details
-  const previewDay = hoveredDay || dailyData.find(d => d.dayNumber === activeDayNumber) || dailyData[0];
+  // Hovered day, Today's calendar day, or active day preview details
+  const previewDay = hoveredDay || dailyData.find(d => d.dayNumber === currentCalendarDay) || dailyData.find(d => d.dayNumber === activeDayNumber) || dailyData[0];
 
   return (
     <div className="bg-theme-card border border-theme-border rounded-3xl p-5 sm:p-7 shadow-sm space-y-6">
@@ -152,15 +159,19 @@ export default function DayWiseProgressBarGraph() {
       {/* Main Interactive Bar Graph */}
       <div className="space-y-3">
         {/* Graph Legend & Tip */}
-        <div className="flex flex-wrap items-center justify-between text-xs text-theme-muted">
-          <div className="flex items-center space-x-3">
+        <div className="flex flex-wrap items-center justify-between text-xs text-theme-muted gap-2">
+          <div className="flex flex-wrap items-center gap-3">
+            <div className="flex items-center space-x-1.5">
+              <span className="w-3 h-3 rounded-md bg-cyan-400 ring-2 ring-cyan-400/30" />
+              <span className="text-cyan-400 font-semibold">Today (Day {currentCalendarDay})</span>
+            </div>
             <div className="flex items-center space-x-1.5">
               <span className="w-3 h-3 rounded-md bg-emerald-500" />
-              <span>Full Day Complete (4/4 Goals: 2 Lectures + 2 Practice)</span>
+              <span>Full Day Complete (6/6 Goals)</span>
             </div>
             <div className="flex items-center space-x-1.5">
               <span className="w-3 h-3 rounded-md bg-amber-500" />
-              <span>Partial Progress (1-3 Goals)</span>
+              <span>Partial / Future In Progress</span>
             </div>
             <div className="flex items-center space-x-1.5">
               <span className="w-3 h-3 rounded-md bg-zinc-800" />
@@ -174,10 +185,11 @@ export default function DayWiseProgressBarGraph() {
 
         {/* The Bars Container (Scrollable on mobile/large view) */}
         <div className="bg-[#090d13] border border-[#21262d] rounded-2xl p-4 sm:p-6 overflow-x-auto">
-          <div className="min-w-[650px] flex items-end justify-between gap-1 sm:gap-1.5 h-48 pt-6 pb-2">
+          <div className="min-w-[650px] flex items-end justify-between gap-1 sm:gap-1.5 h-52 pt-7 pb-2">
             {displayedDays.map(day => {
               const isActive = day.dayNumber === activeDayNumber;
               const isHovered = hoveredDay?.dayNumber === day.dayNumber;
+              const isToday = day.isToday;
 
               // Compute bar height percentage (0% to 100%)
               const barHeightPct = day.completed === 0 ? 6 : Math.max(day.pct, 18);
@@ -187,6 +199,8 @@ export default function DayWiseProgressBarGraph() {
                 ? 'bg-gradient-to-t from-emerald-600 to-emerald-400 shadow-[0_0_10px_rgba(16,185,129,0.4)]'
                 : day.completed > 0
                 ? 'bg-gradient-to-t from-amber-600 to-amber-400 shadow-[0_0_8px_rgba(245,158,11,0.3)]'
+                : isToday
+                ? 'bg-cyan-500/40 hover:bg-cyan-500/60'
                 : 'bg-zinc-800/80 hover:bg-zinc-700';
 
               return (
@@ -197,20 +211,28 @@ export default function DayWiseProgressBarGraph() {
                   onMouseLeave={() => setHoveredDay(null)}
                   onClick={() => setActiveDayNumber(day.dayNumber)}
                 >
-                  {/* Tooltip on active hover */}
-                  <div className="h-6 flex items-center justify-center">
-                    {(isHovered || (isActive && !hoveredDay)) && (
+                  {/* Tooltip / Today Marker above bar */}
+                  <div className="h-7 flex items-center justify-center">
+                    {isToday && !isHovered ? (
+                      <span className="text-[9px] font-mono font-extrabold px-1.5 py-0.5 rounded bg-cyan-500/20 text-cyan-300 border border-cyan-400/60 whitespace-nowrap shadow-sm -translate-y-1">
+                        TODAY
+                      </span>
+                    ) : (isHovered || (isActive && !hoveredDay)) ? (
                       <span className="text-[10px] font-mono font-bold px-1.5 py-0.5 rounded bg-black/90 text-white border border-zinc-700 whitespace-nowrap shadow-md -translate-y-1">
                         {day.completed}/{day.total}
                       </span>
-                    )}
+                    ) : null}
                   </div>
 
                   {/* Vertical Progress Bar */}
-                  <div className="w-full max-w-[18px] bg-zinc-900 rounded-t-lg h-36 flex items-end overflow-hidden p-0.5">
+                  <div
+                    className={`w-full max-w-[18px] bg-zinc-900 rounded-t-lg h-36 flex items-end overflow-hidden p-0.5 ${
+                      isToday ? 'ring-2 ring-cyan-400 shadow-[0_0_12px_rgba(34,211,238,0.35)]' : ''
+                    }`}
+                  >
                     <div
                       className={`w-full rounded-t-md transition-all duration-300 ${barColor} ${
-                        isActive ? 'ring-2 ring-white/80' : ''
+                        !isToday && isActive ? 'ring-2 ring-white/80' : ''
                       } ${isHovered ? 'scale-105 brightness-125' : ''}`}
                       style={{ height: `${barHeightPct}%` }}
                     />
@@ -219,10 +241,14 @@ export default function DayWiseProgressBarGraph() {
                   {/* Day Label below */}
                   <span
                     className={`text-[10px] font-mono mt-2 transition-colors ${
-                      isActive
+                      isToday
+                        ? 'text-cyan-400 font-extrabold underline decoration-cyan-400/70 underline-offset-4'
+                        : isActive
                         ? 'text-white font-bold'
                         : isHovered
                         ? 'text-cyan-400 font-bold'
+                        : day.isAhead
+                        ? 'text-indigo-400 font-semibold'
                         : 'text-zinc-500 group-hover:text-zinc-300'
                     }`}
                   >
@@ -240,9 +266,23 @@ export default function DayWiseProgressBarGraph() {
         <div className="bg-theme-cardSub border border-theme-border rounded-2xl p-4 sm:p-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div className="space-y-1.5 flex-1 min-w-0">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="text-xs font-mono font-bold px-2 py-0.5 rounded-lg bg-theme-accent text-theme-accentBtnText">
-                Day {previewDay.dayNumber} of 70
+              <span className={`text-xs font-mono font-bold px-2 py-0.5 rounded-lg ${
+                previewDay.isToday
+                  ? 'bg-cyan-500 text-black'
+                  : 'bg-theme-accent text-theme-accentBtnText'
+              }`}>
+                Day {previewDay.dayNumber} of {days?.length || 47}
               </span>
+              {previewDay.isToday && (
+                <span className="text-[11px] font-bold text-cyan-400 bg-cyan-500/15 border border-cyan-500/35 px-2 py-0.5 rounded-md">
+                  Current Day (Today)
+                </span>
+              )}
+              {previewDay.isAhead && (
+                <span className="text-[11px] font-bold text-indigo-400 bg-indigo-500/15 border border-indigo-500/35 px-2 py-0.5 rounded-md">
+                  Future Date • Ahead of Schedule
+                </span>
+              )}
               <span className="text-xs text-theme-muted font-mono">
                 {previewDay.dateDisplay}
               </span>
