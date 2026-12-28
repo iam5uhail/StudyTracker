@@ -47,7 +47,8 @@ async function connectDB() {
 // Progress Schema: Stores full student learning progress, DSA solutions, notes, and MCQs
 const ProgressSchema = new mongoose.Schema({
   userId: { type: String, default: "default_user", unique: true },
-  startDate: { type: String, default: "2026-11-21" },
+  planVersion: { type: String, default: "fullstack_6m_2027" },
+  startDate: { type: String, default: "2027-01-01" },
   theme: { type: String, default: "black" },
   days: { type: Array, default: [] },
   syntaxCodeByDay: { type: Object, default: {} },
@@ -87,6 +88,7 @@ app.get("/api/progress", async (req, res) => {
       success: true,
       exists: true,
       data: {
+        planVersion: doc.planVersion || "",
         startDate: doc.startDate,
         theme: doc.theme,
         days: doc.days || [],
@@ -105,11 +107,12 @@ app.get("/api/progress", async (req, res) => {
 app.post("/api/progress", async (req, res) => {
   try {
     await connectDB();
-    const { startDate, theme, days, syntaxCodeByDay, selectedMcqAnswers } = req.body;
+    const { planVersion, startDate, theme, days, syntaxCodeByDay, selectedMcqAnswers } = req.body;
 
     const update = {
       lastUpdated: new Date()
     };
+    if (planVersion) update.planVersion = planVersion;
     if (startDate) update.startDate = startDate;
     if (theme) update.theme = theme;
     if (days && Array.isArray(days)) update.days = days;

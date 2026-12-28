@@ -302,12 +302,18 @@ function FormattedStudyViewer({ content }) {
 export default function LectureNotesAccordion({ task, dayNumber, isOpen }) {
   const { updateTaskNotes } = useLearning();
 
-  // Canonical lecture note for this specific topic
-  const defaultLectureNotes = task ? getLectureNote(task.num || task.topicNum || task.id, task) : null;
+  const isFullStackTopic = Boolean(task?.id && String(task.id).startsWith('fs-t'));
+
+  // Canonical lecture note only applies to legacy mapped topics or explicit legacyNoteNum
+  const defaultLectureNotes = task
+    ? (isFullStackTopic
+        ? (task.legacyNoteNum ? getLectureNote(task.legacyNoteNum, task) : null)
+        : getLectureNote(task.num || task.topicNum || task.id, task))
+    : null;
 
   // Detect if task.notes is corrupted by an old mismatched topic or contains raw LaTeX markup
   const isMismatched = useMemo(() => {
-    if (!task?.notes) return false;
+    if (!task?.notes || isFullStackTopic) return false;
     const match = task.notes.match(/^#\s*0?(\d+)[\.\s]/);
     const currentNum = task?.num || task?.topicNum;
     if (match && currentNum && parseInt(match[1], 10) !== parseInt(currentNum, 10)) {
@@ -318,7 +324,7 @@ export default function LectureNotesAccordion({ task, dayNumber, isOpen }) {
       return true;
     }
     return false;
-  }, [task?.notes, task?.num, task?.topicNum]);
+  }, [task?.notes, task?.num, task?.topicNum, isFullStackTopic]);
 
   // If task.notes is mismatched or empty, ALWAYS use the official defaultLectureNotes!
   // If canonical defaultLectureNotes is richer/longer than stored notes, auto-upgrade!
@@ -363,7 +369,9 @@ export default function LectureNotesAccordion({ task, dayNumber, isOpen }) {
   };
 
   const handleRestoreDefault = () => {
-    const defaultNote = getLectureNote(task?.num || task?.topicNum || task?.id, task);
+    const defaultNote = isFullStackTopic
+      ? (task?.legacyNoteNum ? getLectureNote(task.legacyNoteNum, task) : null)
+      : getLectureNote(task?.num || task?.topicNum || task?.id, task);
     if (!defaultNote) return;
     if (window.confirm("Restore original complete lecture notes for this topic? Any manual edits will be overwritten.")) {
       setNotes(defaultNote);

@@ -57,15 +57,18 @@ export default function App() {
   const {
     activeDayNumber,
     currentCalendarDay,
+    daysUntilStart,
+    isSprintStarted,
     currentCalendarDayObj,
     jumpToToday,
     syncStatus,
-    setActiveDayNumber
+    setActiveDayNumber,
+    days
   } = useLearning();
   const { theme, switchTheme, themes, activeTheme, isDark } = useTheme();
 
-  // Progress metrics for Today's real calendar sprint day (tracked from 21 Nov 2026)
-  const dayTasks = currentCalendarDayObj?.tasks || [];
+  // Progress metrics for Today's real calendar day (6-Month Full Stack Course starting 01 Jan 2027)
+  const dayTasks = (currentCalendarDayObj?.tasks || []).filter(t => t.type === 'java');
   const totalDayTasks = dayTasks.length;
   const completedDayTasks = dayTasks.filter(t => t.completed).length;
   const dayProgressPct = totalDayTasks > 0 ? (completedDayTasks / totalDayTasks) * 100 : 0;
@@ -156,11 +159,11 @@ export default function App() {
                   StudyTracker
                 </h1>
                 <span className="text-[9px] sm:text-[10px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded-full bg-theme-accentSub text-theme-accentText border border-theme-accentBorder hidden md:inline-block">
-                  Daily Goal
+                  6-Month Track
                 </span>
               </div>
               <p className="text-[11px] text-theme-muted hidden lg:block truncate">
-                140 Java Lectures + 140 Practice Drills • 3+3 Goal / Day • Starts 21 Nov 2026
+                Java Full Stack • 62 Modules • 541 Topics • Jan 1 – Jun 30, 2027
               </p>
             </div>
           </div>
@@ -177,7 +180,7 @@ export default function App() {
               }`}
             >
               <BookOpen className="w-4 h-4 transition-transform duration-200 group-hover:scale-110" />
-              <span>Java Lectures & Notes</span>
+              <span>Course Syllabus (541)</span>
             </button>
 
             {/* 2. Java Practice */}
@@ -218,7 +221,7 @@ export default function App() {
               type="button"
               onClick={jumpToToday}
               className="flex items-center space-x-2 bg-theme-card border border-theme-border hover:border-theme-accent/60 px-2.5 py-1 rounded-xl text-xs whitespace-nowrap shadow-sm transition-all select-none cursor-pointer"
-              title={`Current Day: Day ${currentCalendarDay} (${currentCalendarDayObj?.dateShort || 'Today'}) • ${completedDayTasks}/${totalDayTasks} completed (${Math.round(dayProgressPct)}%) • ${isDayFullyComplete ? 'Full Day Complete & Saved' : completedDayTasks > 0 ? 'In Progress • Saved to Cloud' : syncStatus === 'saving' ? 'Saving...' : 'Not Started'}${activeDayNumber !== currentCalendarDay ? ` • Viewing Day ${activeDayNumber} (Click to jump to Today)` : ''}`}
+              title={isSprintStarted ? `Current Day: Day ${currentCalendarDay} of ${days?.length || 181} (${currentCalendarDayObj?.dateShort || 'Today'}) • ${completedDayTasks}/${totalDayTasks} completed` : `Course starts 01 Jan 2027 (in ${daysUntilStart} day${daysUntilStart === 1 ? '' : 's'}) • Click to open Day 1`}
             >
               {/* Dynamic Circular Progress Indicator */}
               <div className="relative w-3.5 h-3.5 flex items-center justify-center flex-shrink-0">
@@ -275,10 +278,14 @@ export default function App() {
                 </svg>
               </div>
 
-              <span className="text-theme-muted font-medium text-[11px] sm:text-xs">Day</span>
-              <strong className="text-theme-text font-mono font-bold text-[11px] sm:text-xs">{currentCalendarDay}</strong>
+              <span className="text-theme-muted font-medium text-[11px] sm:text-xs">
+                {isSprintStarted ? 'Day' : 'Starts'}
+              </span>
+              <strong className="text-theme-text font-mono font-bold text-[11px] sm:text-xs">
+                {isSprintStarted ? `${currentCalendarDay}/${days?.length || 181}` : 'Jan 1'}
+              </strong>
               <span className="hidden sm:inline text-[10px] font-semibold px-1.5 py-0.5 rounded-md bg-emerald-500/15 text-emerald-400 border border-emerald-500/25">
-                Today
+                {isSprintStarted ? 'Today' : `In ${daysUntilStart}d`}
               </span>
             </button>
 
@@ -415,8 +422,8 @@ export default function App() {
         style={{ backgroundColor: activeTheme.vars['--bg-header'] }}
       >
         <div className="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-2">
-          <span>StudyTracker • 47-Day Sprint Starting 21 Nov 2026</span>
-          <span className="text-theme-accentText font-medium">Daily Goal: 3 Core Java Topics + 3 Java Practice Drills</span>
+          <span>StudyTracker • 6-Month Java Full Stack Plan (01 Jan 2027 – 30 Jun 2027)</span>
+          <span className="text-theme-accentText font-medium">62 Modules • 541 Topics • 7 Real-World Projects • ~3 Topics / Day</span>
         </div>
       </footer>
 
@@ -442,7 +449,7 @@ export default function App() {
             <div className={`p-1 rounded-xl transition-colors duration-200 ${(activeNav === 'java-lectures' || activeNav === 'dashboard') ? 'bg-theme-accentSub text-theme-accent' : ''}`}>
               <BookOpen className="w-5 h-5" />
             </div>
-            <span className="text-[10px] mt-0.5 tracking-tight font-medium">Lectures</span>
+            <span className="text-[10px] mt-0.5 tracking-tight font-medium">Syllabus</span>
           </button>
 
           {/* 2. Java Practice */}

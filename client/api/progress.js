@@ -28,7 +28,8 @@ async function connectDB() {
 
 const ProgressSchema = new mongoose.Schema({
   userId: { type: String, default: "default_user", unique: true },
-  startDate: { type: String, default: "2026-11-21" },
+  planVersion: { type: String, default: "fullstack_6m_2027" },
+  startDate: { type: String, default: "2027-01-01" },
   theme: { type: String, default: "black" },
   days: { type: Array, default: [] },
   syntaxCodeByDay: { type: Object, default: {} },
@@ -61,6 +62,7 @@ export default async function handler(req, res) {
         exists: true,
         connected: true,
         data: {
+          planVersion: doc.planVersion || "",
           startDate: doc.startDate,
           theme: doc.theme,
           days: doc.days || [],
@@ -80,8 +82,9 @@ export default async function handler(req, res) {
           body = {};
         }
       }
-      const { startDate, theme, days, syntaxCodeByDay, selectedMcqAnswers } = body || {};
+      const { planVersion, startDate, theme, days, syntaxCodeByDay, selectedMcqAnswers } = body || {};
       const update = { lastUpdated: new Date() };
+      if (planVersion) update.planVersion = planVersion;
       if (startDate) update.startDate = startDate;
       if (theme) update.theme = theme;
 
@@ -89,7 +92,8 @@ export default async function handler(req, res) {
       const existingDoc = await StudyProgress.findOne({ userId: "default_user" }).lean();
 
       if (days && Array.isArray(days)) {
-        if (existingDoc && Array.isArray(existingDoc.days) && existingDoc.days.length > 0) {
+        const isVersionSwitch = Boolean(planVersion && existingDoc?.planVersion !== planVersion);
+        if (!isVersionSwitch && existingDoc && Array.isArray(existingDoc.days) && existingDoc.days.length > 0) {
           update.days = days.map(inDay => {
             const exDay = existingDoc.days.find(ed => ed.dayNumber === inDay.dayNumber);
             if (!exDay) return inDay;
@@ -107,6 +111,7 @@ export default async function handler(req, res) {
                 return {
                   ...inTask,
                   completed: inTask.completed !== undefined ? inTask.completed : exTask.completed,
+                  completedDate: inTask.completedDate !== undefined ? inTask.completedDate : (exTask.completedDate || null),
                   codeSolution: safeCode,
                   notes: safeNotes
                 };

@@ -1,13 +1,20 @@
 import React, { useRef, useEffect } from 'react';
-import { CheckCircle2, ChevronLeft, ChevronRight, Calendar, Sparkles } from 'lucide-react';
+import { CheckCircle2, ChevronLeft, ChevronRight } from 'lucide-react';
 import { useLearning } from '../context/LearningContext';
+import { COURSE_MONTHS } from '../data/planData';
 
 export default function DayNavigatorTimeline() {
-  const { days, activeDayNumber, setActiveDayNumber, currentCalendarDay, jumpToToday } = useLearning();
+  const {
+    days,
+    activeDayNumber,
+    setActiveDayNumber,
+    currentCalendarDay,
+    isSprintStarted,
+    jumpToToday
+  } = useLearning();
   const scrollContainerRef = useRef(null);
   const activeBtnRef = useRef(null);
 
-  // Auto-scroll the active day button into the center of the viewport smoothly
   useEffect(() => {
     if (activeBtnRef.current && scrollContainerRef.current) {
       activeBtnRef.current.scrollIntoView({
@@ -18,10 +25,9 @@ export default function DayNavigatorTimeline() {
     }
   }, [activeDayNumber]);
 
-  // Smooth scroll left and right handlers
   const scrollTimeline = (direction) => {
     if (scrollContainerRef.current) {
-      const scrollAmount = direction === 'left' ? -320 : 320;
+      const scrollAmount = direction === 'left' ? -360 : 360;
       scrollContainerRef.current.scrollBy({
         left: scrollAmount,
         behavior: 'smooth'
@@ -31,19 +37,18 @@ export default function DayNavigatorTimeline() {
 
   return (
     <div className="bg-theme-card border border-theme-border rounded-3xl p-4 sm:p-5 shadow-sm space-y-3">
-      {/* Top Header Row with title, instructions, and navigation arrows */}
-      <div className="flex items-center justify-between px-1">
+      {/* Top Header Row */}
+      <div className="flex flex-wrap items-center justify-between gap-2 px-1">
         <div className="flex items-center space-x-2">
           <div className="w-2 h-2 rounded-full bg-theme-accent animate-pulse" />
           <span className="font-bold uppercase tracking-wider text-xs text-theme-accentText">
-            47-Day Sprint Timeline
+            6-Month Course Timeline ({days.length} Days)
           </span>
           <span className="hidden sm:inline text-xs text-theme-muted">
-            • Starts 21 Nov 2026
+            • 01 Jan 2027 – 30 Jun 2027
           </span>
         </div>
 
-        {/* Scroll Controls & Indicator */}
         <div className="flex items-center space-x-2">
           <button
             type="button"
@@ -55,12 +60,8 @@ export default function DayNavigatorTimeline() {
             }`}
             title="Jump to Current Calendar Day"
           >
-            Today: Day {currentCalendarDay}
+            {isSprintStarted ? `Today: Day ${currentCalendarDay}` : 'Start: Day 1 (Jan 1)'}
           </button>
-
-          <span className="text-[11px] text-theme-muted hidden md:inline">
-            Click any day to jump
-          </span>
 
           <div className="flex items-center space-x-1">
             <button
@@ -83,14 +84,36 @@ export default function DayNavigatorTimeline() {
         </div>
       </div>
 
-      {/* Horizontal Scroll Area with generous vertical padding to prevent ANY card border clipping */}
+      {/* Month Quick-Jump Pills */}
+      <div className="flex flex-wrap items-center gap-1.5 px-1">
+        {COURSE_MONTHS.map((m) => {
+          const isInMonth = activeDayNumber >= m.startDay && activeDayNumber <= m.endDay;
+          return (
+            <button
+              key={m.id}
+              type="button"
+              onClick={() => setActiveDayNumber(m.startDay)}
+              className={`px-2.5 py-1 rounded-lg text-[11px] font-semibold border transition-colors ${
+                isInMonth
+                  ? 'bg-theme-accent text-theme-accentBtnText border-theme-accent shadow-sm'
+                  : 'bg-theme-cardSub text-theme-muted border-theme-border hover:text-theme-text'
+              }`}
+              title={`Days ${m.startDay}–${m.endDay}: ${m.focus}`}
+            >
+              {m.shortLabel} (D{m.startDay}–{m.endDay})
+            </button>
+          );
+        })}
+      </div>
+
+      {/* Horizontal Day Cards */}
       <div
         ref={scrollContainerRef}
-        className="flex items-center gap-2.5 overflow-x-auto py-3.5 px-1.5 scrollbar-thin scrollbar-thumb-theme-borderSub scrollbar-track-theme-card"
+        className="flex items-center gap-2.5 overflow-x-auto py-3 px-1.5 scrollbar-thin scrollbar-thumb-theme-borderSub scrollbar-track-theme-card"
       >
         {days.map((d) => {
           const isActive = d.dayNumber === activeDayNumber;
-          const isToday = d.dayNumber === currentCalendarDay;
+          const isToday = d.isToday;
           const pct = d.totalTasks > 0 ? (d.completedTasks / d.totalTasks) * 100 : 0;
 
           return (
@@ -112,7 +135,6 @@ export default function DayNavigatorTimeline() {
                   : 'bg-theme-cardSub/60 border-theme-border text-theme-muted hover:text-theme-text hover:border-theme-borderSub hover:bg-theme-cardSub'
               }`}
             >
-              {/* Day Label & Completed Badge */}
               <div className="flex items-center justify-between w-full">
                 <span className={`text-xs font-bold font-mono ${isToday ? 'text-cyan-400' : isActive ? 'text-theme-text' : ''}`}>
                   Day {d.dayNumber}
@@ -121,20 +143,12 @@ export default function DayNavigatorTimeline() {
                 {d.isDayComplete ? (
                   <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 flex-shrink-0" />
                 ) : d.isDayInProgress ? (
-                  <div 
+                  <div
                     className="relative w-3.5 h-3.5 flex items-center justify-center flex-shrink-0"
-                    title={`Day ${d.dayNumber}: ${d.completedTasks}/${d.totalTasks} tasks saved`}
+                    title={`Day ${d.dayNumber}: ${d.completedTasks}/${d.totalTasks} topics completed`}
                   >
                     <svg className="w-3.5 h-3.5 -rotate-90 transform" viewBox="0 0 16 16">
-                      <circle
-                        cx="8"
-                        cy="8"
-                        r="6"
-                        fill="transparent"
-                        stroke="currentColor"
-                        strokeWidth="1.8"
-                        className="text-theme-border"
-                      />
+                      <circle cx="8" cy="8" r="6" fill="transparent" stroke="currentColor" strokeWidth="1.8" className="text-theme-border" />
                       <circle
                         cx="8"
                         cy="8"
@@ -143,9 +157,8 @@ export default function DayNavigatorTimeline() {
                         stroke="#10b981"
                         strokeWidth="2.2"
                         strokeDasharray={37.7}
-                        strokeDashoffset={37.7 * (1 - (d.completedTasks / d.totalTasks))}
+                        strokeDashoffset={37.7 * (1 - d.completedTasks / d.totalTasks)}
                         strokeLinecap="round"
-                        className="transition-all duration-300"
                       />
                       <circle cx="8" cy="8" r="2.5" fill="#10b981" />
                     </svg>
@@ -153,32 +166,30 @@ export default function DayNavigatorTimeline() {
                 ) : null}
               </div>
 
-              {/* Short Date & Today / Ahead indicator */}
               <div className="flex items-center justify-between w-full gap-1">
                 <span className={`text-[10px] font-semibold ${isToday ? 'text-cyan-400' : isActive ? 'text-theme-accentText' : 'text-theme-muted'}`}>
                   {d.dateShort}
                 </span>
                 {isToday ? (
-                  <span className="text-[8px] font-extrabold uppercase tracking-wider px-1 py-0.2 rounded bg-cyan-500/20 text-cyan-300 border border-cyan-400/40">
+                  <span className="text-[8px] font-extrabold uppercase tracking-wider px-1 rounded bg-cyan-500/20 text-cyan-300 border border-cyan-400/40">
                     Today
                   </span>
                 ) : d.isAhead ? (
-                  <span className="text-[8px] font-bold uppercase tracking-wider px-1 py-0.2 rounded bg-indigo-500/20 text-indigo-300 border border-indigo-400/30">
+                  <span className="text-[8px] font-bold uppercase tracking-wider px-1 rounded bg-indigo-500/20 text-indigo-300 border border-indigo-400/30">
                     Ahead
                   </span>
                 ) : null}
               </div>
 
-              {/* Mini Progress Bar inside the card with clean breathing room */}
               <div className="w-full h-1.5 bg-theme-border rounded-full overflow-hidden">
                 <div
                   className={`h-full rounded-full transition-all duration-300 ${
-                    d.isDayComplete 
-                      ? 'bg-emerald-400' 
-                      : isActive 
-                      ? 'bg-theme-accent' 
-                      : d.isDayInProgress 
-                      ? 'bg-amber-400' 
+                    d.isDayComplete
+                      ? 'bg-emerald-400'
+                      : isActive
+                      ? 'bg-theme-accent'
+                      : d.isDayInProgress
+                      ? 'bg-amber-400'
                       : 'bg-transparent'
                   }`}
                   style={{ width: `${pct}%` }}
